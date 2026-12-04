@@ -63,7 +63,7 @@ $accent_color = function_exists( 'vbl_get_hotel_accent_color' ) ? vbl_get_hotel_
 
   <!-- Widget de Reserva Overlay (Fundo do Hero) -->
   <div id="reservas" class="relative z-10 w-full max-w-[1920px] mx-auto px-6 xl:px-[8.33%] pb-8 sm:pb-12">
-    <div class="vbl-booking-engine font-body relative w-full border border-white/40 flex flex-col md:flex-row items-stretch bg-transparent backdrop-blur-[2px]"
+    <div class="vbl-booking-engine font-body relative w-full border border-white/40 flex flex-col md:grid md:grid-cols-2 lg:flex lg:flex-row items-stretch bg-black/30 lg:bg-transparent backdrop-blur-[2px]"
          data-fixed-hotel="true"
          data-chain-id="501671"
          data-chain-selector="<?php echo esc_attr( $mirai_hotel['chain_selector'] ); ?>"
@@ -71,9 +71,9 @@ $accent_color = function_exists( 'vbl_get_hotel_accent_color' ) ? vbl_get_hotel_
          data-hotel-name="<?php echo esc_attr( $mirai_hotel['name'] ); ?>">
       
       <!-- ONDE (Hotel Fixo do Microsite) -->
-      <div class="flex-1 flex flex-col justify-center gap-1 border-b md:border-b-0 md:border-r border-white/40 py-4 px-6 xl:px-8 cursor-default select-none">
+      <div class="min-w-0 lg:flex-1 flex flex-col justify-center gap-1 border-b md:border-r lg:border-b-0 border-white/40 py-3.5 lg:py-4 px-5 lg:px-5 xl:px-8 cursor-default select-none">
         <span class="text-[9px] xl:text-[10px] tracking-[1px] uppercase text-white/70"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'ONDE' ) : 'ONDE' ); ?></span>
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between min-w-0">
           <span class="vbl-selected-hotel text-[13px] xl:text-[14px] text-white font-medium uppercase tracking-[1px] truncate">
             <?php echo esc_html( $mirai_hotel['short_name'] ?: $hotel_name ); ?>
           </span>
@@ -81,40 +81,40 @@ $accent_color = function_exists( 'vbl_get_hotel_accent_color' ) ? vbl_get_hotel_
       </div>
       
       <!-- QUANDO -->
-      <div class="vbl-field-trigger flex-1 flex flex-col justify-center gap-1 border-b md:border-b-0 md:border-r border-white/40 py-4 px-6 xl:px-8 cursor-pointer hover:bg-white/5 transition-colors" data-target="dropdownWhen">
+      <div class="vbl-field-trigger min-w-0 lg:flex-1 flex flex-col justify-center gap-1 border-b lg:border-b-0 lg:border-r border-white/40 py-3.5 lg:py-4 px-5 lg:px-5 xl:px-8 cursor-pointer hover:bg-white/5 transition-colors" data-target="dropdownWhen">
         <span class="text-[9px] xl:text-[10px] tracking-[1px] uppercase text-white/70"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'QUANDO' ) : 'QUANDO' ); ?></span>
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center justify-between gap-2 min-w-0">
           <span class="vbl-selected-dates text-[13px] xl:text-[14px] text-white font-medium uppercase tracking-[1px] truncate"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Entrada · Saída' ) : 'Entrada · Saída' ); ?></span>
           <svg class="w-[10px] h-[10px] text-white flex-shrink-0" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
         </div>
       </div>
       
       <!-- QUEM -->
-      <div class="vbl-field-trigger flex-1 flex flex-col justify-center gap-1 border-b md:border-b-0 md:border-r border-white/40 py-4 px-6 xl:px-8 cursor-pointer hover:bg-white/5 transition-colors" data-target="dropdownWho">
+      <div class="vbl-field-trigger min-w-0 lg:flex-1 flex flex-col justify-center gap-1 border-b md:border-r lg:border-b-0 border-white/40 py-3.5 lg:py-4 px-5 lg:px-5 xl:px-8 cursor-pointer hover:bg-white/5 transition-colors" data-target="dropdownWho">
         <span class="text-[9px] xl:text-[10px] tracking-[1px] uppercase text-white/70"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'QUEM' ) : 'QUEM' ); ?></span>
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center justify-between gap-2 min-w-0">
           <span class="vbl-selected-guests text-[13px] xl:text-[14px] text-white font-medium uppercase tracking-[1px] truncate"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( '2 adultos · 1 quarto' ) : '2 adultos · 1 quarto' ); ?></span>
           <svg class="w-[10px] h-[10px] text-white flex-shrink-0" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
         </div>
       </div>
       
       <!-- PROMOÇÃO -->
-      <label class="flex-1 flex flex-col justify-center gap-1 border-b md:border-b-0 md:border-r border-white/40 py-4 px-6 xl:px-8 cursor-text hover:bg-white/5 transition-colors">
+      <label class="min-w-0 lg:flex-1 flex flex-col justify-center gap-1 border-b lg:border-b-0 lg:border-r border-white/40 py-3.5 lg:py-4 px-5 lg:px-5 xl:px-8 cursor-text hover:bg-white/5 transition-colors">
         <span class="text-[9px] xl:text-[10px] tracking-[1px] uppercase text-white/70"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'PROMOÇÃO' ) : 'PROMOÇÃO' ); ?></span>
         <input type="text" name="promocode" class="vbl-promo-input w-full bg-transparent border-0 p-0 text-[13px] xl:text-[14px] tracking-[1px] uppercase text-white placeholder-white/70 font-medium focus:outline-none focus:ring-0" placeholder="<?php echo esc_attr( function_exists( 'vbl__' ) ? vbl__( 'CÓDIGO' ) : 'CÓDIGO' ); ?>" aria-label="<?php echo esc_attr( function_exists( 'vbl__' ) ? vbl__( 'Código promocional' ) : 'Código promocional' ); ?>" autocomplete="off" maxlength="40">
       </label>
 
       <!-- PESQUISAR -->
-      <button type="button" class="vbl-search-submit flex-1 max-w-full md:max-w-[240px] flex items-center justify-between py-4 px-6 xl:px-8 hover:bg-white/10 text-white cursor-pointer transition-colors group">
-        <span class="text-[13px] xl:text-[14px] font-medium uppercase tracking-[1.4px]"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'PESQUISAR' ) : 'PESQUISAR' ); ?></span>
-        <svg class="w-[10px] h-[10px] text-white transition-transform duration-300 group-hover:rotate-45" viewBox="0 0 11 11" fill="none">
+      <button type="button" class="vbl-search-submit md:col-span-2 lg:col-span-1 lg:flex-1 max-w-full lg:max-w-[220px] xl:max-w-[240px] flex items-center justify-between gap-3 py-3.5 lg:py-4 px-5 lg:px-5 xl:px-8 hover:bg-white/10 text-white cursor-pointer transition-colors group">
+        <span class="text-[13px] xl:text-[14px] font-medium uppercase tracking-[1.4px] whitespace-nowrap"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'PESQUISAR' ) : 'PESQUISAR' ); ?></span>
+        <svg class="w-[10px] h-[10px] text-white flex-shrink-0 transition-transform duration-300 group-hover:rotate-45" viewBox="0 0 11 11" fill="none">
           <path d="M10.8535 10.5H9.85352V1.70703L0.707031 10.8535L0 10.1465L9.14648 1H0.353516V0H10.3535C10.6297 0 10.8535 0.223858 10.8535 0.5V10.5Z" fill="currentColor"/>
         </svg>
       </button>
 
       <!-- ====== DROPDOWNS POPUPS ====== -->
       <!-- Popups Quando (Datas) -->
-      <div class="vbl-popup-when vbl-booking-popup font-body hidden absolute bottom-[calc(100%+12px)] left-0 md:left-[15%] w-full sm:w-[400px] bg-black/60 backdrop-blur-md border border-white/60 shadow-[0_20px_50px_rgba(0,0,0,0.5)] p-5 text-white z-50 rounded-none">
+      <div class="vbl-popup-when vbl-booking-popup font-body hidden absolute bottom-[calc(100%+12px)] left-0 lg:left-[15%] w-full sm:w-[400px] bg-black/60 backdrop-blur-md border border-white/60 shadow-[0_20px_50px_rgba(0,0,0,0.5)] p-5 text-white z-50 rounded-none">
         <div class="flex items-center justify-between mb-4 pb-2 border-b border-white/20">
           <span class="text-[11px] uppercase tracking-[1px] text-white/70 font-medium"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Selecione as Datas da Estadia' ) : 'Selecione as Datas da Estadia' ); ?></span>
           <button type="button" class="vbl-close-popup text-white/60 hover:text-white text-lg leading-none cursor-pointer" aria-label="<?php echo esc_attr( function_exists( 'vbl__' ) ? vbl__( 'Fechar' ) : 'Fechar' ); ?>">&times;</button>
@@ -136,7 +136,7 @@ $accent_color = function_exists( 'vbl_get_hotel_accent_color' ) ? vbl_get_hotel_
       </div>
 
       <!-- Popups Quem (Hóspedes & Quartos) -->
-      <div class="vbl-popup-who vbl-booking-popup font-body hidden absolute bottom-[calc(100%+12px)] left-0 md:left-[35%] w-full sm:w-[360px] bg-black/60 backdrop-blur-md border border-white/60 shadow-[0_20px_50px_rgba(0,0,0,0.5)] p-5 text-white z-50 rounded-none">
+      <div class="vbl-popup-who vbl-booking-popup font-body hidden absolute bottom-[calc(100%+12px)] left-0 lg:left-[35%] w-full sm:w-[360px] bg-black/60 backdrop-blur-md border border-white/60 shadow-[0_20px_50px_rgba(0,0,0,0.5)] p-5 text-white z-50 rounded-none">
         <div class="flex items-center justify-between mb-4 pb-2 border-b border-white/20">
           <span class="text-[11px] uppercase tracking-[1px] text-white/70 font-medium"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Hóspedes e Quartos' ) : 'Hóspedes e Quartos' ); ?></span>
           <button type="button" class="vbl-close-popup text-white/60 hover:text-white text-lg leading-none cursor-pointer" aria-label="<?php echo esc_attr( function_exists( 'vbl__' ) ? vbl__( 'Fechar' ) : 'Fechar' ); ?>">&times;</button>

@@ -143,17 +143,17 @@ $frase2_desc  = vbl_field( 'vbl_frase2_desc', false, '' );
       <div class="font-body flex flex-col border border-white/60 bg-black/40 backdrop-blur-md xl:hidden">
         <div class="grid grid-cols-2">
           <!-- Onde Mobile -->
-          <div class="vbl-field-trigger relative flex flex-col justify-center gap-1 px-4 py-3 cursor-pointer" data-target="dropdownWhere">
+          <div class="vbl-field-trigger min-w-0 relative flex flex-col justify-center gap-1 px-4 py-3 cursor-pointer" data-target="dropdownWhere">
             <span class="text-[9px] tracking-[1px] uppercase text-white/70"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Onde' ) : 'Onde' ); ?></span>
-            <span class="text-[12px] tracking-[1.2px] uppercase text-white flex items-center justify-between gap-2">
+            <span class="text-[12px] tracking-[1.2px] uppercase text-white flex items-center justify-between gap-2 min-w-0">
               <span class="vbl-selected-hotel truncate"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'todos os hotéis' ) : 'todos os hotéis' ); ?></span>
               <img src="<?php echo vbl_img( 'vector-dropdown-white.svg' ); ?>" alt="" class="w-2 h-1 flex-shrink-0">
             </span>
           </div>
           <!-- Quando Mobile -->
-          <div class="vbl-field-trigger relative flex flex-col justify-center gap-1 px-4 py-3 border-l border-white/40 cursor-pointer" data-target="dropdownWhen">
+          <div class="vbl-field-trigger min-w-0 relative flex flex-col justify-center gap-1 px-4 py-3 border-l border-white/40 cursor-pointer" data-target="dropdownWhen">
             <span class="text-[9px] tracking-[1px] uppercase text-white/70"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Quando' ) : 'Quando' ); ?></span>
-            <span class="text-[12px] tracking-[1.2px] uppercase text-white flex items-center justify-between gap-2">
+            <span class="text-[12px] tracking-[1.2px] uppercase text-white flex items-center justify-between gap-2 min-w-0">
               <span class="vbl-selected-dates truncate"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Entrada · Saída' ) : 'Entrada · Saída' ); ?></span>
               <img src="<?php echo vbl_img( 'vector-dropdown-white.svg' ); ?>" alt="" class="w-2 h-1 flex-shrink-0">
             </span>
@@ -162,9 +162,9 @@ $frase2_desc  = vbl_field( 'vbl_frase2_desc', false, '' );
         <div class="h-px bg-white/40"></div>
         <div class="grid grid-cols-2">
           <!-- Quem Mobile -->
-          <div class="vbl-field-trigger relative flex flex-col justify-center gap-1 px-4 py-3 cursor-pointer" data-target="dropdownWho">
+          <div class="vbl-field-trigger min-w-0 relative flex flex-col justify-center gap-1 px-4 py-3 cursor-pointer" data-target="dropdownWho">
             <span class="text-[9px] tracking-[1px] uppercase text-white/70"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Quem' ) : 'Quem' ); ?></span>
-            <span class="text-[12px] tracking-[1.2px] uppercase text-white flex items-center justify-between gap-2">
+            <span class="text-[12px] tracking-[1.2px] uppercase text-white flex items-center justify-between gap-2 min-w-0">
               <span class="vbl-selected-guests truncate"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( '2 adultos · 1 quarto' ) : '2 adultos · 1 quarto' ); ?></span>
               <img src="<?php echo vbl_img( 'vector-dropdown-white.svg' ); ?>" alt="" class="w-2 h-1 flex-shrink-0">
             </span>
