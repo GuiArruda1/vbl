@@ -195,24 +195,24 @@ if ( empty( $exp_img_right ) ) {
 
 <!-- ====== 1. O HOTEL (Introdução) ====== -->
 <section id="o-hotel" class="w-full py-24 lg:py-32 bg-white text-black overflow-hidden">
-  <div class="max-w-[1920px] mx-auto px-6 xl:px-[8.33%] grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 items-center">
+  <div class="max-w-[1920px] mx-auto px-6 xl:px-[8.33%] grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 lg:gap-16 xl:gap-20 items-center">
     
     <!-- Coluna Esquerda: Texto -->
-    <div class="lg:col-span-5 flex flex-col items-start gap-8">
-      <div class="flex flex-col gap-2">
+    <div class="min-w-0 w-full [container-type:inline-size] flex flex-col items-start gap-8">
+      <div class="w-full min-w-0 flex flex-col gap-2">
         <div class="flex items-center gap-4">
-          <div class="w-8 h-px bg-[var(--vbl-hotel-accent)]"></div>
+          <div class="w-8 h-px bg-[var(--vbl-hotel-accent)] flex-shrink-0"></div>
           <span class="font-body text-[10px] xl:text-[11px] tracking-[1.5px] uppercase text-[var(--vbl-hotel-accent)] font-medium">
             <?php echo esc_html( $sobre_subtitle ); ?>
           </span>
         </div>
-        <h2 class="font-display text-[32px] sm:text-[48px] lg:text-[64px] xl:text-[76px] leading-[1.05] uppercase text-[#0d5257] mt-2 break-words">
+        <h2 class="font-display text-[clamp(28px,9.8cqi,68px)] leading-[1.06] uppercase text-[#0d5257] mt-2 w-full max-w-full break-words">
           <?php echo wp_kses_post( $sobre_title ); ?>
         </h2>
       </div>
       
       <!-- Conteúdo Indentado como no Design -->
-      <div class="lg:ml-12 xl:ml-16 flex flex-col items-start gap-8">
+      <div class="lg:ml-10 xl:ml-16 flex flex-col items-start gap-8 w-full max-w-full">
         <p class="font-body font-light text-[15px] xl:text-[16px] leading-relaxed text-[#333333] max-w-[480px]">
           <?php echo nl2br( esc_html( $sobre_desc ) ); ?>
         </p>
@@ -229,7 +229,7 @@ if ( empty( $exp_img_right ) ) {
     </div>
     
     <!-- Coluna Direita: Imagem -->
-    <div class="lg:col-span-7 relative flex justify-end">
+    <div class="min-w-0 relative flex justify-end">
       <div class="relative w-full aspect-[4/3] lg:aspect-auto lg:h-[720px] max-w-[800px]">
         <img src="<?php echo esc_url( $sobre_img ); ?>" alt="<?php echo esc_attr( strip_tags( $sobre_title ) ); ?>" loading="lazy" decoding="async" class="w-full h-full object-cover">
         
@@ -285,10 +285,10 @@ if ( empty( $exp_img_right ) ) {
       </svg>
     </button>
     
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center min-h-[560px] lg:min-h-[682px]">
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-8 lg:gap-14 items-center min-h-[560px] lg:min-h-[682px]">
       
       <!-- Left Side: Large Image -->
-      <div class="relative w-full h-full flex items-center">
+      <div class="min-w-0 relative w-full h-full flex items-center">
         <!-- Mobile Arrows (centered directly over main room photo) -->
         <button type="button" class="vbl-overview-rooms-prev lg:hidden absolute left-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] bg-white/90 flex items-center justify-center transition-all duration-300 cursor-pointer shadow-sm" aria-label="Quarto Anterior">
           <svg class="w-5 h-5" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -306,8 +306,8 @@ if ( empty( $exp_img_right ) ) {
       </div>
 
       <!-- Right Side: Content -->
-      <div class="flex flex-col justify-between h-full py-4 lg:py-6 pl-0 lg:pl-6">
-        <div>
+      <div class="min-w-0 w-full [container-type:inline-size] flex flex-col justify-between h-full py-4 lg:py-6 pl-0 lg:pl-6">
+        <div class="w-full min-w-0">
           <!-- Top Tagline -->
           <div class="flex items-center gap-4 mb-4">
             <div class="w-8 h-px bg-[var(--vbl-hotel-accent)]"></div>
@@ -315,7 +315,7 @@ if ( empty( $exp_img_right ) ) {
               <?php echo esc_html( $initial_room['subtitle'] ); ?>
             </span>
           </div>
-          <h2 id="vblOverviewRoomTitle" class="font-display text-[32px] sm:text-[42px] md:text-[52px] lg:text-[64px] leading-[1.05] text-[#0d5257] uppercase mb-8 transition-opacity duration-300 break-words">
+          <h2 id="vblOverviewRoomTitle" class="font-display text-[clamp(28px,9.8cqi,64px)] leading-[1.06] text-[#0d5257] uppercase mb-8 transition-opacity duration-300 w-full max-w-full break-words">
             <a id="vblOverviewRoomTitleLink" href="<?php echo esc_url( $initial_room['url'] ); ?>">
               <?php echo wp_kses_post( $initial_room['title'] ); ?>
             </a>

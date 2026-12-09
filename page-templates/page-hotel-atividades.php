@@ -145,17 +145,17 @@ if ( empty( $tratamentos_list ) || ! is_array( $tratamentos_list ) ) {
        2. APRESENTAÇÃO DAS ATIVIDADES
   =========================================== -->
   <section class="w-full py-20 lg:py-32 bg-white">
-    <div class="max-w-[1920px] mx-auto px-6 xl:px-[8.33%] grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+    <div class="max-w-[1920px] mx-auto px-6 xl:px-[8.33%] grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 lg:gap-16 xl:gap-20 items-center">
       
       <!-- Coluna Esquerda: Fotografia (Apresentação Atividades) -->
-      <div class="lg:col-span-5 relative flex justify-start">
+      <div class="min-w-0 relative flex justify-start">
         <div class="relative w-full lg:max-w-[560px] xl:max-w-[620px] aspect-[4/3] lg:aspect-square shadow-sm">
           <img src="<?php echo esc_url( $apres_img ); ?>" alt="<?php echo esc_attr( strip_tags( $apres_title ) ); ?>" class="w-full h-full object-cover">
         </div>
       </div>
 
       <!-- Coluna Direita: Textos -->
-      <div class="lg:col-span-7 flex flex-col items-start justify-center lg:pl-6 xl:pl-8">
+      <div class="min-w-0 w-full [container-type:inline-size] flex flex-col items-start justify-center lg:pl-6 xl:pl-8">
         
         <!-- Subtítulo com Traço Ciano -->
         <div class="flex items-center gap-4 mb-4">
@@ -166,7 +166,7 @@ if ( empty( $tratamentos_list ) || ! is_array( $tratamentos_list ) ) {
         </div>
 
         <!-- Título Display Serif -->
-        <h1 class="font-display text-[46px] sm:text-[58px] lg:text-[72px] xl:text-[84px] leading-[1.02] tracking-[1.5px] uppercase text-[#0d5257] mb-8 lg:mb-10 font-normal">
+        <h1 class="font-display text-[clamp(30px,9.4cqi,80px)] leading-[1.04] tracking-[1.5px] uppercase text-[#0d5257] mb-8 lg:mb-10 font-normal w-full max-w-full break-words">
           <?php echo wp_kses_post( $apres_title ); ?>
         </h1>
 

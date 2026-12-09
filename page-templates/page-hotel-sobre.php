@@ -152,10 +152,10 @@ if ( empty( $instalacoes ) ) {
        2. CONHEÇA O HOTEL (Apresentação da Unidade)
   =========================================== -->
   <section id="conheca-o-hotel" class="w-full py-20 lg:py-28 xl:py-32 bg-white">
-    <div class="max-w-[1920px] mx-auto px-6 xl:px-[8.33%] grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 xl:gap-24 items-start">
+    <div class="max-w-[1920px] mx-auto px-6 xl:px-[8.33%] grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 lg:gap-16 xl:gap-20 items-start">
       
       <!-- Coluna Esquerda: Imagem com Concha Sobreposta -->
-      <div class="lg:col-span-5 relative flex justify-start">
+      <div class="min-w-0 relative flex justify-start">
         <div class="relative w-full lg:max-w-[480px] aspect-[4/3] lg:aspect-[500/550] shadow-sm">
           <img src="<?php echo esc_url( $conheca_img ); ?>" alt="<?php echo esc_attr( strip_tags( $conheca_title ) ); ?>" class="w-full h-full object-cover">
           
@@ -167,7 +167,7 @@ if ( empty( $instalacoes ) ) {
       </div>
 
       <!-- Coluna Direita: Subtítulo, Título e Parágrafos Indentados -->
-      <div class="lg:col-span-7 flex flex-col items-start justify-start pt-2 lg:pt-4">
+      <div class="min-w-0 w-full [container-type:inline-size] flex flex-col items-start justify-start pt-2 lg:pt-4">
         
         <!-- Subtítulo -->
         <div class="flex items-center gap-3 mb-4">
@@ -178,7 +178,7 @@ if ( empty( $instalacoes ) ) {
         </div>
 
         <!-- Título Display -->
-        <h2 class="font-display text-[38px] sm:text-[46px] lg:text-[54px] xl:text-[62px] leading-[1.04] tracking-[1.5px] uppercase text-[#0d5257] mb-8 lg:mb-10 font-normal">
+        <h2 class="font-display text-[clamp(30px,9.4cqi,62px)] leading-[1.06] tracking-[1.5px] uppercase text-[#0d5257] mb-8 lg:mb-10 font-normal w-full max-w-full break-words">
           <?php echo wp_kses_post( $conheca_title ); ?>
         </h2>
 
