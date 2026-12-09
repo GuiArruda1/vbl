@@ -30,20 +30,20 @@ $lang_data      = function_exists( 'vbl_get_languages' ) ? vbl_get_languages() :
   <!-- ====== HEADER FIXO ====== -->
   <header id="headerFixo" class="font-body fixed top-0 left-0 w-full h-20 z-50 bg-white border-b border-[#eee8e5] <?php echo $header_initial; ?> transition-opacity duration-300">
     <div class="max-w-[1920px] mx-auto h-full flex items-center justify-between px-6 xl:px-10">
-      <nav class="hidden xl:flex items-center gap-6 xl:gap-10">
+      <nav class="hidden lg:flex items-center gap-4 xl:gap-10">
         <?php vbl_header_nav_items( 'fixo' ); ?>
       </nav>
       <a href="<?php echo esc_url( function_exists( 'pll_home_url' ) ? pll_home_url() : home_url( '/' ) ); ?>" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1">
         <img src="<?php echo vbl_img( 'logo-top.svg' ); ?>" alt="<?php bloginfo( 'name' ); ?>" class="h-7 xl:h-8 w-auto">
         <img src="<?php echo vbl_img( 'logo-bottom.svg' ); ?>" alt="" class="h-[8px] xl:h-[12px] w-auto">
       </a>
-      <div class="hidden xl:flex items-center gap-6 xl:gap-10">
-        <a href="<?php echo esc_url( function_exists( 'vbl_resolve_url' ) ? vbl_resolve_url( '/contactos' ) : home_url( '/contactos' ) ); ?>" class="vbl-nav-link text-[14px] tracking-[1.4px] uppercase text-[#0d5257]"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Contactos' ) : 'Contactos' ); ?></a>
+      <div class="hidden lg:flex items-center gap-4 xl:gap-10">
+        <a href="<?php echo esc_url( function_exists( 'vbl_resolve_url' ) ? vbl_resolve_url( '/contactos' ) : home_url( '/contactos' ) ); ?>" class="vbl-nav-link text-[12px] xl:text-[14px] tracking-[1.1px] xl:tracking-[1.4px] uppercase text-[#0d5257] whitespace-nowrap"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Contactos' ) : 'Contactos' ); ?></a>
         
         <!-- Language Switcher Desktop -->
         <?php if ( function_exists( 'vbl_render_language_switcher' ) ) { vbl_render_language_switcher( 'dark' ); } ?>
 
-        <a href="<?php echo esc_url( function_exists( 'pll_home_url' ) ? rtrim( pll_home_url(), '/' ) . '/#reservas' : home_url( '/#reservas' ) ); ?>" class="group vbl-btn-reservar flex items-center gap-16 px-4 py-2 border border-[#0d5257] text-[#0d5257] text-[14px] tracking-[1.4px] uppercase transition-all duration-500 ease-in-out">
+        <a href="<?php echo esc_url( function_exists( 'pll_home_url' ) ? rtrim( pll_home_url(), '/' ) . '/#reservas' : home_url( '/#reservas' ) ); ?>" class="group vbl-btn-reservar flex items-center gap-6 xl:gap-16 px-3 xl:px-4 py-2 border border-[#0d5257] text-[#0d5257] text-[12px] xl:text-[14px] tracking-[1.1px] xl:tracking-[1.4px] uppercase transition-all duration-500 ease-in-out whitespace-nowrap">
 			<span><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Reservar' ) : 'Reservar' ); ?></span>
 			<svg class="w-[10px] h-[10px] transition-transform duration-300 group-hover:rotate-45 fill-none" viewBox="0 0 11 11" fill="none">
 				<path d="M10.8535 10.5H9.85352V1.70703L0.707031 10.8535L0 10.1465L9.14648 1H0.353516V0H10.3535C10.6297 0 10.8535 0.223858 10.8535 0.5V10.5Z" fill="currentColor"/>
@@ -51,16 +51,16 @@ $lang_data      = function_exists( 'vbl_get_languages' ) ? vbl_get_languages() :
 		</a>
       </div>
       <!-- Mobile Hamburger Button -->
-      <button class="xl:hidden w-8 h-8 flex flex-col items-center justify-center gap-1.5 menu-toggle cursor-pointer" aria-label="<?php echo esc_attr( function_exists( 'vbl__' ) ? vbl__( 'Abrir Menu' ) : 'Abrir Menu' ); ?>" aria-expanded="false">
+      <button class="lg:hidden w-8 h-8 flex flex-col items-center justify-center gap-1.5 menu-toggle cursor-pointer" aria-label="<?php echo esc_attr( function_exists( 'vbl__' ) ? vbl__( 'Abrir Menu' ) : 'Abrir Menu' ); ?>" aria-expanded="false">
         <span class="w-6 h-px bg-[#0d5257]"></span>
         <span class="w-6 h-px bg-[#0d5257]"></span>
         <span class="w-4 h-px bg-[#0d5257] self-end"></span>
       </button>
 
       <!-- Mobile & Tablet RESERVAR Button -->
-      <div class="xl:hidden flex items-center gap-3">
+      <div class="lg:hidden flex items-center gap-3">
         <?php if ( function_exists( 'vbl_render_language_switcher' ) ) { vbl_render_language_switcher( 'dark', true ); } ?>
-        <a href="<?php echo esc_url( function_exists( 'pll_home_url' ) ? rtrim( pll_home_url(), '/' ) . '/#reservas' : home_url( '/#reservas' ) ); ?>" class="vbl-btn-reservar group hidden [@media(min-width:426px)_and_(max-width:1279px)]:flex items-center gap-2 sm:gap-4 px-3 py-1.5 sm:px-4 sm:py-2 border border-[#0d5257] text-[#0d5257] text-[12px] sm:text-[14px] tracking-[1.2px] sm:tracking-[1.4px] uppercase transition-all duration-300">
+        <a href="<?php echo esc_url( function_exists( 'pll_home_url' ) ? rtrim( pll_home_url(), '/' ) . '/#reservas' : home_url( '/#reservas' ) ); ?>" class="vbl-btn-reservar group hidden [@media(min-width:426px)_and_(max-width:1023px)]:flex items-center gap-2 sm:gap-4 px-3 py-1.5 sm:px-4 sm:py-2 border border-[#0d5257] text-[#0d5257] text-[12px] sm:text-[14px] tracking-[1.2px] sm:tracking-[1.4px] uppercase transition-all duration-300">
           <span><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Reservar' ) : 'Reservar' ); ?></span>
           <svg class="w-[9px] h-[9px] sm:w-[10px] sm:h-[10px] transition-transform duration-300 group-hover:rotate-45" viewBox="0 0 11 11" fill="none" aria-hidden="true">
             <path d="M10.8535 10.5H9.85352V1.70703L0.707031 10.8535L0 10.1465L9.14648 1H0.353516V0H10.3535C10.6297 0 10.8535 0.223858 10.8535 0.5V10.5Z" fill="currentColor"/>
@@ -71,7 +71,7 @@ $lang_data      = function_exists( 'vbl_get_languages' ) ? vbl_get_languages() :
   </header>
 
   <!-- ====== MEGA MENU — Dropdown Hotéis ====== -->
-  <div id="megaMenu" class="vbl-mega-menu hidden xl:block border-b border-[#eee8e5] max-h-0 overflow-hidden opacity-0 transition-all duration-[400ms] ease-in-out" style="background:#ffffff;z-index:45">
+  <div id="megaMenu" class="vbl-mega-menu hidden lg:block border-b border-[#eee8e5] max-h-0 overflow-hidden opacity-0 transition-all duration-[400ms] ease-in-out" style="background:#ffffff;z-index:45">
     <div class="max-w-[1920px] mx-auto px-[clamp(24px,3.33vw,64px)] py-[clamp(32px,2.92vw,56px)] flex items-start justify-between gap-[clamp(16px,1.25vw,24px)]">
       <?php
       $mega_hotels = function_exists( 'vbl_get_mega_menu_hotels' ) ? vbl_get_mega_menu_hotels() : array();
@@ -94,7 +94,7 @@ $lang_data      = function_exists( 'vbl_get_languages' ) ? vbl_get_languages() :
   </div>
 
   <!-- ====== MOBILE MENU OVERLAY ====== -->
-  <div id="mobileMenu" class="fixed inset-0 z-[60] bg-white translate-x-full transition-transform duration-300 ease-out xl:hidden overflow-y-auto">
+  <div id="mobileMenu" class="fixed inset-0 z-[60] bg-white translate-x-full transition-transform duration-300 ease-out lg:hidden overflow-y-auto">
     <div class="flex items-center justify-between px-6 h-20">
       <a href="<?php echo esc_url( function_exists( 'pll_home_url' ) ? pll_home_url() : home_url( '/' ) ); ?>" class="flex flex-col items-center gap-1">
         <img src="<?php echo vbl_img( 'logo-top.svg' ); ?>" alt="<?php bloginfo( 'name' ); ?>" class="h-7 w-auto">
@@ -246,7 +246,7 @@ function vbl_header_nav_items( $variant = 'fixo' ) {
                 $title = function_exists( 'vbl__' ) ? vbl__( $item->title ) : $item->title;
                 $url   = function_exists( 'vbl_resolve_url' ) ? vbl_resolve_url( $item->url ) : $item->url;
 
-                echo '<a href="' . esc_url( $url ) . '" class="' . $hover_class . ' text-[14px] tracking-[1.4px] uppercase ' . $color . $extra . '"' . $mega_attr . '>' . esc_html( $title ) . $arrow . '</a>';
+                echo '<a href="' . esc_url( $url ) . '" class="' . $hover_class . ' text-[12px] xl:text-[14px] tracking-[1.1px] xl:tracking-[1.4px] uppercase whitespace-nowrap ' . $color . $extra . '"' . $mega_attr . '>' . esc_html( $title ) . $arrow . '</a>';
             }
             return;
         }
@@ -271,7 +271,7 @@ function vbl_header_nav_items( $variant = 'fixo' ) {
         $label = function_exists( 'vbl__' ) ? vbl__( $item['label'] ) : $item['label'];
         $url   = function_exists( 'vbl_resolve_url' ) ? vbl_resolve_url( $item['url'] ) : home_url( $item['url'] );
 
-        echo '<a href="' . esc_url( $url ) . '" class="' . $hover_class . ' text-[14px] tracking-[1.4px] uppercase ' . $color . $extra . '"' . $mega_attr . '>' . esc_html( $label ) . $arrow . '</a>';
+        echo '<a href="' . esc_url( $url ) . '" class="' . $hover_class . ' text-[12px] xl:text-[14px] tracking-[1.1px] xl:tracking-[1.4px] uppercase whitespace-nowrap ' . $color . $extra . '"' . $mega_attr . '>' . esc_html( $label ) . $arrow . '</a>';
     }
 }
 
@@ -291,7 +291,7 @@ function vbl_fallback_menu() {
         $mega = ! empty( $item['dropdown'] ) ? ' data-mega-trigger' : '';
         $label = function_exists( 'vbl__' ) ? vbl__( $item['label'] ) : $item['label'];
         $url   = function_exists( 'vbl_resolve_url' ) ? vbl_resolve_url( $item['url'] ) : home_url( $item['url'] );
-        echo '<a href="' . esc_url( $url ) . '" class="vbl-nav-link text-[14px] tracking-[1.4px] uppercase text-[#0d5257]' . $extra . '"' . $mega . '>' . esc_html( $label ) . $dropdown . '</a>';
+        echo '<a href="' . esc_url( $url ) . '" class="vbl-nav-link text-[12px] xl:text-[14px] tracking-[1.1px] xl:tracking-[1.4px] uppercase text-[#0d5257] whitespace-nowrap' . $extra . '"' . $mega . '>' . esc_html( $label ) . $dropdown . '</a>';
     }
 }
 
@@ -356,7 +356,7 @@ class VBL_Nav_Walker extends Walker_Nav_Menu {
         $title = function_exists( 'vbl__' ) ? vbl__( $item->title ) : $item->title;
         $url   = function_exists( 'vbl_resolve_url' ) ? vbl_resolve_url( $item->url ) : $item->url;
 
-        $output .= '<a href="' . esc_url( $url ) . '" class="' . $hover . ' text-[14px] tracking-[1.4px] uppercase ' . $color . $extra_classes . '"' . $mega . '>' . esc_html( $title ) . $dropdown . '</a>';
+        $output .= '<a href="' . esc_url( $url ) . '" class="' . $hover . ' text-[12px] xl:text-[14px] tracking-[1.1px] xl:tracking-[1.4px] uppercase whitespace-nowrap ' . $color . $extra_classes . '"' . $mega . '>' . esc_html( $title ) . $dropdown . '</a>';
     }
 
     public function end_el( &$output, $item, $depth = 0, $args = null ) {}

@@ -255,8 +255,8 @@ body.admin-bar .header-fixo {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 64px;
-  height: 64px;
+  width: clamp(44px, 4vw, 64px);
+  height: clamp(44px, 4vw, 64px);
   background: transparent;
   border: 1px solid #bc945b;
   cursor: pointer;
@@ -265,8 +265,8 @@ body.admin-bar .header-fixo {
 }
 
 .vbl-arrow-btn img {
-  width: 27px;
-  height: 27px;
+  width: clamp(18px, 1.7vw, 27px);
+  height: clamp(18px, 1.7vw, 27px);
   transition: filter 0.25s ease;
 }
 

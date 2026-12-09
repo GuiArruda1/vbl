@@ -81,11 +81,11 @@ $frase2_desc  = vbl_field( 'vbl_frase2_desc', false, '' );
 ?>
 
   <!-- ====== BANNER ====== -->
-  <section class="relative w-full h-[75vh] min-h-[660px] sm:min-h-[720px] xl:h-screen xl:max-h-[990px] overflow-hidden">
+  <section class="relative w-full h-[75vh] min-h-[660px] sm:min-h-[720px] lg:h-screen lg:max-h-[990px] overflow-hidden">
     <!-- Header transparente sobre banner -->
-    <div class="absolute top-0 left-0 w-full h-20 xl:h-[144px] z-20">
+    <div class="absolute top-0 left-0 w-full h-20 lg:h-[112px] xl:h-[144px] z-20">
       <div class="max-w-[1920px] mx-auto h-full flex items-center justify-between px-6 xl:px-10">
-        <nav class="font-body hidden xl:flex items-center gap-6 xl:gap-10">
+        <nav class="font-body hidden lg:flex items-center gap-4 xl:gap-10">
           <?php
           wp_nav_menu( array(
               'theme_location' => 'primary',
@@ -97,22 +97,22 @@ $frase2_desc  = vbl_field( 'vbl_frase2_desc', false, '' );
           ?>
         </nav>
         <a href="<?php echo esc_url( function_exists( 'pll_home_url' ) ? pll_home_url() : home_url( '/' ) ); ?>" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-2">
-          <img src="<?php echo vbl_img( 'logo-top-white.svg' ); ?>" alt="<?php bloginfo( 'name' ); ?>" class="h-7 xl:h-[48px] w-auto">
-          <img src="<?php echo vbl_img( 'logo-bottom-white.svg' ); ?>" alt="" class="h-[10px] xl:h-[14px] w-auto">
+          <img src="<?php echo vbl_img( 'logo-top-white.svg' ); ?>" alt="<?php bloginfo( 'name' ); ?>" class="h-7 lg:h-9 xl:h-[48px] w-auto">
+          <img src="<?php echo vbl_img( 'logo-bottom-white.svg' ); ?>" alt="" class="h-[10px] lg:h-[12px] xl:h-[14px] w-auto">
         </a>
-        <div class="font-body hidden xl:flex items-center gap-6 xl:gap-10">
-          <a href="<?php echo esc_url( function_exists( 'vbl_resolve_url' ) ? vbl_resolve_url( '/contactos' ) : home_url( '/contactos' ) ); ?>" class="vbl-nav-link-white text-[14px] tracking-[1.4px] uppercase text-white"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Contactos' ) : 'Contactos' ); ?></a>
+        <div class="font-body hidden lg:flex items-center gap-4 xl:gap-10">
+          <a href="<?php echo esc_url( function_exists( 'vbl_resolve_url' ) ? vbl_resolve_url( '/contactos' ) : home_url( '/contactos' ) ); ?>" class="vbl-nav-link-white text-[12px] xl:text-[14px] tracking-[1.1px] xl:tracking-[1.4px] uppercase text-white whitespace-nowrap"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Contactos' ) : 'Contactos' ); ?></a>
           <?php if ( function_exists( 'vbl_render_language_switcher' ) ) { vbl_render_language_switcher( 'white' ); } ?>
-          	<a href="#reservas" class="group vbl-btn-reservar flex items-center gap-16 px-4 py-2 border border-white text-white text-[14px] tracking-[1.4px] uppercase transition-all duration-500 ease-in-out">
+          	<a href="#reservas" class="group vbl-btn-reservar flex items-center gap-6 xl:gap-16 px-3 xl:px-4 py-2 border border-white text-white text-[12px] xl:text-[14px] tracking-[1.1px] xl:tracking-[1.4px] uppercase transition-all duration-500 ease-in-out whitespace-nowrap">
 				<span><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Reservar' ) : 'Reservar' ); ?></span>
 				<img src="<?php echo vbl_img( 'seta-branca.svg' ); ?>" alt="" class="w-[10px] h-[10px] transition-transform duration-300 group-hover:rotate-45">
 			</a>			
         </div>
-        <button class="xl:hidden w-8 h-8 flex flex-col items-center justify-center gap-1.5 menu-toggle" aria-label="<?php echo esc_attr( function_exists( 'vbl__' ) ? vbl__( 'Menu' ) : 'Menu' ); ?>">
+        <button class="lg:hidden w-8 h-8 flex flex-col items-center justify-center gap-1.5 menu-toggle" aria-label="<?php echo esc_attr( function_exists( 'vbl__' ) ? vbl__( 'Menu' ) : 'Menu' ); ?>">
           <span class="w-6 h-px bg-white"></span><span class="w-6 h-px bg-white"></span><span class="w-4 h-px bg-white self-end"></span>
         </button>
 		<!-- reservar semi mobile -->
-		<a href="#reservas" class="hidden [@media(min-width:426px)_and_(max-width:1279px)]:flex font-body group items-center gap-16 px-4 py-2 border border-white text-white text-[14px] tracking-[1.4px] uppercase transition-all duration-500 ease-in-out">
+		<a href="#reservas" class="hidden [@media(min-width:426px)_and_(max-width:1023px)]:flex font-body group items-center gap-16 px-4 py-2 border border-white text-white text-[14px] tracking-[1.4px] uppercase transition-all duration-500 ease-in-out">
 			<span><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Reservar' ) : 'Reservar' ); ?></span>
 			<img src="<?php echo vbl_img( 'seta-branca.svg' ); ?>" alt="" class="w-[10px] h-[10px] transition-transform duration-300 group-hover:rotate-45">
 		</a>
@@ -137,10 +137,10 @@ $frase2_desc  = vbl_field( 'vbl_frase2_desc', false, '' );
 		<h1 class="font-display text-white text-[28px] leading-[34px] md:text-[48px] md:leading-[54px] lg:text-[64px] lg:leading-[70px] xl:text-[clamp(72px,5.42vw,104px)] xl:leading-[clamp(72px,5.42vw,104px)] uppercase text-center" style="text-shadow:0 4px 20px rgba(0,0,0,0.45),0 1px 6px rgba(0,0,0,0.3)"><span class="text-[#EEE8E5]"><?php echo esc_html( $banner_line1 ); ?></span><br><span><?php echo esc_html( $banner_line2 ); ?></span></h1>
     </div>
     <!-- ====== BARRA PESQUISA / MOTOR DE RESERVAS ====== -->
-    <div id="reservas" class="vbl-booking-engine font-body absolute bottom-4 sm:bottom-6 xl:bottom-[80px] left-3 right-3 sm:left-6 sm:right-6 xl:left-1/2 xl:-translate-x-1/2 z-30 w-auto xl:w-[1320px] max-w-[96vw]">
+    <div id="reservas" class="vbl-booking-engine font-body absolute bottom-4 sm:bottom-6 lg:bottom-[56px] xl:bottom-[80px] left-3 right-3 sm:left-6 sm:right-6 lg:left-1/2 lg:right-auto lg:-translate-x-1/2 z-30 w-auto lg:w-[980px] xl:w-[1320px] max-w-[96vw]">
       
       <!-- Barra pesquisa (mobile/tablet) -->
-      <div class="font-body flex flex-col border border-white/60 bg-black/40 backdrop-blur-md xl:hidden">
+      <div class="font-body flex flex-col border border-white/60 bg-black/40 backdrop-blur-md lg:hidden">
         <div class="grid grid-cols-2">
           <!-- Onde Mobile -->
           <div class="vbl-field-trigger min-w-0 relative flex flex-col justify-center gap-1 px-4 py-3 cursor-pointer" data-target="dropdownWhere">
@@ -184,11 +184,11 @@ $frase2_desc  = vbl_field( 'vbl_frase2_desc', false, '' );
       </div>
 
       <!-- Barra pesquisa (desktop) — Idêntica à Imagem de Referência -->
-      <div class="font-body hidden xl:flex items-stretch border border-white/60 h-[66px] bg-transparent backdrop-blur-[2px]">
+      <div class="font-body hidden lg:flex items-stretch border border-white/60 h-[62px] xl:h-[66px] bg-transparent backdrop-blur-[2px]">
         <!-- Onde Desktop -->
-        <div class="vbl-field-trigger flex-1 flex flex-col justify-center gap-1.5 px-8 xl:px-12 cursor-pointer hover:bg-white/5 transition-colors relative" data-target="dropdownWhere">
+        <div class="vbl-field-trigger flex-1 min-w-0 flex flex-col justify-center gap-1.5 px-4 xl:px-10 2xl:px-12 cursor-pointer hover:bg-white/5 transition-colors relative" data-target="dropdownWhere">
           <span class="text-[10px] tracking-[1px] uppercase text-white/70"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Onde' ) : 'Onde' ); ?></span>
-          <span class="text-[14px] tracking-[1.4px] uppercase text-white flex items-center justify-between gap-3 whitespace-nowrap">
+          <span class="text-[12px] xl:text-[14px] tracking-[1.1px] xl:tracking-[1.4px] uppercase text-white flex items-center justify-between gap-2 xl:gap-3 whitespace-nowrap">
             <span class="vbl-selected-hotel truncate"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'todos os hotéis' ) : 'todos os hotéis' ); ?></span>
             <img src="<?php echo vbl_img( 'vector-dropdown-white.svg' ); ?>" alt="" class="w-2 h-1 flex-shrink-0">
           </span>
@@ -197,9 +197,9 @@ $frase2_desc  = vbl_field( 'vbl_frase2_desc', false, '' );
         <div class="w-px h-8 bg-white/40 self-center flex-shrink-0"></div>
         
         <!-- Quando Desktop -->
-        <div class="vbl-field-trigger flex-1 flex flex-col justify-center gap-1.5 px-8 xl:px-12 cursor-pointer hover:bg-white/5 transition-colors relative" data-target="dropdownWhen">
+        <div class="vbl-field-trigger flex-1 min-w-0 flex flex-col justify-center gap-1.5 px-4 xl:px-10 2xl:px-12 cursor-pointer hover:bg-white/5 transition-colors relative" data-target="dropdownWhen">
           <span class="text-[10px] tracking-[1px] uppercase text-white/70"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Quando' ) : 'Quando' ); ?></span>
-          <span class="text-[14px] tracking-[1.4px] uppercase text-white flex items-center justify-between gap-3 whitespace-nowrap">
+          <span class="text-[12px] xl:text-[14px] tracking-[1.1px] xl:tracking-[1.4px] uppercase text-white flex items-center justify-between gap-2 xl:gap-3 whitespace-nowrap">
             <span class="vbl-selected-dates truncate"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Entrada · Saída' ) : 'Entrada · Saída' ); ?></span>
             <img src="<?php echo vbl_img( 'vector-dropdown-white.svg' ); ?>" alt="" class="w-2 h-1 flex-shrink-0">
           </span>
@@ -208,9 +208,9 @@ $frase2_desc  = vbl_field( 'vbl_frase2_desc', false, '' );
         <div class="w-px h-8 bg-white/40 self-center flex-shrink-0"></div>
         
         <!-- Quem Desktop -->
-        <div class="vbl-field-trigger flex-1 flex flex-col justify-center gap-1.5 px-8 xl:px-12 cursor-pointer hover:bg-white/5 transition-colors relative" data-target="dropdownWho">
+        <div class="vbl-field-trigger flex-1 min-w-0 flex flex-col justify-center gap-1.5 px-4 xl:px-10 2xl:px-12 cursor-pointer hover:bg-white/5 transition-colors relative" data-target="dropdownWho">
           <span class="text-[10px] tracking-[1px] uppercase text-white/70"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Quem' ) : 'Quem' ); ?></span>
-          <span class="text-[14px] tracking-[1.4px] uppercase text-white flex items-center justify-between gap-3 whitespace-nowrap">
+          <span class="text-[12px] xl:text-[14px] tracking-[1.1px] xl:tracking-[1.4px] uppercase text-white flex items-center justify-between gap-2 xl:gap-3 whitespace-nowrap">
             <span class="vbl-selected-guests truncate"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( '2 adultos · 1 quarto' ) : '2 adultos · 1 quarto' ); ?></span>
             <img src="<?php echo vbl_img( 'vector-dropdown-white.svg' ); ?>" alt="" class="w-2 h-1 flex-shrink-0">
           </span>
@@ -219,16 +219,16 @@ $frase2_desc  = vbl_field( 'vbl_frase2_desc', false, '' );
         <div class="w-px h-8 bg-white/40 self-center flex-shrink-0"></div>
         
         <!-- Promoção Desktop -->
-        <label class="flex-1 flex flex-col justify-center gap-1.5 px-8 xl:px-12 cursor-text hover:bg-white/5 transition-colors">
+        <label class="flex-1 min-w-0 flex flex-col justify-center gap-1.5 px-4 xl:px-10 2xl:px-12 cursor-text hover:bg-white/5 transition-colors">
           <span class="text-[10px] tracking-[1px] uppercase text-white/70"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Promoção' ) : 'Promoção' ); ?></span>
-          <input type="text" name="promocode" class="vbl-promo-input w-full bg-transparent border-0 p-0 text-[14px] tracking-[1.4px] uppercase text-white placeholder-white/90 focus:outline-none focus:ring-0" placeholder="<?php echo esc_attr( function_exists( 'vbl__' ) ? vbl__( 'Código' ) : 'Código' ); ?>" aria-label="<?php echo esc_attr( function_exists( 'vbl__' ) ? vbl__( 'Código promocional' ) : 'Código promocional' ); ?>" autocomplete="off" maxlength="40">
+          <input type="text" name="promocode" class="vbl-promo-input w-full bg-transparent border-0 p-0 text-[12px] xl:text-[14px] tracking-[1.1px] xl:tracking-[1.4px] uppercase text-white placeholder-white/90 focus:outline-none focus:ring-0" placeholder="<?php echo esc_attr( function_exists( 'vbl__' ) ? vbl__( 'Código' ) : 'Código' ); ?>" aria-label="<?php echo esc_attr( function_exists( 'vbl__' ) ? vbl__( 'Código promocional' ) : 'Código promocional' ); ?>" autocomplete="off" maxlength="40">
         </label>
         
         <div class="w-px h-8 bg-white/40 self-center flex-shrink-0"></div>
         
         <!-- Pesquisar Desktop -->
-        <button type="button" class="vbl-search-submit group flex-1 max-w-[280px] flex items-center justify-between px-8 xl:px-12 cursor-pointer bg-transparent hover:bg-white/10 transition-all duration-300">
-          <span class="text-[14px] tracking-[1.4px] uppercase text-white font-medium whitespace-nowrap"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Pesquisar' ) : 'Pesquisar' ); ?></span>
+        <button type="button" class="vbl-search-submit group flex-1 max-w-[180px] xl:max-w-[280px] flex items-center justify-between px-5 xl:px-10 2xl:px-12 cursor-pointer bg-transparent hover:bg-white/10 transition-all duration-300">
+          <span class="text-[12px] xl:text-[14px] tracking-[1.1px] xl:tracking-[1.4px] uppercase text-white font-medium whitespace-nowrap"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Pesquisar' ) : 'Pesquisar' ); ?></span>
           <img src="<?php echo vbl_img( 'seta-branca.svg' ); ?>" alt="" class="w-[10px] h-[10px] transition-transform duration-300 group-hover:rotate-45">
         </button>
       </div>
@@ -263,7 +263,7 @@ $frase2_desc  = vbl_field( 'vbl_frase2_desc', false, '' );
       </div>
 
       <!-- 2. Dropdown Quando (Datas) -->
-      <div id="vblDropdownWhen" class="vbl-popup-when vbl-booking-popup font-body hidden absolute bottom-[calc(100%+12px)] left-0 xl:left-[24%] w-full sm:w-[400px] bg-black/60 backdrop-blur-md border border-white/60 shadow-[0_20px_50px_rgba(0,0,0,0.5)] p-5 text-white z-50 rounded-none">
+      <div id="vblDropdownWhen" class="vbl-popup-when vbl-booking-popup font-body hidden absolute bottom-[calc(100%+12px)] left-0 lg:left-[24%] w-full sm:w-[400px] bg-black/60 backdrop-blur-md border border-white/60 shadow-[0_20px_50px_rgba(0,0,0,0.5)] p-5 text-white z-50 rounded-none">
         <div class="flex items-center justify-between mb-4 pb-2 border-b border-white/20">
           <span class="text-[11px] uppercase tracking-[1px] text-white/70 font-medium"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Selecione as Datas da Estadia' ) : 'Selecione as Datas da Estadia' ); ?></span>
           <button type="button" class="vbl-close-popup text-white/60 hover:text-white text-lg leading-none cursor-pointer" aria-label="<?php echo esc_attr( function_exists( 'vbl__' ) ? vbl__( 'Fechar' ) : 'Fechar' ); ?>">&times;</button>
@@ -285,7 +285,7 @@ $frase2_desc  = vbl_field( 'vbl_frase2_desc', false, '' );
       </div>
 
       <!-- 3. Dropdown Quem (Hóspedes & Quartos) -->
-      <div id="vblDropdownWho" class="vbl-popup-who vbl-booking-popup font-body hidden absolute bottom-[calc(100%+12px)] left-0 xl:left-[48%] w-full sm:w-[360px] bg-black/60 backdrop-blur-md border border-white/60 shadow-[0_20px_50px_rgba(0,0,0,0.5)] p-5 text-white z-50 rounded-none">
+      <div id="vblDropdownWho" class="vbl-popup-who vbl-booking-popup font-body hidden absolute bottom-[calc(100%+12px)] left-0 lg:left-[48%] w-full sm:w-[360px] bg-black/60 backdrop-blur-md border border-white/60 shadow-[0_20px_50px_rgba(0,0,0,0.5)] p-5 text-white z-50 rounded-none">
         <div class="flex items-center justify-between mb-4 pb-2 border-b border-white/20">
           <span class="text-[11px] uppercase tracking-[1px] text-white/70 font-medium"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Hóspedes e Quartos' ) : 'Hóspedes e Quartos' ); ?></span>
           <button type="button" class="vbl-close-popup text-white/60 hover:text-white text-lg leading-none cursor-pointer" aria-label="<?php echo esc_attr( function_exists( 'vbl__' ) ? vbl__( 'Fechar' ) : 'Fechar' ); ?>">&times;</button>
@@ -338,9 +338,9 @@ $frase2_desc  = vbl_field( 'vbl_frase2_desc', false, '' );
   </section>
 
   <!-- ====== SOBRE ====== -->
-  <section class="max-w-[1920px] mx-auto px-6 md:px-10 xl:px-[160px] py-16 xl:py-[100px]">
+  <section class="max-w-[1920px] mx-auto px-6 md:px-10 lg:px-[clamp(48px,8.33vw,160px)] py-16 lg:py-[clamp(64px,5.2vw,100px)]">
     <!-- Mobile -->
-    <div class="flex flex-col gap-10 xl:hidden">
+    <div class="flex flex-col gap-10 lg:hidden">
       <img src="<?php echo esc_url( $sobre_img ); ?>" alt="Vila Baleira" loading="lazy" decoding="async" class="w-full object-cover">
       <div class="flex flex-col gap-6">
         <div class="flex items-center gap-4">
@@ -349,29 +349,29 @@ $frase2_desc  = vbl_field( 'vbl_frase2_desc', false, '' );
         </div>
         <h2 class="font-display text-[36px] leading-[40px] md:text-[64px] md:leading-[68px] text-[#0d5257] uppercase"><?php echo wp_kses_post( $sobre_title ); ?></h2>
         
-		<div class="flex flex-col gap-6 md:gap-8 max-w-[480px] [@media(min-width:1024px)_and_(max-width:1279px)]:max-w-full w-full">
-			<p class="font-body font-light text-[16px] leading-[24px] [@media(min-width:1024px)_and_(max-width:1279px)]:text-justify"><?php echo esc_html( $sobre_text ); ?></p>
+		<div class="flex flex-col gap-6 md:gap-8 max-w-[480px] w-full">
+			<p class="font-body font-light text-[16px] leading-[24px]"><?php echo esc_html( $sobre_text ); ?></p>
 			<a href="<?php echo esc_url( function_exists( 'vbl_resolve_url' ) ? vbl_resolve_url( $sobre_link ) : home_url( $sobre_link ) ); ?>" class="inline-flex items-center gap-16 px-4 py-2 border-t border-b border-[#bc945b] text-[#bc945b] text-[14px] tracking-[1.4px] uppercase self-start"><span class="font-body"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Descobrir' ) : 'Descobrir' ); ?></span><img src="<?php echo vbl_img( 'seta-dourada.svg' ); ?>" alt="" class="w-[10px] h-[10px]"></a>
 		</div>
 		  
       </div>
     </div>
     <!-- Desktop -->
-    <div class="hidden xl:flex relative items-stretch min-h-[600px]" style="aspect-ratio: 1600/720;">
+    <div class="hidden lg:flex relative items-stretch min-h-[460px] xl:min-h-[600px]" style="aspect-ratio: 1600/720;">
       <div class="w-[40.8%] flex-shrink-0 relative">
         <img src="<?php echo esc_url( $sobre_img ); ?>" alt="Vila Baleira" loading="lazy" decoding="async" class="w-full h-full object-cover">
       </div>
-      <div class="w-[59.2%] pl-[5%] flex flex-col justify-center gap-8 xl:gap-12 py-8">
-        <div class="flex flex-col gap-[24px] max-w-full">
+      <div class="w-[59.2%] pl-[5%] flex flex-col justify-center gap-6 xl:gap-12 py-6 xl:py-8">
+        <div class="flex flex-col gap-4 xl:gap-[24px] max-w-full">
           <div class="flex items-center gap-4">
             <div class="w-10 h-px bg-[#BC945B] flex-shrink-0"></div>
-            <span class="font-body text-[14px] tracking-[1.4px] uppercase text-[#0d5257]"><?php echo esc_html( $sobre_subtitle ); ?></span>
+            <span class="font-body text-[12px] xl:text-[14px] tracking-[1.4px] uppercase text-[#0d5257]"><?php echo esc_html( $sobre_subtitle ); ?></span>
           </div>
-          <h2 class="font-display text-[clamp(44px,4.2vw,88px)] leading-[1.06] text-[#0d5257] uppercase break-words"><?php echo wp_kses_post( $sobre_title ); ?></h2>
+          <h2 class="font-display text-[clamp(40px,4.2vw,88px)] leading-[1.06] text-[#0d5257] uppercase break-words"><?php echo wp_kses_post( $sobre_title ); ?></h2>
         </div>
-        <div class="pl-[8.5%] max-w-[540px] flex flex-col gap-[32px] xl:gap-[40px]">
-          <p class="font-body font-light text-[16px] leading-[24px]"><?php echo esc_html( $sobre_text ); ?></p>
-          <a href="<?php echo esc_url( function_exists( 'vbl_resolve_url' ) ? vbl_resolve_url( $sobre_link ) : home_url( $sobre_link ) ); ?>" class="group vbl-btn font-body inline-flex items-center gap-16 px-4 py-2 border-t border-b border-[#bc945b] text-[#bc945b] text-[14px] tracking-[1.4px] uppercase self-start transition-all duration-500 ease-in-out">
+        <div class="pl-[6%] xl:pl-[8.5%] max-w-[540px] flex flex-col gap-6 xl:gap-[40px]">
+          <p class="font-body font-light text-[clamp(14px,1.05vw,16px)] leading-[1.5]"><?php echo esc_html( $sobre_text ); ?></p>
+          <a href="<?php echo esc_url( function_exists( 'vbl_resolve_url' ) ? vbl_resolve_url( $sobre_link ) : home_url( $sobre_link ) ); ?>" class="group vbl-btn font-body inline-flex items-center gap-10 xl:gap-16 px-4 py-2 border-t border-b border-[#bc945b] text-[#bc945b] text-[13px] xl:text-[14px] tracking-[1.4px] uppercase self-start transition-all duration-500 ease-in-out">
 			<span><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Descobrir' ) : 'Descobrir' ); ?></span>
 			<svg class="w-[10px] h-[10px] transition-transform duration-300 group-hover:rotate-45 fill-none" viewBox="0 0 11 11" fill="none">
 				<path d="M10.8535 10.5H9.85352V1.70703L0.707031 10.8535L0 10.1465L9.14648 1H0.353516V0H10.3535C10.6297 0 10.8535 0.223858 10.8535 0.5V10.5Z" fill="currentColor"/>
@@ -385,7 +385,7 @@ $frase2_desc  = vbl_field( 'vbl_frase2_desc', false, '' );
 
   <!-- ====== FRASE 1 ====== -->
   <!-- Mobile -->
-  <section class="relative w-full h-[50vh] md:h-[65vh] overflow-hidden xl:hidden">
+  <section class="relative w-full h-[50vh] md:h-[65vh] overflow-hidden lg:hidden">
     <img src="<?php echo esc_url( $frase1_bg ); ?>" alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">
     <div class="absolute inset-0" style="background:rgba(29,29,27,0.2);mix-blend-mode:multiply"></div>
     <div class="relative z-10 flex items-center justify-center h-full px-6">
@@ -399,20 +399,20 @@ $frase2_desc  = vbl_field( 'vbl_frase2_desc', false, '' );
   <!-- Desktop -->
   
 
-	<section class="relative w-full overflow-hidden hidden xl:block" style="aspect-ratio: 1920/787;">
+	<section class="relative w-full overflow-hidden hidden lg:block min-h-[420px]" style="aspect-ratio: 1920/787;">
 		<img src="<?php echo esc_url( $frase1_bg ); ?>" alt="" class="absolute inset-0 w-full h-full object-cover">
 		<div class="absolute inset-0" style="background:rgba(29,29,27,0.2);mix-blend-mode:multiply"></div>
 
 		<!-- Contentor Centrado -->
 		<div class="absolute inset-0 flex flex-col justify-center items-center text-center">
 			<div class="flex flex-col gap-[1vw]">
-				<p class="font-display text-[clamp(64px,5.21vw,100px)] [@media(min-width:1337px)]:text-[clamp(64px,4.21vw,100px)] leading-none text-white uppercase whitespace-nowrap  mr-[10%]">
+				<p class="font-display text-[clamp(44px,4.5vw,100px)] leading-none text-white uppercase whitespace-nowrap mr-[10%]">
 					<?php echo esc_html( $frase1_line1 ); ?>
 				</p>
-				<p class="font-display self-end text-[clamp(64px,5.21vw,100px)] [@media(min-width:1337px)]:text-[clamp(64px,4.21vw,100px)] leading-none text-white uppercase italic whitespace-nowrap ml-[15%]">
+				<p class="font-display self-end text-[clamp(44px,4.5vw,100px)] leading-none text-white uppercase italic whitespace-nowrap ml-[15%]">
 					<?php echo esc_html( $frase1_line2 ); ?>
 				</p>
-				<p class="font-display self-end text-[clamp(64px,5.21vw,100px)] [@media(min-width:1337px)]:text-[clamp(64px,4.21vw,100px)] leading-none text-white uppercase whitespace-nowrap">
+				<p class="font-display self-end text-[clamp(44px,4.5vw,100px)] leading-none text-white uppercase whitespace-nowrap">
 					<?php echo esc_html( $frase1_line3 ); ?>
 				</p>
 			</div>
@@ -421,41 +421,43 @@ $frase2_desc  = vbl_field( 'vbl_frase2_desc', false, '' );
 
 
   <!-- ====== HOTÉIS — DINÂMICO ====== -->
-  <section id="hoteis-section" class="max-w-[1920px] mx-auto px-6 md:px-10 xl:px-[160px] py-16 xl:py-[100px]">
-    <!-- Mobile/Tablet -->
-    <div class="flex flex-col gap-6 xl:hidden">
+  <section id="hoteis-section" class="max-w-[1920px] mx-auto px-6 md:px-[clamp(56px,8.33vw,160px)] py-16 lg:py-[clamp(64px,5.2vw,100px)]">
+    <!-- Mobile (<768px) -->
+    <div class="flex flex-col gap-6 md:hidden">
       <div class="flex items-center gap-4">
         <div class="w-10 h-px bg-[#BC945B] flex-shrink-0"></div>
         <span class="font-body text-[14px] tracking-[1.4px] uppercase text-[#0d5257]"><?php echo esc_html( $hoteis_subtitle ); ?></span>
       </div>
-      <h2 class="font-display text-[48px] leading-[52px] md:text-[72px] md:leading-[76px] text-[#0d5257] uppercase transition-opacity duration-300" id="mobileHotelTitle"><?php echo esc_html( $h_first['title'] ); ?></h2>
+      <h2 class="font-display text-[48px] leading-[52px] text-[#0d5257] uppercase transition-opacity duration-300" id="mobileHotelTitle"><?php echo esc_html( $h_first['title'] ); ?></h2>
       <p class="font-body font-light text-[16px] leading-[24px] transition-opacity duration-300" id="mobileHotelText"><?php echo esc_html( $h_first['text'] ); ?></p>
       <div class="relative overflow-hidden aspect-[4/3] w-full" id="hotelSliderMobile">
         <?php foreach ( $hoteis_lista as $index => $item ) : ?>
         <img src="<?php echo esc_url( $item['img_big'] ); ?>" alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-all duration-500 ease-in-out" data-slide="<?php echo $index; ?>" style="transform:translateX(<?php echo $index === 0 ? '0' : '100%'; ?>)">
         <?php endforeach; ?>
-        <button class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 border border-[#bc945b] bg-white/80 backdrop-blur-sm flex items-center justify-center z-10" data-dir="prev"><img src="<?php echo vbl_img( 'arrow-left.svg' ); ?>" alt="" class="w-5 h-5"></button>
-        <button class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 border border-[#bc945b] bg-white/80 backdrop-blur-sm flex items-center justify-center z-10" data-dir="next"><img src="<?php echo vbl_img( 'arrow-right.svg' ); ?>" alt="" class="w-5 h-5"></button>
+        <button class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 border border-[#bc945b] bg-white/80 backdrop-blur-sm flex items-center justify-center z-10" data-dir="prev" aria-label="<?php echo esc_attr( function_exists( 'vbl__' ) ? vbl__( 'Anterior' ) : 'Anterior' ); ?>"><img src="<?php echo vbl_img( 'arrow-left.svg' ); ?>" alt="" class="w-5 h-5"></button>
+        <button class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 border border-[#bc945b] bg-white/80 backdrop-blur-sm flex items-center justify-center z-10" data-dir="next" aria-label="<?php echo esc_attr( function_exists( 'vbl__' ) ? vbl__( 'Seguinte' ) : 'Seguinte' ); ?>"><img src="<?php echo vbl_img( 'arrow-right.svg' ); ?>" alt="" class="w-5 h-5"></button>
       </div>
       <a href="<?php echo esc_url( function_exists( 'vbl_resolve_url' ) ? vbl_resolve_url( $h_first['link'] ) : home_url( $h_first['link'] ) ); ?>" class="font-body inline-flex items-center gap-16 px-4 py-2 border-t border-b border-[#bc945b] text-[#bc945b] text-[14px] tracking-[1.4px] uppercase self-start transition-opacity duration-300" id="mobileHotelLink"><span><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Conhecer' ) : 'Conhecer' ); ?></span><img src="<?php echo vbl_img( 'seta-dourada.svg' ); ?>" alt="" class="w-[10px] h-[10px]"></a>
     </div>
-    <!-- Desktop -->
-    <div class="hidden xl:flex xl:justify-between relative" id="hotelSliderDesktop">
-      <div class="w-[40%] flex flex-col flex-shrink-0">
-        <div class="flex items-center gap-4">
-          <div class="w-10 h-px bg-[#BC945B] flex-shrink-0"></div>
-          <span class="font-body text-[14px] tracking-[1.4px] uppercase text-[#0d5257]"><?php echo esc_html( $hoteis_subtitle ); ?></span>
+    <!-- Tablet / Laptop / Desktop (>=768px) — mantém layout horizontal proporcional -->
+    <div class="hidden md:flex md:justify-between relative" id="hotelSliderDesktop">
+      <div class="w-[44%] xl:w-[40%] flex flex-col flex-shrink-0">
+        <div class="flex items-center gap-3 lg:gap-4">
+          <div class="w-8 lg:w-10 h-px bg-[#BC945B] flex-shrink-0"></div>
+          <span class="font-body text-[12px] lg:text-[14px] tracking-[1.4px] uppercase text-[#0d5257]"><?php echo esc_html( $hoteis_subtitle ); ?></span>
         </div>
-        <h2 class="font-display text-[clamp(44px,4.2vw,88px)] leading-[1.06] text-[#0d5257] uppercase break-words mt-[22px] transition-opacity duration-300" id="desktopHotelTitle"><?php echo esc_html( $h_first['title'] ); ?></h2>
-        <p class="font-body font-light text-[16px] leading-[24px] ml-[12%] mt-[clamp(16px,2vw,40px)] max-w-[520px] transition-opacity duration-300" id="desktopHotelText"><?php echo esc_html( $h_first['text'] ); ?></p>
-        <div class="relative flex-1 min-h-0 mt-6 ml-[12%] w-[80%] will-change-[opacity]" id="hotelSmallSlot">
+        <h2 class="font-display text-[clamp(34px,4.5vw,88px)] leading-[1.06] text-[#0d5257] uppercase break-words mt-3 lg:mt-[22px] transition-opacity duration-300 relative z-10" id="desktopHotelTitle"><?php echo esc_html( $h_first['title'] ); ?></h2>
+        <p class="font-body font-light text-[clamp(13px,1.05vw,16px)] leading-[1.5] ml-[8%] lg:ml-[12%] mt-[clamp(12px,1.8vw,40px)] max-w-[520px] transition-opacity duration-300" id="desktopHotelText"><?php echo esc_html( $h_first['text'] ); ?></p>
+        <div class="relative flex-1 min-h-[120px] lg:min-h-[160px] mt-4 lg:mt-6 ml-[8%] lg:ml-[12%] w-[84%] lg:w-[80%] will-change-[opacity]" id="hotelSmallSlot">
           <?php $small_start_idx = count($hoteis_lista) > 1 ? 1 : 0; ?>
           <?php foreach ( $hoteis_lista as $index => $item ) : ?>
-          <img src="<?php echo esc_url( $item['img_small'] ); ?>" alt="" loading="lazy" decoding="async" class="<?php echo $index === 0 ? '' : 'absolute inset-0 '; ?>w-full h-full object-cover transition-opacity duration-500 ease-in-out" style="opacity:<?php echo $index === $small_start_idx ? '0.25' : '0'; ?>;">
+          <img src="<?php echo esc_url( $item['img_small'] ); ?>" alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-in-out" style="opacity:<?php echo $index === $small_start_idx ? '0.25' : '0'; ?>;">
           <?php endforeach; ?>
+          <!-- Seta Esquerda ancorada à imagem pequena -->
+          <button class="vbl-arrow-btn absolute top-1/2 z-10" style="left:calc(clamp(44px, 4vw, 64px) * -0.5); transform:translateY(-50%);" onclick="hotelSwap('prev')" aria-label="<?php echo esc_attr( function_exists( 'vbl__' ) ? vbl__( 'Anterior' ) : 'Anterior' ); ?>"><img src="<?php echo vbl_img( 'arrow-left.svg' ); ?>" alt=""></button>
         </div>
-        <div class="ml-[12%] w-[80%] flex justify-end mt-6">
-          <a href="<?php echo esc_url( function_exists( 'vbl_resolve_url' ) ? vbl_resolve_url( $h_first['link'] ) : home_url( $h_first['link'] ) ); ?>" class="group vbl-btn font-body inline-flex items-center gap-16 px-4 py-2 border-t border-b border-[#bc945b] text-[#bc945b] text-[14px] tracking-[1.4px] uppercase transition-all duration-500 ease-in-out" id="desktopHotelLink">
+        <div class="ml-[8%] lg:ml-[12%] w-[84%] lg:w-[80%] flex justify-end mt-4 lg:mt-6">
+          <a href="<?php echo esc_url( function_exists( 'vbl_resolve_url' ) ? vbl_resolve_url( $h_first['link'] ) : home_url( $h_first['link'] ) ); ?>" class="group vbl-btn font-body inline-flex items-center gap-8 lg:gap-16 px-4 py-2 border-t border-b border-[#bc945b] text-[#bc945b] text-[12px] lg:text-[14px] tracking-[1.4px] uppercase transition-all duration-500 ease-in-out" id="desktopHotelLink">
 			  <span><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Conhecer' ) : 'Conhecer' ); ?></span>
 			  <svg class="w-[10px] h-[10px] transition-transform duration-300 group-hover:rotate-45 fill-none" viewBox="0 0 11 11" fill="none">
 				<path d="M10.8535 10.5H9.85352V1.70703L0.707031 10.8535L0 10.1465L9.14648 1H0.353516V0H10.3535C10.6297 0 10.8535 0.223858 10.8535 0.5V10.5Z" fill="currentColor"/>
@@ -463,14 +465,15 @@ $frase2_desc  = vbl_field( 'vbl_frase2_desc', false, '' );
 		  </a>
         </div>
       </div>
-      <div class="w-[50%] flex-shrink-0 pt-[2%] relative will-change-[opacity]" id="hotelBigSlot">
-        <?php foreach ( $hoteis_lista as $index => $item ) : ?>
-        <img src="<?php echo esc_url( $item['img_big'] ); ?>" alt="" loading="lazy" decoding="async" class="<?php echo $index === 0 ? '' : 'absolute inset-0 mt-[2%] '; ?>w-full aspect-square object-cover transition-opacity duration-500 ease-in-out" style="opacity:<?php echo $index === 0 ? '1' : '0'; ?>;">
-        <?php endforeach; ?>
-        <!-- Seta Direita: 16px dentro da imagem, 48px fora -->
-        <button class="vbl-arrow-btn absolute top-1/2 z-10" style="right:-48px; transform:translateY(-50%);" onclick="hotelSwap('next')"><img src="<?php echo vbl_img( 'arrow-right.svg' ); ?>" alt=""></button>
+      <div class="w-[50%] flex-shrink-0 pt-[2%]">
+        <div class="relative w-full aspect-[4/5] lg:aspect-square will-change-[opacity]" id="hotelBigSlot">
+          <?php foreach ( $hoteis_lista as $index => $item ) : ?>
+          <img src="<?php echo esc_url( $item['img_big'] ); ?>" alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-in-out" style="opacity:<?php echo $index === 0 ? '1' : '0'; ?>;">
+          <?php endforeach; ?>
+          <!-- Seta Direita proporcional: 25% dentro da imagem, 75% fora -->
+          <button class="vbl-arrow-btn absolute top-1/2 z-10" style="right:calc(clamp(44px, 4vw, 64px) * -0.75); transform:translateY(-50%);" onclick="hotelSwap('next')" aria-label="<?php echo esc_attr( function_exists( 'vbl__' ) ? vbl__( 'Seguinte' ) : 'Seguinte' ); ?>"><img src="<?php echo vbl_img( 'arrow-right.svg' ); ?>" alt=""></button>
+        </div>
       </div>
-      <button class="vbl-arrow-btn absolute left-[2%] top-[48%] z-10" onclick="hotelSwap('prev')"><img src="<?php echo vbl_img( 'arrow-left.svg' ); ?>" alt=""></button>
 
       <!-- Hoteis Data Payload -->
       <script type="application/json" id="vbl-hoteis-data">
@@ -481,7 +484,7 @@ $frase2_desc  = vbl_field( 'vbl_frase2_desc', false, '' );
 
   <!-- ====== ILHAS ====== -->
   <!-- Mobile -->
-  <section class="max-w-[1920px] mx-auto px-6 md:px-10 py-16 xl:hidden">
+  <section class="max-w-[1920px] mx-auto px-6 md:px-10 py-16 lg:hidden">
     <div class="flex flex-col gap-6">
       <div class="flex items-center gap-4">
         <div class="w-10 h-px bg-[#BC945B] flex-shrink-0"></div>
@@ -504,23 +507,23 @@ $frase2_desc  = vbl_field( 'vbl_frase2_desc', false, '' );
     </div>
   </section>
   <!-- Desktop -->
-  <section class="hidden xl:block max-w-[1920px] mx-auto relative overflow-hidden" style="aspect-ratio: 1920/1045; min-height: 700px;">
+  <section class="hidden lg:block max-w-[1920px] mx-auto relative overflow-hidden" style="aspect-ratio: 1920/1045; min-height: 620px;">
     <div class="absolute right-[8.3%] top-0 flex items-center gap-4 z-10">
       <div class="w-10 h-px bg-[#BC945B] flex-shrink-0"></div>
-      <span class="font-body text-[14px] tracking-[1.4px] uppercase text-[#0d5257]"><?php echo esc_html( $ilhas_subtitle ); ?></span>
+      <span class="font-body text-[12px] xl:text-[14px] tracking-[1.4px] uppercase text-[#0d5257]"><?php echo esc_html( $ilhas_subtitle ); ?></span>
     </div>
     <div class="absolute right-[8.3%] top-[3.3%] max-w-[60%] text-right z-10">
-      <h2 class="font-display text-[clamp(48px,4.5vw,92px)] leading-[1.06] text-[#0d5257] uppercase break-words"><?php echo wp_kses_post( $ilhas_title ); ?></h2>
+      <h2 class="font-display text-[clamp(44px,4.5vw,92px)] leading-[1.06] text-[#0d5257] uppercase break-words"><?php echo wp_kses_post( $ilhas_title ); ?></h2>
     </div>
     <img src="<?php echo vbl_img( 'estrela.svg' ); ?>" alt="" class="absolute left-[10.4%] top-[19.6%] w-[13.2%] h-auto pointer-events-none z-10">
     <img src="<?php echo esc_url( $ilhas_img_left ); ?>" alt="" loading="lazy" decoding="async" class="absolute left-0 top-[40.7%] w-[21.7%] aspect-[416/480] object-cover">
     <img src="<?php echo esc_url( $ilhas_img_main ); ?>" alt="" loading="lazy" decoding="async" class="absolute left-[22.5%] top-[31.1%] w-[41.7%] aspect-[800/720] object-cover">
-    <div class="absolute left-[65%] top-[26.6%] w-[27%] flex flex-col z-10">
-      <div class="flex flex-col gap-10 ml-[20%] max-w-[368px]">
-        <p class="font-body font-light text-[16px] leading-[24px]"><?php echo esc_html( $ilhas_text ); ?></p>
+    <div class="absolute left-[65%] top-[24%] xl:top-[26.6%] w-[29%] xl:w-[27%] flex flex-col z-10">
+      <div class="flex flex-col gap-5 xl:gap-10 ml-[10%] xl:ml-[20%] max-w-[368px]">
+        <p class="font-body font-light text-[clamp(13px,1.05vw,16px)] leading-[1.5]"><?php echo esc_html( $ilhas_text ); ?></p>
         
 		  <div class="w-[80%] flex justify-start">
-			  <a href="<?php echo esc_url( function_exists( 'vbl_resolve_url' ) ? vbl_resolve_url( $ilhas_link ) : $ilhas_link ); ?>" class="group vbl-btn font-body inline-flex items-center gap-16 px-4 py-2 border-t border-b border-[#bc945b] text-[#bc945b] text-[14px] tracking-[1.4px] uppercase transition-all duration-500 ease-in-out">
+			  <a href="<?php echo esc_url( function_exists( 'vbl_resolve_url' ) ? vbl_resolve_url( $ilhas_link ) : $ilhas_link ); ?>" class="group vbl-btn font-body inline-flex items-center gap-10 xl:gap-16 px-4 py-2 border-t border-b border-[#bc945b] text-[#bc945b] text-[13px] xl:text-[14px] tracking-[1.4px] uppercase transition-all duration-500 ease-in-out">
 				  <span><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Descobrir' ) : 'Descobrir' ); ?></span>
 				  <svg class="w-[10px] h-[10px] transition-transform duration-300 group-hover:rotate-45 fill-none" viewBox="0 0 11 11" fill="none">
 					  <path d="M10.8535 10.5H9.85352V1.70703L0.707031 10.8535L0 10.1465L9.14648 1H0.353516V0H10.3535C10.6297 0 10.8535 0.223858 10.8535 0.5V10.5Z" fill="currentColor"/>
@@ -529,8 +532,8 @@ $frase2_desc  = vbl_field( 'vbl_frase2_desc', false, '' );
 		  </div>
 		
       </div>
-      <img src="<?php echo esc_url( $ilhas_img_top ); ?>" alt="" loading="lazy" decoding="async" class="w-[83%] aspect-[432/240] object-cover mt-8">
-      <img src="<?php echo esc_url( $ilhas_img_bottom ); ?>" alt="" loading="lazy" decoding="async" class="w-[83%] aspect-[432/240] object-cover mt-4">
+      <img src="<?php echo esc_url( $ilhas_img_top ); ?>" alt="" loading="lazy" decoding="async" class="w-[83%] aspect-[432/240] object-cover mt-5 xl:mt-8">
+      <img src="<?php echo esc_url( $ilhas_img_bottom ); ?>" alt="" loading="lazy" decoding="async" class="w-[83%] aspect-[432/240] object-cover mt-3 xl:mt-4">
     </div>
   </section>
 
@@ -539,7 +542,7 @@ $frase2_desc  = vbl_field( 'vbl_frase2_desc', false, '' );
 
   <!-- ====== FRASE 2 ====== -->
   <!-- Mobile -->
-  <section class="relative w-full bg-[#eee8e5] overflow-hidden py-16 px-6 md:px-10 xl:hidden min-h-[450px] flex flex-col justify-center items-center">    
+  <section class="relative w-full bg-[#eee8e5] overflow-hidden py-16 px-6 md:px-10 lg:hidden min-h-[450px] flex flex-col justify-center items-center">    
     <img src="<?php echo vbl_img( 'arvore.svg' ); ?>" alt="" class="hidden [@media(min-width:400px)]:block absolute left-[-15%] top-[-5%] w-[39%] [@media(min-width:768px)_and_(max-width:1023px)]:w-[52%] [@media(min-width:375px)_and_(max-width:765px)]:w-[88%] [@media(min-width:375px)_and_(max-width:765px)]:top-[-1%] h-auto pointer-events-none opacity-40">
 		<div class="relative z-10 flex flex-col items-center text-center max-w-[700px] mx-auto gap-2">
 		  <p class="font-display text-[32px] leading-[40px] md:text-[44px] md:leading-[52px] text-[#0d5257] uppercase"><?php echo esc_html( $frase2_line1 ); ?></p>
@@ -551,14 +554,14 @@ $frase2_desc  = vbl_field( 'vbl_frase2_desc', false, '' );
 		</div>
   </section>
   <!-- Desktop -->
-  <section class="relative w-full bg-[#eee8e5] overflow-hidden hidden xl:block min-h-[500px]" style="aspect-ratio: 1920/743;">
+  <section class="relative w-full bg-[#eee8e5] overflow-hidden hidden lg:block min-h-[420px] xl:min-h-[500px]" style="aspect-ratio: 1920/743;">
     <img src="<?php echo vbl_img( 'arvore.svg' ); ?>" alt="" class="absolute left-[-17.6%] top-[-4.3%] w-[35.2%] h-auto pointer-events-none">
-    <p class="absolute left-[32.2%] top-[28.9%] font-display text-[clamp(48px,5.21vw,100px)] leading-[clamp(48px,5.21vw,100px)] text-[#0d5257] uppercase" style="white-space:nowrap"><?php echo esc_html( $frase2_line1 ); ?></p>
-    <p class="absolute left-[25.8%] top-[44.5%] font-display text-[clamp(48px,5.21vw,100px)] leading-[clamp(48px,5.21vw,100px)] text-[#0d5257] uppercase italic" style="white-space:nowrap"><?php echo esc_html( $frase2_line2 ); ?></p>
+    <p class="absolute left-[32.2%] top-[28.9%] font-display text-[clamp(42px,4.8vw,100px)] leading-[1.02] text-[#0d5257] uppercase" style="white-space:nowrap"><?php echo esc_html( $frase2_line1 ); ?></p>
+    <p class="absolute left-[25.8%] top-[44.5%] font-display text-[clamp(42px,4.8vw,100px)] leading-[1.02] text-[#0d5257] uppercase italic" style="white-space:nowrap"><?php echo esc_html( $frase2_line2 ); ?></p>
     <?php if ( ! empty( $frase2_desc ) ) : ?>
-    <p class="font-body absolute left-[66%] top-[46%] w-[22%] max-w-[304px] text-[12px] tracking-[1.2px] uppercase leading-[15px]"><?php echo esc_html( $frase2_desc ); ?></p>
+    <p class="font-body absolute left-[66%] top-[44%] xl:top-[46%] w-[26%] xl:w-[22%] max-w-[304px] text-[11px] xl:text-[12px] tracking-[1.2px] uppercase leading-[15px]"><?php echo esc_html( $frase2_desc ); ?></p>
     <?php endif; ?>
-    <p class="absolute left-[38.5%] top-[60.2%] font-display text-[clamp(48px,5.21vw,100px)] leading-[clamp(48px,5.21vw,100px)] text-[#0d5257] uppercase italic" style="white-space:nowrap"><?php echo esc_html( $frase2_line3 ); ?></p>
+    <p class="absolute left-[38.5%] top-[60.2%] font-display text-[clamp(42px,4.8vw,100px)] leading-[1.02] text-[#0d5257] uppercase italic" style="white-space:nowrap"><?php echo esc_html( $frase2_line3 ); ?></p>
   </section>
 
   <!-- ====== NEWSLETTER ====== -->
@@ -583,6 +586,6 @@ function vbl_fallback_menu_transparent() {
         $mega = ! empty( $item['dropdown'] ) ? ' data-mega-trigger data-mega-top="144"' : '';
         $label = function_exists( 'vbl__' ) ? vbl__( $item['label'] ) : $item['label'];
         $url   = function_exists( 'vbl_resolve_url' ) ? vbl_resolve_url( $item['url'] ) : home_url( $item['url'] );
-        echo '<a href="' . esc_url( $url ) . '" class="vbl-nav-link-white text-[14px] tracking-[1.4px] uppercase text-white' . $extra . '"' . $mega . '>' . esc_html( $label ) . $dropdown . '</a>';
+        echo '<a href="' . esc_url( $url ) . '" class="vbl-nav-link-white text-[12px] xl:text-[14px] tracking-[1.1px] xl:tracking-[1.4px] uppercase text-white whitespace-nowrap' . $extra . '"' . $mega . '>' . esc_html( $label ) . $dropdown . '</a>';
     }
 }
