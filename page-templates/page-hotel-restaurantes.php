@@ -143,7 +143,7 @@ if ( empty( $restaurantes_list ) || ! is_array( $restaurantes_list ) ) {
        4. CARROSSEL DE RESTAURANTES & BARES (ex: FERRUM)
   =========================================== -->
   <section class="w-full py-24 lg:py-36 bg-white overflow-hidden">
-    <div class="max-w-[1920px] mx-auto px-6 xl:px-[8.33%] relative">
+    <div class="max-w-[1920px] mx-auto px-6 md:px-14 xl:px-[8.33%] relative">
       
       <div id="vblRestaurantesSlider" class="relative">
         <?php foreach ( $restaurantes_list as $index => $item ) : 
@@ -162,12 +162,12 @@ if ( empty( $restaurantes_list ) || ! is_array( $restaurantes_list ) ) {
                 $main_img = vbl_get_highres_image_url( $main_img, $main_id );
             }
         ?>
-        <div class="vbl-rest-slide <?php echo $is_act ? 'flex' : 'hidden'; ?> flex-col lg:flex-row items-center gap-12 lg:gap-16 xl:gap-24 transition-opacity duration-500" data-slide="<?php echo esc_attr( $index ); ?>">
+        <div class="vbl-rest-slide <?php echo $is_act ? 'flex' : 'hidden'; ?> flex-col md:flex-row items-center gap-8 md:gap-10 lg:gap-16 xl:gap-24 transition-opacity duration-500" data-slide="<?php echo esc_attr( $index ); ?>">
           
           <!-- Lado Esquerdo: Info + Miniatura + Botão Consultar Menu -->
-          <div class="w-full lg:w-[48%] flex flex-col justify-between">
+          <div class="w-full md:w-[48%] min-w-0 [container-type:inline-size] flex flex-col justify-between">
             
-            <div>
+            <div class="w-full min-w-0">
               <!-- Subtítulo com Traço Ciano -->
               <div class="flex items-center gap-4 mb-3">
                 <div class="w-8 h-px bg-[var(--vbl-hotel-accent)] flex-shrink-0"></div>
@@ -177,22 +177,22 @@ if ( empty( $restaurantes_list ) || ! is_array( $restaurantes_list ) ) {
               </div>
 
               <!-- Nome do Restaurante -->
-              <h2 class="font-display text-[44px] sm:text-[56px] lg:text-[68px] xl:text-[78px] leading-[1.02] tracking-[1.5px] uppercase text-[#0d5257] mb-6 font-normal">
+              <h2 class="font-display text-[clamp(28px,9.4cqi,78px)] leading-[1.04] tracking-[1.5px] uppercase text-[#0d5257] mb-5 lg:mb-6 font-normal w-full max-w-full break-words">
                 <?php echo wp_kses_post( $item['title'] ); ?>
               </h2>
 
               <!-- Descrição Indentada -->
-              <div class="lg:ml-12 xl:ml-16 font-body font-light text-[14px] xl:text-[15px] leading-relaxed text-[#333333] mb-8 max-w-[460px]">
+              <div class="md:ml-6 lg:ml-12 xl:ml-16 font-body font-light text-[13px] lg:text-[14px] xl:text-[15px] leading-relaxed text-[#333333] mb-6 lg:mb-8 max-w-[460px]">
                 <?php echo nl2br( esc_html( $item['description'] ) ); ?>
               </div>
             </div>
 
             <!-- Bloco de Ações e Miniatura Indentado -->
-            <div class="lg:ml-12 xl:ml-16 flex flex-col items-start">
+            <div class="md:ml-6 lg:ml-12 xl:ml-16 flex flex-col items-start">
               <!-- Miniatura com Seta Esquerda (Anterior) -->
-              <div class="flex items-center gap-6 mb-8">
+              <div class="flex items-center gap-4 lg:gap-6 mb-6 lg:mb-8">
                 <!-- Seta Esquerda -->
-                <button type="button" class="vbl-rest-prev w-12 h-12 border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] hover:bg-[var(--vbl-hotel-accent)] hover:text-white flex items-center justify-center transition-colors cursor-pointer flex-shrink-0" aria-label="Restaurante Anterior">
+                <button type="button" class="vbl-rest-prev w-11 h-11 lg:w-12 lg:h-12 border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] hover:bg-[var(--vbl-hotel-accent)] hover:text-white flex items-center justify-center transition-colors cursor-pointer flex-shrink-0" aria-label="Restaurante Anterior">
                   <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M28 15H1M1 15L14 2M1 15L14 28" />
                   </svg>
@@ -200,7 +200,7 @@ if ( empty( $restaurantes_list ) || ! is_array( $restaurantes_list ) ) {
 
                 <!-- Miniatura -->
                 <?php if ( ! empty( $thumb_img ) ) : ?>
-                <div class="w-48 sm:w-56 aspect-[16/10] bg-gray-100 overflow-hidden shadow-sm">
+                <div class="w-36 md:w-40 lg:w-56 aspect-[16/10] bg-gray-100 overflow-hidden shadow-sm">
                   <img src="<?php echo esc_url( $thumb_img ); ?>" alt="Área do Restaurante" class="w-full h-full object-cover opacity-85">
                 </div>
                 <?php endif; ?>
@@ -220,7 +220,7 @@ if ( empty( $restaurantes_list ) || ! is_array( $restaurantes_list ) ) {
           </div>
 
           <!-- Lado Direito: Fotografia Principal com Seta Direita -->
-          <div class="w-full lg:w-[52%] relative flex items-center justify-end">
+          <div class="w-full md:w-[52%] min-w-0 relative flex items-center justify-end">
             
             <div class="w-full aspect-[4/3] max-w-[760px] bg-gray-100 shadow-sm relative overflow-hidden">
               <img src="<?php echo esc_url( $main_img ); ?>" alt="<?php echo esc_attr( strip_tags( $item['title'] ) ); ?>" class="w-full h-full object-cover">

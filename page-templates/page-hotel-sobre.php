@@ -244,10 +244,10 @@ if ( empty( $instalacoes ) ) {
   <section id="instalacoes" class="w-full py-20 lg:py-28 xl:py-36 bg-white overflow-hidden">
     <div class="max-w-[1920px] mx-auto px-4 sm:px-8 xl:px-[5%] 2xl:px-[8.33%] relative">
       
-      <div id="vblHotelInstalacoesSlider" class="relative px-2 sm:px-4 lg:px-20 xl:px-24">
+      <div id="vblHotelInstalacoesSlider" class="relative px-2 sm:px-4 md:px-16 lg:px-20 xl:px-24">
 
-        <!-- Seta Esquerda (Desktop: centralizada verticalmente na borda externa) -->
-        <button type="button" class="vbl-slider-prev hidden lg:flex absolute left-4 xl:left-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 bg-transparent border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] hover:bg-[var(--vbl-hotel-accent)] hover:text-white hover:border-[var(--vbl-hotel-accent)] items-center justify-center transition-all duration-300 cursor-pointer hover:shadow-sm" aria-label="Instalação Anterior">
+        <!-- Seta Esquerda (Tablet & Desktop: centralizada verticalmente na borda externa) -->
+        <button type="button" class="vbl-slider-prev hidden md:flex absolute left-1 lg:left-4 xl:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 lg:w-12 lg:h-12 bg-transparent border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] hover:bg-[var(--vbl-hotel-accent)] hover:text-white hover:border-[var(--vbl-hotel-accent)] items-center justify-center transition-all duration-300 cursor-pointer hover:shadow-sm" aria-label="Instalação Anterior">
           <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M19 12H5M12 19l-7-7 7-7" />
           </svg>
@@ -268,12 +268,12 @@ if ( empty( $instalacoes ) ) {
               $item_title = isset( $item['title'] ) && is_scalar( $item['title'] ) ? (string) $item['title'] : '';
               $item_desc  = isset( $item['description'] ) && is_scalar( $item['description'] ) ? (string) $item['description'] : '';
           ?>
-          <div class="vbl-instalacao-slide <?php echo $is_active ? 'flex' : 'hidden'; ?> flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12 xl:gap-16 transition-opacity duration-500" data-slide="<?php echo esc_attr( $index ); ?>">
+          <div class="vbl-instalacao-slide <?php echo $is_active ? 'flex' : 'hidden'; ?> flex-col md:flex-row items-center justify-between gap-8 md:gap-10 lg:gap-12 xl:gap-16 transition-opacity duration-500" data-slide="<?php echo esc_attr( $index ); ?>">
             
             <!-- Lado Esquerdo: Info da Instalação + Miniatura Próxima -->
-            <div class="w-full lg:w-[46%] xl:w-[45%] flex flex-col justify-between">
+            <div class="w-full md:w-[46%] xl:w-[45%] min-w-0 [container-type:inline-size] flex flex-col justify-between">
               
-              <div>
+              <div class="w-full min-w-0">
                 <!-- Subtítulo -->
                 <div class="flex items-center gap-3 mb-3">
                   <div class="w-8 h-px bg-[var(--vbl-hotel-accent)] flex-shrink-0"></div>
@@ -283,19 +283,19 @@ if ( empty( $instalacoes ) ) {
                 </div>
 
                 <!-- Título da Instalação -->
-                <h2 class="font-display text-[34px] sm:text-[42px] lg:text-[48px] xl:text-[54px] leading-[1.05] tracking-[1.5px] uppercase text-[#0d5257] mb-4 lg:mb-5 font-normal">
+                <h2 class="font-display text-[clamp(26px,9.5cqi,54px)] leading-[1.06] tracking-[1.5px] uppercase text-[#0d5257] mb-4 lg:mb-5 font-normal w-full max-w-full break-words">
                   <?php echo esc_html( $item_title ); ?>
                 </h2>
 
                 <!-- Descrição Indentada -->
-                <p class="font-body font-light text-[13px] sm:text-[14px] xl:text-[15px] leading-relaxed text-[#555555] mb-6 sm:mb-8 max-w-[440px] lg:ml-12 xl:ml-16">
+                <p class="font-body font-light text-[13px] lg:text-[14px] xl:text-[15px] leading-relaxed text-[#555555] mb-6 sm:mb-8 max-w-[440px] md:ml-6 lg:ml-12 xl:ml-16">
                   <?php echo nl2br( esc_html( $item_desc ) ); ?>
                 </p>
               </div>
 
-              <!-- Miniatura da Próxima Área / Instalação Alinhada à Esquerda (visível apenas no desktop) -->
+              <!-- Miniatura da Próxima Área / Instalação Alinhada à Esquerda (visível em tablet e desktop) -->
               <?php if ( ! empty( $thumb_img ) ) : ?>
-              <div class="hidden lg:block lg:ml-12 xl:ml-16 vbl-slider-next-thumb w-full max-w-[300px] sm:max-w-[340px] xl:max-w-[380px] aspect-[4/3] bg-gray-100 overflow-hidden shadow-xs cursor-pointer group relative" title="Ver próxima instalação">
+              <div class="hidden md:block md:ml-6 lg:ml-12 xl:ml-16 vbl-slider-next-thumb w-full max-w-[240px] lg:max-w-[340px] xl:max-w-[380px] aspect-[4/3] bg-gray-100 overflow-hidden shadow-xs cursor-pointer group relative" title="Ver próxima instalação">
                 <img src="<?php echo esc_url( $thumb_img ); ?>" alt="Área adjacente" class="w-full h-full object-cover opacity-75 group-hover:opacity-100 transition-all duration-300">
                 <div class="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors"></div>
               </div>
@@ -304,11 +304,11 @@ if ( empty( $instalacoes ) ) {
             </div>
 
             <!-- Lado Direito: Fotografia Principal com Seta Sobreposta na Borda -->
-            <div class="w-full lg:w-[52%] xl:w-[53%] flex items-center justify-center lg:justify-end">
-              <div class="relative w-full lg:max-w-[560px] xl:max-w-[620px] aspect-[4/3] lg:aspect-[1.05/1]">
+            <div class="w-full md:w-[52%] xl:w-[53%] min-w-0 flex items-center justify-center md:justify-end">
+              <div class="relative w-full md:max-w-[560px] xl:max-w-[620px] aspect-[4/3] md:aspect-[1.05/1]">
                 
-                <!-- Seta Esquerda (Mobile & Tablet: simétrica sobre a lateral esquerda da foto) -->
-                <button type="button" class="vbl-slider-prev flex lg:hidden absolute -left-4 sm:-left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 bg-white/90 border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] hover:bg-[var(--vbl-hotel-accent)] hover:text-white hover:border-[var(--vbl-hotel-accent)] items-center justify-center transition-all duration-300 cursor-pointer shadow-sm" aria-label="Instalação Anterior">
+                <!-- Seta Esquerda (Mobile <768px: simétrica sobre a lateral esquerda da foto) -->
+                <button type="button" class="vbl-slider-prev flex md:hidden absolute -left-4 sm:-left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 bg-white/90 border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] hover:bg-[var(--vbl-hotel-accent)] hover:text-white hover:border-[var(--vbl-hotel-accent)] items-center justify-center transition-all duration-300 cursor-pointer shadow-sm" aria-label="Instalação Anterior">
                   <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M19 12H5M12 19l-7-7 7-7" />
                   </svg>
@@ -320,7 +320,7 @@ if ( empty( $instalacoes ) ) {
                 </div>
 
                 <!-- Seta Direita (Seguinte) Sobreposta à lateral direita da foto (como no Figma) -->
-                <button type="button" class="vbl-slider-next absolute -right-4 sm:-right-6 lg:-right-7 xl:-right-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 bg-white/90 lg:bg-transparent border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] hover:bg-[var(--vbl-hotel-accent)] hover:text-white hover:border-[var(--vbl-hotel-accent)] flex items-center justify-center transition-all duration-300 cursor-pointer shadow-sm lg:shadow-none hover:shadow-sm" aria-label="Instalação Seguinte">
+                <button type="button" class="vbl-slider-next absolute -right-4 sm:-right-6 md:-right-7 xl:-right-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 lg:w-12 lg:h-12 bg-white/90 md:bg-transparent border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] hover:bg-[var(--vbl-hotel-accent)] hover:text-white hover:border-[var(--vbl-hotel-accent)] flex items-center justify-center transition-all duration-300 cursor-pointer shadow-sm md:shadow-none hover:shadow-sm" aria-label="Instalação Seguinte">
                   <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M5 12h14M12 5l7 7-7 7" />
                   </svg>

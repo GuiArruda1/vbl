@@ -269,53 +269,53 @@ if ( empty( $exp_img_right ) ) {
 
 <!-- ====== 2. ROOMS & SUITES PREVIEW ====== -->
 <section id="quartos" class="w-full py-20 lg:py-32 bg-white text-black overflow-hidden">
-  <div class="max-w-[1426px] mx-auto px-4 sm:px-6 lg:px-8 relative">
+  <div class="max-w-[1426px] mx-auto px-4 sm:px-6 md:px-14 lg:px-16 relative">
     
-    <!-- Desktop Left Navigation Arrow (64x64, floating over left picture border, centered on horizontal midline) -->
-    <button id="vblOverviewRoomsPrev" type="button" class="vbl-overview-rooms-prev hidden lg:flex absolute left-8 -translate-x-1/2 top-1/2 -translate-y-1/2 z-20 w-16 h-16 border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] bg-transparent items-center justify-center hover:bg-white hover:text-[var(--vbl-hotel-accent)] hover:border-[var(--vbl-hotel-accent)] transition-all duration-300 cursor-pointer shadow-sm" aria-label="Quarto Anterior">
-      <svg class="w-7 h-7" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Tablet & Desktop Left Navigation Arrow (floating over left picture border, centered on horizontal midline) -->
+    <button id="vblOverviewRoomsPrev" type="button" class="vbl-overview-rooms-prev hidden md:flex absolute left-14 lg:left-16 -translate-x-1/2 top-1/2 -translate-y-1/2 z-20 w-11 h-11 lg:w-16 lg:h-16 border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] bg-white/80 lg:bg-transparent items-center justify-center hover:bg-white hover:text-[var(--vbl-hotel-accent)] hover:border-[var(--vbl-hotel-accent)] transition-all duration-300 cursor-pointer shadow-sm" aria-label="Quarto Anterior">
+      <svg class="w-5 h-5 lg:w-7 lg:h-7" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M28 15H1M1 15L14 2M1 15L14 28" />
       </svg>
     </button>
 
-    <!-- Desktop Right Navigation Arrow (64x64, floating over preview picture border, on exact same horizontal midline) -->
-    <button id="vblOverviewRoomsNext" type="button" class="vbl-overview-rooms-next hidden lg:flex absolute right-8 translate-x-1/2 top-1/2 -translate-y-1/2 z-20 w-16 h-16 border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] bg-transparent items-center justify-center hover:bg-white hover:text-[var(--vbl-hotel-accent)] hover:border-[var(--vbl-hotel-accent)] transition-all duration-300 cursor-pointer shadow-sm" aria-label="Próximo Quarto">
-      <svg class="w-7 h-7" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Tablet & Desktop Right Navigation Arrow (floating over preview picture border, on exact same horizontal midline) -->
+    <button id="vblOverviewRoomsNext" type="button" class="vbl-overview-rooms-next hidden md:flex absolute right-14 lg:right-16 translate-x-1/2 top-1/2 -translate-y-1/2 z-20 w-11 h-11 lg:w-16 lg:h-16 border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] bg-white/80 lg:bg-transparent items-center justify-center hover:bg-white hover:text-[var(--vbl-hotel-accent)] hover:border-[var(--vbl-hotel-accent)] transition-all duration-300 cursor-pointer shadow-sm" aria-label="Próximo Quarto">
+      <svg class="w-5 h-5 lg:w-7 lg:h-7" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M1 15H28M28 15L15 2M28 15L15 28" />
       </svg>
     </button>
     
-    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-8 lg:gap-14 items-center min-h-[560px] lg:min-h-[682px]">
+    <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-8 md:gap-10 lg:gap-14 items-center min-h-[460px] lg:min-h-[682px]">
       
       <!-- Left Side: Large Image -->
       <div class="min-w-0 relative w-full h-full flex items-center">
-        <!-- Mobile Arrows (centered directly over main room photo) -->
-        <button type="button" class="vbl-overview-rooms-prev lg:hidden absolute left-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] bg-white/90 flex items-center justify-center transition-all duration-300 cursor-pointer shadow-sm" aria-label="Quarto Anterior">
+        <!-- Mobile Arrows (<768px only: centered directly over main room photo) -->
+        <button type="button" class="vbl-overview-rooms-prev md:hidden absolute left-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] bg-white/90 flex items-center justify-center transition-all duration-300 cursor-pointer shadow-sm" aria-label="Quarto Anterior">
           <svg class="w-5 h-5" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M28 15H1M1 15L14 2M1 15L14 28" />
           </svg>
         </button>
-        <button type="button" class="vbl-overview-rooms-next lg:hidden absolute right-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] bg-white/90 flex items-center justify-center transition-all duration-300 cursor-pointer shadow-sm" aria-label="Próximo Quarto">
+        <button type="button" class="vbl-overview-rooms-next md:hidden absolute right-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] bg-white/90 flex items-center justify-center transition-all duration-300 cursor-pointer shadow-sm" aria-label="Próximo Quarto">
           <svg class="w-5 h-5" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M1 15H28M28 15L15 2M28 15L15 28" />
           </svg>
         </button>
-        <a id="vblOverviewRoomImgLink" href="<?php echo esc_url( $initial_room['url'] ); ?>" class="block w-full aspect-[4/4.2] lg:aspect-auto lg:h-[682px] bg-gray-100 shadow-xl shadow-black/5 overflow-hidden group cursor-pointer" aria-label="Ver quarto">
+        <a id="vblOverviewRoomImgLink" href="<?php echo esc_url( $initial_room['url'] ); ?>" class="block w-full aspect-[4/4.2] md:aspect-[4/5] lg:aspect-auto lg:h-[682px] bg-gray-100 shadow-xl shadow-black/5 overflow-hidden group cursor-pointer" aria-label="Ver quarto">
           <img id="vblOverviewRoomImgMain" src="<?php echo esc_url( $initial_room['image'] ); ?>" alt="<?php echo esc_attr( strip_tags( $initial_room['title'] ) ); ?>" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
         </a>
       </div>
 
       <!-- Right Side: Content -->
-      <div class="min-w-0 w-full [container-type:inline-size] flex flex-col justify-between h-full py-4 lg:py-6 pl-0 lg:pl-6">
+      <div class="min-w-0 w-full [container-type:inline-size] flex flex-col justify-between h-full py-2 md:py-4 lg:py-6 pl-0 md:pl-2 lg:pl-6">
         <div class="w-full min-w-0">
           <!-- Top Tagline -->
-          <div class="flex items-center gap-4 mb-4">
+          <div class="flex items-center gap-4 mb-3 lg:mb-4">
             <div class="w-8 h-px bg-[var(--vbl-hotel-accent)]"></div>
             <span id="vblOverviewRoomSubtitle" class="font-body text-[10px] tracking-[2px] uppercase text-[var(--vbl-hotel-accent)]">
               <?php echo esc_html( $initial_room['subtitle'] ); ?>
             </span>
           </div>
-          <h2 id="vblOverviewRoomTitle" class="font-display text-[clamp(28px,9.8cqi,64px)] leading-[1.06] text-[#0d5257] uppercase mb-8 transition-opacity duration-300 w-full max-w-full break-words">
+          <h2 id="vblOverviewRoomTitle" class="font-display text-[clamp(26px,9.5cqi,64px)] leading-[1.06] text-[#0d5257] uppercase mb-5 lg:mb-8 transition-opacity duration-300 w-full max-w-full break-words">
             <a id="vblOverviewRoomTitleLink" href="<?php echo esc_url( $initial_room['url'] ); ?>">
               <?php echo wp_kses_post( $initial_room['title'] ); ?>
             </a>
@@ -323,15 +323,15 @@ if ( empty( $exp_img_right ) ) {
         </div>
 
         <!-- Indented Section: Text, Preview Image & Button all aligned to the exact same left guide -->
-        <div class="pl-0 lg:pl-12 xl:pl-16 flex flex-col items-start w-full">
+        <div class="pl-0 md:pl-6 lg:pl-12 xl:pl-16 flex flex-col items-start w-full">
           <!-- Description -->
-          <p id="vblOverviewRoomDesc" class="font-body font-light text-[14px] leading-relaxed text-black/70 max-w-[340px] mb-8 transition-opacity duration-300">
+          <p id="vblOverviewRoomDesc" class="font-body font-light text-[13px] lg:text-[14px] leading-relaxed text-black/70 max-w-[340px] mb-5 lg:mb-8 transition-opacity duration-300">
             <?php echo esc_html( $initial_room['description'] ); ?>
           </p>
 
-          <!-- Next Slide Preview (Full color on mobile, subtle grayscale preview on desktop; links directly to that room) -->
-          <a id="vblOverviewRoomNextImgLink" href="<?php echo esc_url( $initial_next_room['url'] ); ?>" class="block relative w-full aspect-[16/10] max-h-[300px] mb-8 bg-gray-100 overflow-hidden lg:opacity-40 lg:hover:opacity-75 transition-opacity duration-300 cursor-pointer" title="<?php echo esc_attr( strip_tags( $initial_next_room['title'] ) ); ?>">
-            <img id="vblOverviewRoomImgNext" src="<?php echo esc_url( $initial_next_room['image'] ); ?>" alt="<?php echo esc_attr( strip_tags( $initial_next_room['title'] ) ); ?>" class="w-full h-full object-cover lg:grayscale transition-opacity duration-300">
+          <!-- Next Slide Preview (Full color on mobile, subtle grayscale preview on tablet/desktop; links directly to that room) -->
+          <a id="vblOverviewRoomNextImgLink" href="<?php echo esc_url( $initial_next_room['url'] ); ?>" class="block relative w-full aspect-[16/10] max-h-[220px] lg:max-h-[300px] mb-5 lg:mb-8 bg-gray-100 overflow-hidden md:opacity-40 md:hover:opacity-75 transition-opacity duration-300 cursor-pointer" title="<?php echo esc_attr( strip_tags( $initial_next_room['title'] ) ); ?>">
+            <img id="vblOverviewRoomImgNext" src="<?php echo esc_url( $initial_next_room['image'] ); ?>" alt="<?php echo esc_attr( strip_tags( $initial_next_room['title'] ) ); ?>" class="w-full h-full object-cover md:grayscale transition-opacity duration-300">
           </a>
 
           <!-- Link + Mobile Arrows -->
@@ -342,7 +342,7 @@ if ( empty( $exp_img_right ) ) {
                 <path d="M1 11L11 1H3.5M11 1V8.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
-            <div class="flex lg:hidden items-center gap-2.5">
+            <div class="flex md:hidden items-center gap-2.5">
               <button type="button" class="vbl-overview-rooms-prev w-11 h-11 border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] bg-white flex items-center justify-center transition-colors cursor-pointer" aria-label="Quarto Anterior">
                 <svg class="w-5 h-5" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M28 15H1M1 15L14 2M1 15L14 28" />

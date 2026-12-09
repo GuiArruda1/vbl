@@ -333,18 +333,18 @@ if ( empty( $tratamentos_list ) || ! is_array( $tratamentos_list ) ) {
   <section class="w-full py-24 lg:py-36 bg-white overflow-hidden">
     <div class="max-w-[1920px] mx-auto px-4 sm:px-8 xl:px-[5%] 2xl:px-[8.33%] relative">
       
-      <div id="vblAnimSlider" class="relative px-0 lg:px-20 xl:px-24">
+      <div id="vblAnimSlider" class="relative px-0 md:px-14 lg:px-20 xl:px-24">
         
-        <!-- Seta Esquerda (Desktop: alinhada à margem esquerda, centrada verticalmente) -->
-        <button type="button" id="vblAnimPrev" class="vbl-anim-prev hidden lg:flex absolute left-4 xl:left-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 bg-transparent border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] hover:bg-[var(--vbl-hotel-accent)] hover:text-white hover:border-[var(--vbl-hotel-accent)] items-center justify-center transition-all duration-300 cursor-pointer shadow-xs hover:shadow-sm" aria-label="Slide Anterior">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Seta Esquerda (Tablet & Desktop: alinhada à margem esquerda, centrada verticalmente) -->
+        <button type="button" id="vblAnimPrev" class="vbl-anim-prev hidden md:flex absolute left-1 lg:left-4 xl:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 lg:w-12 lg:h-12 bg-transparent border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] hover:bg-[var(--vbl-hotel-accent)] hover:text-white hover:border-[var(--vbl-hotel-accent)] items-center justify-center transition-all duration-300 cursor-pointer shadow-xs hover:shadow-sm" aria-label="Slide Anterior">
+          <svg class="w-5 h-5 lg:w-6 lg:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M19 12H5M12 19l-7-7 7-7" />
           </svg>
         </button>
 
-        <!-- Seta Direita (Desktop: alinhada à margem direita, centrada verticalmente) -->
-        <button type="button" id="vblAnimNext" class="vbl-anim-next hidden lg:flex absolute right-4 xl:right-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 bg-transparent border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] hover:bg-[var(--vbl-hotel-accent)] hover:text-white hover:border-[var(--vbl-hotel-accent)] items-center justify-center transition-all duration-300 cursor-pointer shadow-xs hover:shadow-sm" aria-label="Slide Seguinte">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Seta Direita (Tablet & Desktop: alinhada à margem direita, centrada verticalmente) -->
+        <button type="button" id="vblAnimNext" class="vbl-anim-next hidden md:flex absolute right-1 lg:right-4 xl:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 lg:w-12 lg:h-12 bg-transparent border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] hover:bg-[var(--vbl-hotel-accent)] hover:text-white hover:border-[var(--vbl-hotel-accent)] items-center justify-center transition-all duration-300 cursor-pointer shadow-xs hover:shadow-sm" aria-label="Slide Seguinte">
+          <svg class="w-5 h-5 lg:w-6 lg:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M5 12h14M12 5l7 7-7 7" />
           </svg>
         </button>
@@ -354,10 +354,10 @@ if ( empty( $tratamentos_list ) || ! is_array( $tratamentos_list ) ) {
           <?php foreach ( $anim_slides as $idx => $slide ) : 
               $is_act = ( $idx === 0 );
           ?>
-          <div class="vbl-anim-slide <?php echo $is_act ? 'flex' : 'hidden'; ?> flex-col lg:flex-row items-center justify-between gap-10 lg:gap-14 xl:gap-20 transition-opacity duration-500" data-anim="<?php echo esc_attr( $idx ); ?>">
+          <div class="vbl-anim-slide <?php echo $is_act ? 'flex' : 'hidden'; ?> flex-col md:flex-row items-center justify-between gap-8 md:gap-10 lg:gap-14 xl:gap-20 transition-opacity duration-500" data-anim="<?php echo esc_attr( $idx ); ?>">
             
             <!-- Lado Esquerdo: Subtítulo, Título e Parágrafos Indentados -->
-            <div class="w-full lg:w-[48%] xl:w-[46%] flex flex-col items-start justify-center">
+            <div class="w-full md:w-[48%] xl:w-[46%] min-w-0 [container-type:inline-size] flex flex-col items-start justify-center">
               
               <!-- Subtítulo com Traço Ciano -->
               <div class="flex items-center gap-3 mb-4">
@@ -368,28 +368,28 @@ if ( empty( $tratamentos_list ) || ! is_array( $tratamentos_list ) ) {
               </div>
 
               <!-- Título Serif Display -->
-              <h2 class="font-display text-[44px] sm:text-[56px] lg:text-[68px] xl:text-[78px] leading-[1.02] tracking-[1.5px] uppercase text-[#0d5257] mb-8 lg:mb-10 font-normal">
+              <h2 class="font-display text-[clamp(28px,9.4cqi,78px)] leading-[1.04] tracking-[1.5px] uppercase text-[#0d5257] mb-6 lg:mb-10 font-normal w-full max-w-full break-words">
                 <?php echo esc_html( $slide['title'] ); ?>
               </h2>
 
               <!-- Parágrafos de Texto Indentados à Direita como no Figma -->
-              <div class="lg:ml-12 xl:ml-16 max-w-[460px] xl:max-w-[500px] flex flex-col gap-5 font-body font-light text-[13px] sm:text-[14px] xl:text-[15px] leading-relaxed text-[#4a4a4a]">
+              <div class="md:ml-6 lg:ml-12 xl:ml-16 max-w-[460px] xl:max-w-[500px] flex flex-col gap-5 font-body font-light text-[13px] lg:text-[14px] xl:text-[15px] leading-relaxed text-[#4a4a4a]">
                 <?php echo nl2br( esc_html( $slide['description'] ) ); ?>
               </div>
 
             </div>
 
             <!-- Lado Direito: Fotografia com Proporção do Design -->
-            <div class="w-full lg:w-[50%] xl:w-[52%] flex items-center justify-center lg:justify-end">
-              <div class="relative w-full lg:max-w-[620px] xl:max-w-[680px] aspect-[4/3] lg:aspect-[1.12/1] bg-gray-100 shadow-sm overflow-hidden">
-                <!-- Setas Mobile & Tablet (centradas sobre a foto) -->
-                <button type="button" class="vbl-anim-prev flex lg:hidden absolute left-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 bg-white/90 border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] hover:bg-[var(--vbl-hotel-accent)] hover:text-white items-center justify-center transition-all duration-300 cursor-pointer shadow-sm" aria-label="Slide Anterior">
+            <div class="w-full md:w-[50%] xl:w-[52%] min-w-0 flex items-center justify-center md:justify-end">
+              <div class="relative w-full md:max-w-[620px] xl:max-w-[680px] aspect-[4/3] md:aspect-[1.12/1] bg-gray-100 shadow-sm overflow-hidden">
+                <!-- Setas Mobile (<768px: centradas sobre a foto) -->
+                <button type="button" class="vbl-anim-prev flex md:hidden absolute left-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 bg-white/90 border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] hover:bg-[var(--vbl-hotel-accent)] hover:text-white items-center justify-center transition-all duration-300 cursor-pointer shadow-sm" aria-label="Slide Anterior">
                   <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M19 12H5M12 19l-7-7 7-7" />
                   </svg>
                 </button>
                 <img src="<?php echo esc_url( $slide['image'] ); ?>" alt="<?php echo esc_attr( $slide['title'] ); ?>" class="w-full h-full object-cover">
-                <button type="button" class="vbl-anim-next flex lg:hidden absolute right-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 bg-white/90 border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] hover:bg-[var(--vbl-hotel-accent)] hover:text-white items-center justify-center transition-all duration-300 cursor-pointer shadow-sm" aria-label="Slide Seguinte">
+                <button type="button" class="vbl-anim-next flex md:hidden absolute right-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 bg-white/90 border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] hover:bg-[var(--vbl-hotel-accent)] hover:text-white items-center justify-center transition-all duration-300 cursor-pointer shadow-sm" aria-label="Slide Seguinte">
                   <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M5 12h14M12 5l7 7-7 7" />
                   </svg>
@@ -457,7 +457,7 @@ if ( empty( $tratamentos_list ) || ! is_array( $tratamentos_list ) ) {
   if ( $show_tratamentos ) :
   ?>
   <section class="w-full py-20 lg:py-32 bg-white relative overflow-hidden">
-    <div class="max-w-[1920px] mx-auto px-6 xl:px-[8.33%]">
+    <div class="max-w-[1920px] mx-auto px-6 md:px-14 xl:px-[8.33%]">
       
       <!-- Cabeçalho Central -->
       <div class="text-center mb-16 flex flex-col items-center">
@@ -486,12 +486,12 @@ if ( empty( $tratamentos_list ) || ! is_array( $tratamentos_list ) ) {
         <?php foreach ( $tratamentos_list as $t_idx => $trat ) : 
             $is_t_act = ( $t_idx === 0 );
         ?>
-        <div class="vbl-trat-slide <?php echo $is_t_act ? 'flex' : 'hidden'; ?> flex-col lg:flex-row items-center gap-12 lg:gap-16 xl:gap-24 transition-opacity duration-500" data-trat="<?php echo esc_attr( $t_idx ); ?>">
+        <div class="vbl-trat-slide <?php echo $is_t_act ? 'flex' : 'hidden'; ?> flex-col md:flex-row items-center gap-8 md:gap-10 lg:gap-16 xl:gap-24 transition-opacity duration-500" data-trat="<?php echo esc_attr( $t_idx ); ?>">
           
-          <!-- Lado Esquerdo: Fotografia + Seta Esquerda (e Direita em mobile/tablet) -->
-          <div class="w-full lg:w-[48%] relative flex items-center justify-start">
+          <!-- Lado Esquerdo: Fotografia + Seta Esquerda (e Direita em mobile <768px) -->
+          <div class="w-full md:w-[48%] min-w-0 relative flex items-center justify-start">
             <!-- Seta Esquerda -->
-            <button type="button" class="vbl-trat-prev absolute left-2 sm:left-3 lg:-left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 bg-white/90 lg:bg-transparent border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] hover:bg-[var(--vbl-hotel-accent)] hover:text-white hover:border-[var(--vbl-hotel-accent)] flex items-center justify-center transition-all duration-300 cursor-pointer shadow-xs hover:shadow-sm" aria-label="Tratamento Anterior">
+            <button type="button" class="vbl-trat-prev absolute left-2 sm:left-3 md:-left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 lg:w-12 lg:h-12 bg-white/90 md:bg-transparent border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] hover:bg-[var(--vbl-hotel-accent)] hover:text-white hover:border-[var(--vbl-hotel-accent)] flex items-center justify-center transition-all duration-300 cursor-pointer shadow-xs hover:shadow-sm" aria-label="Tratamento Anterior">
               <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M19 12H5M12 19l-7-7 7-7" />
               </svg>
@@ -501,8 +501,8 @@ if ( empty( $tratamentos_list ) || ! is_array( $tratamentos_list ) ) {
               <img src="<?php echo esc_url( $trat['image'] ); ?>" alt="<?php echo esc_attr( strip_tags( $trat['title'] ) ); ?>" class="w-full h-full object-cover">
             </div>
 
-            <!-- Seta Direita (Mobile & Tablet: sobre a foto) -->
-            <button type="button" class="vbl-trat-next lg:hidden absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 bg-white/90 border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] hover:bg-[var(--vbl-hotel-accent)] hover:text-white hover:border-[var(--vbl-hotel-accent)] flex items-center justify-center transition-all duration-300 cursor-pointer shadow-xs hover:shadow-sm" aria-label="Próximo Tratamento">
+            <!-- Seta Direita (Mobile <768px: sobre a foto) -->
+            <button type="button" class="vbl-trat-next md:hidden absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 bg-white/90 border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] hover:bg-[var(--vbl-hotel-accent)] hover:text-white hover:border-[var(--vbl-hotel-accent)] flex items-center justify-center transition-all duration-300 cursor-pointer shadow-xs hover:shadow-sm" aria-label="Próximo Tratamento">
               <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
@@ -510,13 +510,13 @@ if ( empty( $tratamentos_list ) || ! is_array( $tratamentos_list ) ) {
           </div>
 
           <!-- Lado Direito: Textos + Seta Seguinte -->
-          <div class="w-full lg:w-[52%] relative flex items-center justify-between">
-            <div class="flex flex-col items-start lg:pr-16">
-              <h3 class="font-display text-[32px] sm:text-[40px] lg:text-[48px] leading-[1.05] uppercase text-[#0d5257] mb-6">
+          <div class="w-full md:w-[52%] min-w-0 [container-type:inline-size] relative flex items-center justify-between">
+            <div class="w-full min-w-0 flex flex-col items-start md:pr-12 lg:pr-16">
+              <h3 class="font-display text-[clamp(26px,9.4cqi,48px)] leading-[1.06] uppercase text-[#0d5257] mb-5 lg:mb-6 w-full max-w-full break-words">
                 <?php echo wp_kses_post( $trat['title'] ); ?>
               </h3>
 
-              <div class="flex flex-col gap-5 font-body font-light text-[14px] lg:text-[15px] xl:text-[16px] leading-relaxed text-[#333333] max-w-[480px] xl:max-w-[520px] lg:ml-12 xl:ml-16">
+              <div class="flex flex-col gap-4 lg:gap-5 font-body font-light text-[13px] lg:text-[15px] xl:text-[16px] leading-relaxed text-[#333333] max-w-[480px] xl:max-w-[520px] md:ml-4 lg:ml-12 xl:ml-16">
                 <?php 
                 $paragraphs = explode( "\n\n", str_replace( "\r", '', $trat['description'] ) );
                 foreach ( $paragraphs as $p ) :
@@ -530,8 +530,8 @@ if ( empty( $tratamentos_list ) || ! is_array( $tratamentos_list ) ) {
               </div>
             </div>
 
-            <!-- Seta Direita (Desktop) -->
-            <button type="button" class="vbl-trat-next hidden lg:flex absolute -right-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 bg-transparent border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] hover:bg-[var(--vbl-hotel-accent)] hover:text-white hover:border-[var(--vbl-hotel-accent)] items-center justify-center transition-all duration-300 cursor-pointer shadow-xs hover:shadow-sm" aria-label="Próximo Tratamento">
+            <!-- Seta Direita (Tablet & Desktop) -->
+            <button type="button" class="vbl-trat-next hidden md:flex absolute -right-5 lg:-right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 lg:w-12 lg:h-12 bg-transparent border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] hover:bg-[var(--vbl-hotel-accent)] hover:text-white hover:border-[var(--vbl-hotel-accent)] items-center justify-center transition-all duration-300 cursor-pointer shadow-xs hover:shadow-sm" aria-label="Próximo Tratamento">
               <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
