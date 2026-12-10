@@ -479,7 +479,7 @@ if ( empty( $exp_img_right ) ) {
 <section id="atividades" class="w-full py-16 md:py-24 xl:py-32 bg-white text-black overflow-hidden">
   
   <!-- Title (Aligned to standard container grid) -->
-  <div class="max-w-[1920px] mx-auto px-6 xl:px-[8.33%] mb-8 md:mb-12 xl:mb-14">
+  <div class="max-w-[1920px] mx-auto px-6 md:px-[6%] lg:px-[8.33%] mb-8 md:mb-10 lg:mb-12 xl:mb-14">
     <?php if ( ! empty( $exp_subtitle ) ) : ?>
     <div class="flex items-center gap-4 mb-3">
       <div class="w-8 h-px bg-[var(--vbl-hotel-accent)] flex-shrink-0"></div>
@@ -488,13 +488,13 @@ if ( empty( $exp_img_right ) ) {
       </span>
     </div>
     <?php endif; ?>
-    <h2 class="font-display text-[32px] sm:text-[44px] md:text-[56px] lg:text-[72px] xl:text-[90px] leading-[1.05] text-[#0d5257] uppercase break-words">
+    <h2 class="font-display text-[clamp(30px,5vw,90px)] leading-[1.05] text-[#0d5257] uppercase break-words">
       <?php echo wp_kses_post( $exp_title ); ?>
     </h2>
   </div>
 
-  <!-- Mobile / Tablet (< xl) -->
-  <div class="xl:hidden px-6 md:px-10 flex flex-col gap-10">
+  <!-- Mobile (< 768px) -->
+  <div class="md:hidden px-6 flex flex-col gap-10">
     <div class="flex flex-col gap-6">
       <p class="font-body font-light text-[15px] leading-relaxed text-black/70 max-w-[480px]">
         <?php echo nl2br( esc_html( $exp_desc ) ); ?>
@@ -532,18 +532,18 @@ if ( empty( $exp_img_right ) ) {
     </div>
   </div>
 
-  <!-- Desktop (>= xl): Exato ao Design (como no Institucional) -->
-  <div class="hidden xl:flex max-w-[1920px] mx-auto pl-[8.33%] pr-0 relative items-end justify-between min-h-[640px] xl:min-h-[720px] 2xl:min-h-[780px]">
+  <!-- Tablet / Laptop / Desktop (>= 768px): Grelha Editorial de 3 Colunas Proporcional -->
+  <div class="hidden md:flex max-w-[1920px] mx-auto pl-[6%] lg:pl-[8.33%] pr-0 relative items-end justify-between min-h-[440px] lg:min-h-[560px] xl:min-h-[720px] 2xl:min-h-[780px]">
     
     <!-- 1. Coluna Esquerda: Texto + Botão + 2 Imagens Ligeiramente Indentadas -->
-    <div class="w-[28%] flex-shrink-0 flex flex-col justify-between self-stretch pr-4 2xl:pr-6 z-10">
+    <div class="w-[33%] lg:w-[30%] xl:w-[28%] flex-shrink-0 min-w-0 flex flex-col justify-between self-stretch pr-3 lg:pr-4 2xl:pr-6 z-10">
       <!-- Topo: Texto e Botão alinhados à esquerda (sem indentação) -->
-      <div class="pt-2">
-        <p class="font-body font-light text-[15px] leading-[24px] text-black/70 mb-8 max-w-[340px]">
+      <div class="pt-1 lg:pt-2">
+        <p class="font-body font-light text-[clamp(12px,1vw,15px)] leading-[1.55] text-black/70 mb-5 lg:mb-8 max-w-[340px]">
           <?php echo nl2br( esc_html( $exp_desc ) ); ?>
         </p>
         
-        <a href="<?php echo esc_url( $exp_btn_url ); ?>" class="vbl-btn-microsite mb-10">
+        <a href="<?php echo esc_url( $exp_btn_url ); ?>" class="vbl-btn-microsite max-w-full mb-6 lg:mb-10">
           <span><?php echo esc_html( $exp_btn_label ); ?></span>
           <svg viewBox="0 0 12 12" fill="none">
             <path d="M1 11L11 1M11 1H3.5M11 1V8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -552,7 +552,7 @@ if ( empty( $exp_img_right ) ) {
       </div>
 
       <!-- Fundo: 2 Imagens sobrepostas ligeiramente indentadas à direita -->
-      <div class="flex flex-col gap-5 2xl:gap-6 ml-[18%] w-[82%]">
+      <div class="flex flex-col gap-3 lg:gap-4 xl:gap-5 2xl:gap-6 ml-[8%] lg:ml-[14%] xl:ml-[18%] w-[92%] lg:w-[86%] xl:w-[82%]">
         <div class="w-full aspect-[4/3] bg-gray-100 overflow-hidden shadow-sm">
           <img src="<?php echo esc_url( $exp_img_1 ); ?>" loading="lazy" decoding="async" class="w-full h-full object-cover" alt="Atividade">
         </div>
@@ -563,17 +563,17 @@ if ( empty( $exp_img_right ) ) {
     </div>
 
     <!-- 2. Coluna Central: Imagem Grande Ajustada (Mais Larga e Alta) -->
-    <div class="w-[45%] flex-shrink-0 self-stretch flex items-end px-2 2xl:px-4">
-      <div class="w-full h-full min-h-[640px] xl:min-h-[720px] 2xl:min-h-[780px] bg-gray-100 overflow-hidden shadow-sm">
+    <div class="w-[42%] lg:w-[44%] xl:w-[45%] flex-shrink-0 min-w-0 self-stretch flex items-end px-1.5 lg:px-2 2xl:px-4">
+      <div class="w-full h-full min-h-[440px] lg:min-h-[560px] xl:min-h-[720px] 2xl:min-h-[780px] bg-gray-100 overflow-hidden shadow-sm">
         <img src="<?php echo esc_url( $exp_img_center ); ?>" loading="lazy" decoding="async" class="w-full h-full object-cover" alt="Atividades">
       </div>
     </div>
 
     <!-- 3. Coluna Direita: Imagem até ao Limite da Página (pr-0) + Concha Decorativa -->
-    <div class="w-[27%] flex-shrink-0 relative flex flex-col justify-end pl-2 2xl:pl-4">
+    <div class="w-[25%] lg:w-[26%] xl:w-[27%] flex-shrink-0 min-w-0 relative flex flex-col justify-end pl-1.5 lg:pl-2 2xl:pl-4">
       
       <!-- Concha Decorativa Sobreposta no canto superior esquerdo da foto -->
-      <div class="absolute -top-20 xl:-top-28 -left-14 xl:-left-20 2xl:-left-24 z-20 w-44 xl:w-56 2xl:w-64 pointer-events-none mix-blend-multiply">
+      <div class="absolute -top-12 lg:-top-16 xl:-top-28 -left-8 lg:-left-12 xl:-left-20 2xl:-left-24 z-20 w-24 lg:w-36 xl:w-56 2xl:w-64 pointer-events-none mix-blend-multiply">
         <?php vbl_render_tinted_svg( vbl_img( 'concha-cyan.svg' ), 'block w-full drop-shadow-md', 'aspect-ratio: 166 / 160;' ); ?>
       </div>
       
