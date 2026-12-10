@@ -1428,5 +1428,97 @@
     }
   })();
 
+  /* ========================================
+     The Hotels Network (THN) Popup — Shadow DOM Mobile Responsive Safeguard
+     Ensures THN SquareImage / StickyImage popups stack vertically on <= 767px
+     even if THN mounts inside an open ShadowRoot or uses desktop UA detection.
+     ======================================== */
+  (function () {
+    var THN_STYLE_ID = 'vbl-thn-mobile-popup-fix';
+    var THN_CSS =
+      '@media (max-width: 767px) {' +
+      '  .thn--tool-square-image__popup, .thn--tool-sticky-image__popup {' +
+      '    width: min(92vw, 440px) !important; max-width: 92vw !important; height: auto !important; max-height: 88svh !important;' +
+      '  }' +
+      '  .thn--tool-square-image__popup__wrapper, .thn--tool-sticky-image__popup__wrapper {' +
+      '    display: flex !important; flex-direction: column !important; grid-template-columns: 1fr !important;' +
+      '    width: 100% !important; height: auto !important; max-height: 88svh !important; overflow-y: auto !important; overflow-x: hidden !important;' +
+      '  }' +
+      '  .thn--tool-square-image__image, .thn--tool-sticky-image__image {' +
+      '    order: -1 !important; width: 100% !important; max-width: 100% !important;' +
+      '    height: 190px !important; min-height: 170px !important; max-height: 220px !important; flex-shrink: 0 !important;' +
+      '  }' +
+      '  .thn--tool-square-image__image img, .thn--tool-sticky-image__image img {' +
+      '    width: 100% !important; height: 100% !important; object-fit: cover !important;' +
+      '  }' +
+      '  .thn--tool-square-image__content, .thn--tool-sticky-image__content {' +
+      '    width: 100% !important; max-width: 100% !important; height: auto !important;' +
+      '    max-height: none !important; overflow: visible !important; padding: 24px 20px !important; box-sizing: border-box !important;' +
+      '  }' +
+      '  .thn--tool-square-image__steps, .thn--tool-sticky-image__steps,' +
+      '  .thn--tool-square-image__steps .thn--tool-steps__container, .thn--tool-sticky-image__steps .thn--tool-steps__container {' +
+      '    width: 100% !important; max-height: none !important; overflow: visible !important;' +
+      '  }' +
+      '  .thn--tool-square-image__popup .thn--tool-xclose, .thn--tool-sticky-image__popup .thn--tool-xclose {' +
+      '    z-index: 30 !important;' +
+      '  }' +
+      '}';
+
+    function injectIntoShadow(root) {
+      if (!root || root.getElementById(THN_STYLE_ID)) return;
+      var style = document.createElement('style');
+      style.id = THN_STYLE_ID;
+      style.textContent = THN_CSS;
+      root.appendChild(style);
+    }
+
+    function scanForThnShadows(node) {
+      if (!node || node.nodeType !== 1) return;
+      if (node.shadowRoot) {
+        if (
+          (node.id && node.id.toLowerCase().indexOf('thn') !== -1) ||
+          (node.tagName && node.tagName.toLowerCase().indexOf('thn') !== -1) ||
+          node.shadowRoot.querySelector('[class*="thn--tool"]')
+        ) {
+          injectIntoShadow(node.shadowRoot);
+        }
+      }
+      var descendants = node.querySelectorAll ? node.querySelectorAll('[id*="thn"], [class*="thn"], div') : [];
+      for (var i = 0; i < descendants.length; i++) {
+        var el = descendants[i];
+        if (el.shadowRoot) {
+          if (
+            (el.id && el.id.toLowerCase().indexOf('thn') !== -1) ||
+            (el.tagName && el.tagName.toLowerCase().indexOf('thn') !== -1) ||
+            el.shadowRoot.querySelector('[class*="thn--tool"]')
+          ) {
+            injectIntoShadow(el.shadowRoot);
+          }
+        }
+      }
+    }
+
+    function initThnObserver() {
+      if (!document.body) return;
+      scanForThnShadows(document.body);
+      var observer = new MutationObserver(function (mutations) {
+        mutations.forEach(function (m) {
+          m.addedNodes.forEach(function (n) {
+            scanForThnShadows(n);
+          });
+        });
+      });
+      observer.observe(document.body, { childList: true, subtree: false });
+      setTimeout(function () { scanForThnShadows(document.body); }, 1500);
+      setTimeout(function () { scanForThnShadows(document.body); }, 4000);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initThnObserver);
+    } else {
+      initThnObserver();
+    }
+  })();
+
 })();
 
