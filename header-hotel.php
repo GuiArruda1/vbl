@@ -451,151 +451,109 @@ $is_contactos_active    = (strpos($current_template, 'hotel-contactos') !== fals
         </svg>
       </button>
     </div>
-    <nav class="font-body flex flex-col px-6 pt-8 gap-6" id="mobileNav">
-      <!-- Hotéis accordion trigger -->
-      <button type="button" id="mobileHotelToggle"
-        class="flex items-center justify-between w-full text-left cursor-pointer">
-        <span
-          class="text-[16px] tracking-[1.6px] uppercase text-[#0d5257] font-medium pointer-events-none"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Hotéis' ) : 'Hotéis' ); ?></span>
-        <svg class="w-3 h-2 text-[#0d5257] transition-transform duration-300 pointer-events-none" id="mobileHotelArrow"
-          viewBox="0 0 12 8" fill="none">
-          <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" />
-        </svg>
-      </button>
-      <!-- Hotel Discovery Cards (accordion content) -->
-      <div id="mobileHotelCards" class="overflow-hidden">
-        <div class="flex flex-col gap-3 pb-2">
-          <?php
-          $mobile_hotels = function_exists('vbl_get_mega_menu_hotels') ? vbl_get_mega_menu_hotels() : array();
-          foreach ($mobile_hotels as $h): ?>
-            <a href="<?php echo esc_url($h['url']); ?>" class="flex items-center gap-4 rounded-sm overflow-hidden group"
-              style="min-height:72px">
-              <div class="w-[100px] md:w-[120px] h-[72px] flex-shrink-0 overflow-hidden bg-gray-100">
-                <img src="<?php echo esc_url($h['img']); ?>" alt="<?php echo esc_attr($h['name']); ?>"
-                  loading="lazy" decoding="async"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-              </div>
-              <div class="flex flex-col gap-2 py-3 pr-4 min-w-0">
-                <div class="flex items-center gap-4">
-                  <div class="w-8 [@media(min-width:1180px)_and_(max-width:1333px)]:w-6 h-px"
-                    style="background-color: <?php echo esc_attr($h['color']); ?>;"></div>
-                  <span
-                    class="font-body text-[9px] md:text-[10px] tracking-[0.8px] uppercase text-[#0d5257] font-normal"><?php echo esc_html($h['tagline']); ?></span>
-                </div>
-                <span
-                  class="font-display text-[15px] md:text-[17px] text-[#0d5257] uppercase leading-tight"><?php echo esc_html($h['name']); ?></span>
-              </div>
-            </a>
-          <?php endforeach; ?>
-          <a href="<?php echo esc_url( function_exists( 'vbl_resolve_url' ) ? vbl_resolve_url( '/hoteis' ) : home_url( '/hoteis' ) ); ?>"
-            class="flex items-center justify-center gap-3 py-3 mt-1 border-t border-[#eee8e5]">
-            <span class="text-[12px] tracking-[1.2px] uppercase text-[#bc945b] font-medium"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Ver todos os hotéis' ) : 'Ver todos os hotéis' ); ?></span>
-            <svg class="w-[8px] h-[8px] text-[#bc945b]" viewBox="0 0 11 11" fill="none">
-              <path d="M1 10L10 1M10 1H3M10 1V8" stroke="currentColor" stroke-width="1" />
-            </svg>
-          </a>
-        </div>
-      </div>
+    <nav class="font-body flex flex-col px-6 pt-8 pb-24 gap-6" id="mobileNav">
       <?php if (!empty($subpage_links['sobre'])): ?>
         <a href="<?php echo esc_url($subpage_links['sobre']['url']); ?>"
           class="text-[16px] tracking-[1.6px] uppercase <?php echo $is_sobre_active ? 'text-[var(--vbl-hotel-accent)] font-bold underline underline-offset-4' : 'text-[#0d5257] font-medium'; ?>"><?php echo esc_html($subpage_links['sobre']['title']); ?></a>
       <?php endif; ?>
       <?php if (!empty($subpage_links['rooms'])): ?>
-        <!-- Rooms & Suites accordion trigger -->
-        <button type="button" id="mobileRoomsToggle"
-          class="flex items-center justify-between w-full text-left cursor-pointer">
-          <span
-            class="text-[16px] tracking-[1.6px] uppercase <?php echo $is_rooms_active ? 'text-[var(--vbl-hotel-accent)] font-bold underline underline-offset-4' : 'text-[#0d5257] font-medium'; ?> pointer-events-none"><?php echo esc_html($subpage_links['rooms']['title']); ?></span>
-          <svg class="w-3 h-2 text-[#0d5257] transition-transform duration-300 pointer-events-none" id="mobileRoomsArrow"
-            viewBox="0 0 12 8" fill="none">
-            <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" />
-          </svg>
-        </button>
-        <!-- Rooms Discovery Cards (accordion content) -->
-        <div id="mobileRoomsCards" class="overflow-hidden">
-          <div class="flex flex-col gap-3 pb-2">
-            <?php
-            $mobile_room_args = array(
-              'post_type'      => 'vbl_quarto',
-              'post_status'    => 'publish',
-              'posts_per_page' => 6,
-              'orderby'        => 'menu_order title',
-              'order'          => 'ASC',
-            );
-
-            if (!empty($target_hotel_ids)) {
-              $mobile_room_args['meta_query'] = array(
-                'relation' => 'OR',
-                array(
-                  'key'     => 'vbl_quarto_hotel',
-                  'value'   => $target_hotel_ids,
-                  'compare' => 'IN',
-                ),
-                array(
-                  'key'     => 'vbl_quarto_hotel',
-                  'value'   => array_map('strval', $target_hotel_ids),
-                  'compare' => 'IN',
-                ),
+        <div class="flex flex-col">
+          <!-- Rooms & Suites accordion trigger -->
+          <button type="button" id="mobileRoomsToggle"
+            class="flex items-center justify-between w-full text-left cursor-pointer">
+            <span
+              class="text-[16px] tracking-[1.6px] uppercase <?php echo $is_rooms_active ? 'text-[var(--vbl-hotel-accent)] font-bold underline underline-offset-4' : 'text-[#0d5257] font-medium'; ?> pointer-events-none"><?php echo esc_html($subpage_links['rooms']['title']); ?></span>
+            <svg class="w-3 h-2 text-[#0d5257] transition-transform duration-300 pointer-events-none" id="mobileRoomsArrow"
+              viewBox="0 0 12 8" fill="none">
+              <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+          </button>
+          <!-- Rooms Discovery Cards (accordion content) -->
+          <div id="mobileRoomsCards" class="overflow-hidden">
+            <div class="flex flex-col gap-3 pt-4 pb-2">
+              <?php
+              $mobile_room_args = array(
+                'post_type'      => 'vbl_quarto',
+                'post_status'    => 'publish',
+                'posts_per_page' => 6,
+                'orderby'        => 'menu_order title',
+                'order'          => 'ASC',
               );
-            }
 
-            if (function_exists('pll_current_language')) {
-              $current_lang = pll_current_language('slug');
-              if (!empty($current_lang)) {
-                $mobile_room_args['lang'] = $current_lang;
+              if (!empty($target_hotel_ids)) {
+                $mobile_room_args['meta_query'] = array(
+                  'relation' => 'OR',
+                  array(
+                    'key'     => 'vbl_quarto_hotel',
+                    'value'   => $target_hotel_ids,
+                    'compare' => 'IN',
+                  ),
+                  array(
+                    'key'     => 'vbl_quarto_hotel',
+                    'value'   => array_map('strval', $target_hotel_ids),
+                    'compare' => 'IN',
+                  ),
+                );
               }
-            }
 
-            $mobile_rooms_posts = get_posts($mobile_room_args);
+              if (function_exists('pll_current_language')) {
+                $current_lang = pll_current_language('slug');
+                if (!empty($current_lang)) {
+                  $mobile_room_args['lang'] = $current_lang;
+                }
+              }
 
-            if (!empty($mobile_rooms_posts)):
-              foreach ($mobile_rooms_posts as $mr_post):
-                $mr_img = get_the_post_thumbnail_url($mr_post->ID, 'full');
-                if (empty($mr_img) && function_exists('vbl_field')) {
-                  $gal = vbl_field('vbl_quarto_galeria', $mr_post->ID);
-                  if (!empty($gal) && is_array($gal) && !empty($gal[0]['image'])) {
-                    $mr_img = $gal[0]['image'];
+              $mobile_rooms_posts = get_posts($mobile_room_args);
+
+              if (!empty($mobile_rooms_posts)):
+                foreach ($mobile_rooms_posts as $mr_post):
+                  $mr_img = get_the_post_thumbnail_url($mr_post->ID, 'full');
+                  if (empty($mr_img) && function_exists('vbl_field')) {
+                    $gal = vbl_field('vbl_quarto_galeria', $mr_post->ID);
+                    if (!empty($gal) && is_array($gal) && !empty($gal[0]['image'])) {
+                      $mr_img = $gal[0]['image'];
+                    }
                   }
-                }
-                if (!empty($mr_img) && function_exists('vbl_get_highres_image_url')) {
-                  $mr_img = vbl_get_highres_image_url($mr_img);
-                }
-                if (empty($mr_img)) {
-                  $mr_img = vbl_img('hoteis/porto-santo-520x400.jpg');
-                }
-                $mrcat = function_exists('vbl_field') ? vbl_field('vbl_quarto_categoria', $mr_post->ID) : get_post_meta($mr_post->ID, 'vbl_quarto_categoria', true);
-                if (empty($mrcat)) {
-                  $mrcat = function_exists('vbl__') ? vbl__('QUARTO') : 'QUARTO';
-                }
-                ?>
-                <a href="<?php echo esc_url(get_permalink($mr_post->ID)); ?>"
-                  class="flex items-center gap-4 rounded-sm overflow-hidden group" style="min-height:72px">
-                  <div class="w-[100px] md:w-[120px] h-[72px] flex-shrink-0 overflow-hidden bg-gray-100">
-                    <img src="<?php echo esc_url($mr_img); ?>"
-                      alt="<?php echo esc_attr(get_the_title($mr_post->ID)); ?>"
-                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      loading="lazy"
-                      decoding="async">
-                  </div>
-                  <div class="flex flex-col gap-1.5 py-3 pr-4 min-w-0">
-                    <div class="flex items-center gap-3">
-                      <div class="w-6 h-px bg-[var(--vbl-hotel-accent)]"></div>
-                      <span
-                        class="font-body text-[8px] md:text-[9px] tracking-[1px] uppercase text-[var(--vbl-hotel-accent)] font-normal"><?php echo esc_html($mrcat); ?></span>
+                  if (!empty($mr_img) && function_exists('vbl_get_highres_image_url')) {
+                    $mr_img = vbl_get_highres_image_url($mr_img);
+                  }
+                  if (empty($mr_img)) {
+                    $mr_img = vbl_img('hoteis/porto-santo-520x400.jpg');
+                  }
+                  $mrcat = function_exists('vbl_field') ? vbl_field('vbl_quarto_categoria', $mr_post->ID) : get_post_meta($mr_post->ID, 'vbl_quarto_categoria', true);
+                  if (empty($mrcat)) {
+                    $mrcat = function_exists('vbl__') ? vbl__('QUARTO') : 'QUARTO';
+                  }
+                  ?>
+                  <a href="<?php echo esc_url(get_permalink($mr_post->ID)); ?>"
+                    class="flex items-center gap-4 rounded-sm overflow-hidden group" style="min-height:72px">
+                    <div class="w-[100px] md:w-[120px] h-[72px] flex-shrink-0 overflow-hidden bg-gray-100">
+                      <img src="<?php echo esc_url($mr_img); ?>"
+                        alt="<?php echo esc_attr(get_the_title($mr_post->ID)); ?>"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        loading="lazy"
+                        decoding="async">
                     </div>
-                    <span
-                      class="font-display text-[15px] md:text-[17px] text-[#0d5257] uppercase leading-tight"><?php echo esc_html(get_the_title($mr_post->ID)); ?></span>
-                  </div>
-                </a>
-              <?php endforeach;
-            endif; ?>
-            <a href="<?php echo esc_url($subpage_links['rooms']['url']); ?>"
-              class="flex items-center justify-center gap-3 py-3 mt-1 border-t border-[#eee8e5]">
-              <span class="text-[12px] tracking-[1.2px] uppercase text-[var(--vbl-hotel-accent)] font-medium"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Ver todos os quartos' ) : 'Ver todos os quartos' ); ?></span>
-              <svg class="w-[8px] h-[8px] text-[var(--vbl-hotel-accent)]" viewBox="0 0 11 11" fill="none">
-                <path d="M1 10L10 1M10 1H3M10 1V8" stroke="currentColor" stroke-width="1" />
-              </svg>
-            </a>
+                    <div class="flex flex-col gap-1.5 py-3 pr-4 min-w-0">
+                      <div class="flex items-center gap-3">
+                        <div class="w-6 h-px bg-[var(--vbl-hotel-accent)]"></div>
+                        <span
+                          class="font-body text-[8px] md:text-[9px] tracking-[1px] uppercase text-[var(--vbl-hotel-accent)] font-normal"><?php echo esc_html($mrcat); ?></span>
+                      </div>
+                      <span
+                        class="font-display text-[15px] md:text-[17px] text-[#0d5257] uppercase leading-tight"><?php echo esc_html(get_the_title($mr_post->ID)); ?></span>
+                    </div>
+                  </a>
+                <?php endforeach;
+              endif; ?>
+              <a href="<?php echo esc_url($subpage_links['rooms']['url']); ?>"
+                class="flex items-center justify-center gap-3 py-3 mt-1 border-t border-[#eee8e5]">
+                <span class="text-[12px] tracking-[1.2px] uppercase text-[var(--vbl-hotel-accent)] font-medium"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Ver todos os quartos' ) : 'Ver todos os quartos' ); ?></span>
+                <svg class="w-[8px] h-[8px] text-[var(--vbl-hotel-accent)]" viewBox="0 0 11 11" fill="none">
+                  <path d="M1 10L10 1M10 1H3M10 1V8" stroke="currentColor" stroke-width="1" />
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
       <?php endif; ?>
@@ -619,6 +577,52 @@ $is_contactos_active    = (strpos($current_template, 'hotel-contactos') !== fals
         <a href="<?php echo esc_url($subpage_links['contactos']['url']); ?>"
           class="text-[16px] tracking-[1.6px] uppercase <?php echo $is_contactos_active ? 'text-[var(--vbl-hotel-accent)] font-bold underline underline-offset-4' : 'text-[#0d5257] font-medium'; ?>"><?php echo esc_html($subpage_links['contactos']['title']); ?></a>
       <?php endif; ?>
+      <!-- Hotéis accordion (em último lugar, logo após Contactos) -->
+      <div class="flex flex-col">
+        <button type="button" id="mobileHotelToggle"
+          class="flex items-center justify-between w-full text-left cursor-pointer">
+          <span
+            class="text-[16px] tracking-[1.6px] uppercase text-[#0d5257] font-medium pointer-events-none"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Hotéis' ) : 'Hotéis' ); ?></span>
+          <svg class="w-3 h-2 text-[#0d5257] transition-transform duration-300 pointer-events-none" id="mobileHotelArrow"
+            viewBox="0 0 12 8" fill="none">
+            <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </button>
+        <!-- Hotel Discovery Cards (accordion content) -->
+        <div id="mobileHotelCards" class="overflow-hidden">
+          <div class="flex flex-col gap-3 pt-4 pb-2">
+            <?php
+            $mobile_hotels = function_exists('vbl_get_mega_menu_hotels') ? vbl_get_mega_menu_hotels() : array();
+            foreach ($mobile_hotels as $h): ?>
+              <a href="<?php echo esc_url($h['url']); ?>" class="flex items-center gap-4 rounded-sm overflow-hidden group"
+                style="min-height:72px">
+                <div class="w-[100px] md:w-[120px] h-[72px] flex-shrink-0 overflow-hidden bg-gray-100">
+                  <img src="<?php echo esc_url($h['img']); ?>" alt="<?php echo esc_attr($h['name']); ?>"
+                    loading="lazy" decoding="async"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="flex flex-col gap-2 py-3 pr-4 min-w-0">
+                  <div class="flex items-center gap-4">
+                    <div class="w-8 [@media(min-width:1180px)_and_(max-width:1333px)]:w-6 h-px"
+                      style="background-color: <?php echo esc_attr($h['color']); ?>;"></div>
+                    <span
+                      class="font-body text-[9px] md:text-[10px] tracking-[0.8px] uppercase text-[#0d5257] font-normal"><?php echo esc_html($h['tagline']); ?></span>
+                  </div>
+                  <span
+                    class="font-display text-[15px] md:text-[17px] text-[#0d5257] uppercase leading-tight"><?php echo esc_html($h['name']); ?></span>
+                </div>
+              </a>
+            <?php endforeach; ?>
+            <a href="<?php echo esc_url( function_exists( 'vbl_resolve_url' ) ? vbl_resolve_url( '/hoteis' ) : home_url( '/hoteis' ) ); ?>"
+              class="flex items-center justify-center gap-3 py-3 mt-1 border-t border-[#eee8e5]">
+              <span class="text-[12px] tracking-[1.2px] uppercase text-[#bc945b] font-medium"><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Ver todos os hotéis' ) : 'Ver todos os hotéis' ); ?></span>
+              <svg class="w-[8px] h-[8px] text-[#bc945b]" viewBox="0 0 11 11" fill="none">
+                <path d="M1 10L10 1M10 1H3M10 1V8" stroke="currentColor" stroke-width="1" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
       <div class="h-px bg-[#eee8e5] my-2"></div>
       <a href="<?php echo esc_url($hotel_booking_url); ?>"
         <?php echo (0 === strpos($hotel_booking_url, 'http')) ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>
