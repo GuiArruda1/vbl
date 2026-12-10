@@ -577,6 +577,7 @@ $is_contactos_active    = (strpos($current_template, 'hotel-contactos') !== fals
         <a href="<?php echo esc_url($subpage_links['contactos']['url']); ?>"
           class="text-[16px] tracking-[1.6px] uppercase <?php echo $is_contactos_active ? 'text-[var(--vbl-hotel-accent)] font-bold underline underline-offset-4' : 'text-[#0d5257] font-medium'; ?>"><?php echo esc_html($subpage_links['contactos']['title']); ?></a>
       <?php endif; ?>
+      <div class="h-px bg-[#eee8e5] my-2"></div>
       <!-- Hotéis accordion (em último lugar, logo após Contactos) -->
       <div class="flex flex-col">
         <button type="button" id="mobileHotelToggle"
