@@ -46,9 +46,7 @@ if ( $posts_per_page < 1 ) $posts_per_page = 6;
 
 <?php
 // ── GRID DE NOTÍCIAS ──
-$pag_arrow_left  = vbl_img( 'noticias/pag-arrow-left.svg' );
-$pag_arrow_right = vbl_img( 'noticias/pag-arrow-right.svg' );
-$fallback_img    = vbl_img( 'noticias/noticia-1.jpg' );
+$fallback_img = vbl_img( 'noticias/noticia-1.jpg' );
 
 // Fallback mock data (usado quando CPT tem menos de 6 posts)
 $fallback_template = array(
@@ -117,7 +115,7 @@ if ( $total_pages < 1 ) $total_pages = 1;
 ?>
 
 <!-- ====== GRID DE NOTÍCIAS ====== -->
-<section class="max-w-[1920px] mx-auto px-6 md:px-10 xl:px-0 pb-[clamp(32px,3.33vw,64px)]">
+<section class="max-w-[1920px] mx-auto px-6 md:px-10 xl:px-0 pb-[clamp(48px,4.17vw,80px)]">
   <div class="lg:mx-auto" style="max-width:1280px">
     <div class="grid grid-cols-1 md:grid-cols-2" style="gap:clamp(32px,3.33vw,64px)">
       <?php foreach ( $noticias_items as $noticia ) : ?>
@@ -134,35 +132,39 @@ if ( $total_pages < 1 ) $total_pages = 1;
     </div>
 
     <!-- Paginação -->
-    <div class="flex items-center justify-center gap-4 mt-[clamp(32px,3.33vw,64px)]">
-      <?php if ( $paged > 1 ) : ?>
-        <a href="<?php echo esc_url( get_pagenum_link( $paged - 1 ) ); ?>" class="vbl-arrow w-10 h-10 lg:w-12 lg:h-12 border border-[#bc945b] flex items-center justify-center cursor-pointer active:scale-90 transition-all">
-          <img src="<?php echo esc_url( $pag_arrow_left ); ?>" alt="" class="w-4 h-4">
-        </a>
-      <?php else : ?>
-        <span class="vbl-arrow w-10 h-10 lg:w-12 lg:h-12 border border-[#bc945b]/30 flex items-center justify-center opacity-40">
-          <img src="<?php echo esc_url( $pag_arrow_left ); ?>" alt="" class="w-4 h-4">
-        </span>
-      <?php endif; ?>
+    <nav aria-label="<?php echo esc_attr( function_exists( 'vbl__' ) ? vbl__( 'Paginação' ) : 'Paginação' ); ?>" class="flex items-center gap-6 md:gap-8 mt-[clamp(40px,4.17vw,80px)]">
+      <div class="flex-1 h-px bg-[#bc945b]"></div>
 
-      <?php for ( $i = 1; $i <= $total_pages; $i++ ) : ?>
-        <?php if ( $i === (int) $paged ) : ?>
-          <span class="font-body text-[14px] tracking-[1.4px] text-[#0d5257] font-medium"><?php echo $i; ?></span>
+      <div class="font-body flex items-center gap-5 flex-shrink-0">
+        <?php if ( $paged > 1 ) : ?>
+          <a href="<?php echo esc_url( get_pagenum_link( $paged - 1 ) ); ?>" aria-label="<?php echo esc_attr( function_exists( 'vbl__' ) ? vbl__( 'Página anterior' ) : 'Página anterior' ); ?>" class="group inline-flex items-center justify-center p-1 text-[#0d5257] hover:text-[#bc945b] transition-colors duration-300 cursor-pointer">
+            <svg class="w-[6px] h-[10px] transition-transform duration-300 group-hover:-translate-x-0.5" viewBox="0 0 6 10" fill="none" aria-hidden="true"><path d="M5 1L1 5L5 9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
         <?php else : ?>
-          <a href="<?php echo esc_url( get_pagenum_link( $i ) ); ?>" class="text-[14px] tracking-[1.4px] text-[#0d5257]/30 cursor-pointer hover:text-[#0d5257]/60 transition-colors"><?php echo $i; ?></a>
+          <span aria-disabled="true" class="inline-flex items-center justify-center p-1 text-[#0d5257]/25 cursor-default">
+            <svg class="w-[6px] h-[10px]" viewBox="0 0 6 10" fill="none" aria-hidden="true"><path d="M5 1L1 5L5 9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
         <?php endif; ?>
-      <?php endfor; ?>
 
-      <?php if ( $paged < $total_pages ) : ?>
-        <a href="<?php echo esc_url( get_pagenum_link( $paged + 1 ) ); ?>" class="vbl-arrow w-10 h-10 lg:w-12 lg:h-12 border border-[#bc945b] flex items-center justify-center cursor-pointer active:scale-90 transition-all">
-          <img src="<?php echo esc_url( $pag_arrow_right ); ?>" alt="" class="w-4 h-4">
-        </a>
-      <?php else : ?>
-        <span class="vbl-arrow w-10 h-10 lg:w-12 lg:h-12 border border-[#bc945b]/30 flex items-center justify-center opacity-40">
-          <img src="<?php echo esc_url( $pag_arrow_right ); ?>" alt="" class="w-4 h-4">
-        </span>
-      <?php endif; ?>
-    </div>
+        <?php for ( $i = 1; $i <= $total_pages; $i++ ) : ?>
+          <?php if ( $i === (int) $paged ) : ?>
+            <span aria-current="page" class="font-body text-[14px] leading-none tracking-[1.4px] text-[#bc945b] font-medium underline underline-offset-[5px] decoration-[#bc945b] decoration-1"><?php echo $i; ?></span>
+          <?php else : ?>
+            <a href="<?php echo esc_url( get_pagenum_link( $i ) ); ?>" class="font-body text-[14px] leading-none tracking-[1.4px] text-[#0d5257] font-normal hover:text-[#bc945b] hover:underline underline-offset-[5px] decoration-[#bc945b] decoration-1 transition-colors duration-300 cursor-pointer"><?php echo $i; ?></a>
+          <?php endif; ?>
+        <?php endfor; ?>
+
+        <?php if ( $paged < $total_pages ) : ?>
+          <a href="<?php echo esc_url( get_pagenum_link( $paged + 1 ) ); ?>" aria-label="<?php echo esc_attr( function_exists( 'vbl__' ) ? vbl__( 'Próxima página' ) : 'Próxima página' ); ?>" class="group inline-flex items-center justify-center p-1 text-[#0d5257] hover:text-[#bc945b] transition-colors duration-300 cursor-pointer">
+            <svg class="w-[6px] h-[10px] transition-transform duration-300 group-hover:translate-x-0.5" viewBox="0 0 6 10" fill="none" aria-hidden="true"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        <?php else : ?>
+          <span aria-disabled="true" class="inline-flex items-center justify-center p-1 text-[#0d5257]/25 cursor-default">
+            <svg class="w-[6px] h-[10px]" viewBox="0 0 6 10" fill="none" aria-hidden="true"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        <?php endif; ?>
+      </div>
+    </nav>
   </div>
 </section>
 
