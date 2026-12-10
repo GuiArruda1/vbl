@@ -164,7 +164,20 @@ function vbl_get_default_translations( $lang = 'en' ) {
             'Abrir Menu'                        => 'Open Menu',
             'Fechar menu'                       => 'Close Menu',
             'Anterior'                          => 'Previous',
+            'ANTERIOR'                          => 'PREVIOUS',
             'Seguinte'                          => 'Next',
+            'SEGUINTE'                          => 'NEXT',
+            'Próximo'                           => 'Next',
+            'Proximo'                           => 'Next',
+            'Próxima'                           => 'Next',
+            'Proxima'                           => 'Next',
+            'PRÓXIMO'                           => 'NEXT',
+            'PROXIMO'                           => 'NEXT',
+            'PRÓXIMA'                           => 'NEXT',
+            'PROXIMA'                           => 'NEXT',
+            'Paginação'                         => 'Pagination',
+            'Página anterior'                   => 'Previous page',
+            'Próxima página'                    => 'Next page',
             'Menu'                              => 'Menu',
             'QUARTO'                            => 'ROOM',
             'Quarto'                            => 'Room',
@@ -305,6 +318,7 @@ function vbl_get_default_translations( $lang = 'en' ) {
 
             // Notícias Page & Single Notícia
             'Partilhar'                         => 'Share',
+            'PARTILHAR'                         => 'SHARE',
             'partilhar'                         => 'share',
             'sit amet consectetur Lorem ipsum dolor' => 'Latest News & Updates',
             'Convallis odio massa pellentesque elit non eu fusce auctor mattis. Diam integer ultricies vitae. Lorem ipsum dolor sit amet consectetur.' => 'Stay updated with the latest news, announcements, and events from Vila Baleira Hotels & Resorts.',
@@ -414,6 +428,14 @@ function vbl_get_default_translations( $lang = 'en' ) {
             'MINI-FRIGORÍFICO'                  => 'MINI-FRIDGE',
             'Mini-frigorífico'                  => 'Mini-fridge',
         ),
+        'pt' => array(
+            'Share'                             => 'Partilhar',
+            'SHARE'                             => 'PARTILHAR',
+            'Previous'                          => 'Anterior',
+            'PREVIOUS'                          => 'ANTERIOR',
+            'Next'                              => 'Seguinte',
+            'NEXT'                              => 'SEGUINTE',
+        ),
     );
 
     return isset( $translations[ $lang ] ) ? $translations[ $lang ] : array();
@@ -442,10 +464,17 @@ function vbl__( $string, $context = 'vila-baleira' ) {
 
     // Fallback dictionary if Polylang hasn't set a translation yet for current language
     $current_lang = function_exists( 'vbl_get_current_language' ) ? vbl_get_current_language() : ( function_exists( 'pll_current_language' ) ? pll_current_language( 'slug' ) : '' );
-    if ( 'en' === $current_lang ) {
-        $dict = vbl_get_default_translations( 'en' );
+    if ( ! empty( $current_lang ) ) {
+        $dict = vbl_get_default_translations( $current_lang );
         if ( isset( $dict[ $trimmed ] ) ) {
             return $dict[ $trimmed ];
+        }
+        $lower_trimmed = function_exists( 'mb_strtolower' ) ? mb_strtolower( $trimmed, 'UTF-8' ) : strtolower( $trimmed );
+        foreach ( $dict as $src => $dst ) {
+            $lower_src = function_exists( 'mb_strtolower' ) ? mb_strtolower( $src, 'UTF-8' ) : strtolower( $src );
+            if ( $lower_src === $lower_trimmed ) {
+                return $dst;
+            }
         }
     }
 

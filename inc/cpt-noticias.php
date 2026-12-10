@@ -91,3 +91,53 @@ function vbl_get_noticia_nav_links( $current_id = 0 ) {
         'next_title' => $next_title,
     );
 }
+
+/**
+ * Resolve localized Share / Anterior / Seguinte labels for single Notícias.
+ * Normalizes common PT/EN variants (e.g. "Próximo", "Seguinte", "Next") so both
+ * EN (Share / Previous / Next) and PT (Partilhar / Anterior / Seguinte) always match the active language.
+ */
+function vbl_get_noticia_nav_labels( $current_id = 0 ) {
+    $current_id = $current_id ? (int) $current_id : (int) get_the_ID();
+    $lang       = function_exists( 'vbl_get_current_language' ) ? vbl_get_current_language() : 'pt';
+    $is_en      = ( 'en' === $lang );
+
+    $normalize = function( $val ) {
+        $s = trim( (string) $val );
+        if ( function_exists( 'remove_accents' ) ) {
+            $s = remove_accents( $s );
+        }
+        return function_exists( 'mb_strtolower' ) ? mb_strtolower( $s, 'UTF-8' ) : strtolower( $s );
+    };
+
+    $raw_share = function_exists( 'vbl_field' ) ? trim( (string) vbl_field( 'vbl_noticia_nav_share', $current_id, '' ) ) : '';
+    $raw_prev  = function_exists( 'vbl_field' ) ? trim( (string) vbl_field( 'vbl_noticia_nav_prev_label', $current_id, '' ) ) : '';
+    $raw_next  = function_exists( 'vbl_field' ) ? trim( (string) vbl_field( 'vbl_noticia_nav_next_label', $current_id, '' ) ) : '';
+
+    $share_norm = $normalize( $raw_share );
+    if ( '' === $share_norm || in_array( $share_norm, array( 'partilhar', 'share' ), true ) ) {
+        $share_label = $is_en ? 'Share' : 'Partilhar';
+    } else {
+        $share_label = function_exists( 'vbl__' ) ? vbl__( $raw_share ) : $raw_share;
+    }
+
+    $prev_norm = $normalize( $raw_prev );
+    if ( '' === $prev_norm || in_array( $prev_norm, array( 'anterior', 'previous', 'prev' ), true ) ) {
+        $prev_label = $is_en ? 'Previous' : 'Anterior';
+    } else {
+        $prev_label = function_exists( 'vbl__' ) ? vbl__( $raw_prev ) : $raw_prev;
+    }
+
+    $next_norm = $normalize( $raw_next );
+    if ( '' === $next_norm || in_array( $next_norm, array( 'seguinte', 'proximo', 'proxima', 'next' ), true ) ) {
+        $next_label = $is_en ? 'Next' : 'Seguinte';
+    } else {
+        $next_label = function_exists( 'vbl__' ) ? vbl__( $raw_next ) : $raw_next;
+    }
+
+    return array(
+        'share' => $share_label,
+        'prev'  => $prev_label,
+        'next'  => $next_label,
+    );
+}

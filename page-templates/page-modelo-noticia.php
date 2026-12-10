@@ -35,21 +35,18 @@ if ( empty( $body_img ) ) $body_img = $default_img2;
 $body_text_2    = vbl_field( 'vbl_noticia_body_text_2', false, $default_text_2 );
 
 $nav_links       = function_exists( 'vbl_get_noticia_nav_links' ) ? vbl_get_noticia_nav_links( get_the_ID() ) : array( 'prev_url' => home_url( '/noticias' ), 'next_url' => home_url( '/noticias' ), 'prev_title' => '', 'next_title' => '' );
-$nav_share_label = vbl_field( 'vbl_noticia_nav_share',       false, 'Partilhar' );
+$nav_labels      = function_exists( 'vbl_get_noticia_nav_labels' ) ? vbl_get_noticia_nav_labels( get_the_ID() ) : array( 'share' => 'Partilhar', 'prev' => 'Anterior', 'next' => 'Seguinte' );
+$nav_share_label = $nav_labels['share'];
 $nav_share_url   = vbl_field( 'vbl_noticia_nav_share_url',   false, get_permalink() );
 if ( empty( $nav_share_url ) || '#' === trim( (string) $nav_share_url ) ) {
     $nav_share_url = get_permalink();
 }
-$nav_prev_label  = vbl_field( 'vbl_noticia_nav_prev_label',  false, 'Anterior' );
+$nav_prev_label  = $nav_labels['prev'];
 $nav_prev_url    = $nav_links['prev_url'];
 $nav_prev_title  = $nav_links['prev_title'];
-$nav_next_label  = vbl_field( 'vbl_noticia_nav_next_label',  false, 'Seguinte' );
+$nav_next_label  = $nav_labels['next'];
 $nav_next_url    = $nav_links['next_url'];
 $nav_next_title  = $nav_links['next_title'];
-
-$nav_share_label = function_exists( 'vbl__' ) ? vbl__( $nav_share_label ) : $nav_share_label;
-$nav_prev_label  = function_exists( 'vbl__' ) ? vbl__( $nav_prev_label ) : $nav_prev_label;
-$nav_next_label  = function_exists( 'vbl__' ) ? vbl__( $nav_next_label ) : $nav_next_label;
 ?>
 
 <!-- Spacer for fixed header (this page has no immersive hero) -->
