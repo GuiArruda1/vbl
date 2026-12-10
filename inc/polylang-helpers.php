@@ -181,6 +181,8 @@ function vbl_get_default_translations( $lang = 'en' ) {
             'UM HOTEL DO GRUPO'                 => 'A HOTEL OF THE GROUP',
             'Um hotel do grupo'                 => 'A Hotel of the Group',
             'Voltar ao topo'                    => 'Back to top',
+            'Voltar ao início'                  => 'Back to home',
+            'A página que procura não foi encontrada. Talvez tenha sido movida ou já não exista.' => 'The page you are looking for could not be found. It may have been moved or no longer exists.',
 
             // Footer Links
             'Carreiras'                         => 'Careers',
