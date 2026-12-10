@@ -151,10 +151,10 @@ $privacy_url  = function_exists( 'vbl_get_privacy_policy_url' ) ? vbl_get_privac
        4. PLANTA & EQUIPAMENTOS
   =========================================== -->
   <section class="w-full py-24 lg:py-36 bg-white">
-    <div class="max-w-[1920px] mx-auto px-6 xl:px-[8.33%] grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+    <div class="max-w-[1920px] mx-auto px-6 xl:px-[8.33%] grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-12 lg:gap-16 xl:gap-20 items-start">
       
       <!-- Lado Esquerdo: Textos + Botão Consultar Planta -->
-      <div class="lg:col-span-6 flex flex-col items-start justify-center">
+      <div class="min-w-0 w-full [container-type:inline-size] flex flex-col items-start justify-center">
         
         <!-- Subtítulo com Traço Ciano -->
         <div class="flex items-center gap-4 mb-4">
@@ -165,7 +165,7 @@ $privacy_url  = function_exists( 'vbl_get_privacy_policy_url' ) ? vbl_get_privac
         </div>
 
         <!-- Título Display Serif -->
-        <h2 class="font-display text-[42px] sm:text-[54px] lg:text-[68px] leading-[1.02] tracking-[1.5px] uppercase text-[#0d5257] mb-8 font-normal">
+        <h2 class="font-display text-[clamp(28px,9.6cqi,68px)] leading-[1.05] tracking-[1px] uppercase text-[#0d5257] mb-8 font-normal w-full max-w-full break-words">
           <?php echo wp_kses_post( $planta_title ); ?>
         </h2>
 
@@ -190,7 +190,7 @@ $privacy_url  = function_exists( 'vbl_get_privacy_policy_url' ) ? vbl_get_privac
       </div>
 
       <!-- Lado Direito: Lista de 4 Equipamentos / Serviços com Ícone -->
-      <div class="lg:col-span-6 flex flex-col gap-8 pt-4 lg:pt-8">
+      <div class="min-w-0 flex flex-col gap-8 pt-4 lg:pt-8">
         <?php foreach ( $equipamentos_list as $eq_idx => $eq ) : 
             $eq_title = ! empty( $eq['title'] ) ? $eq['title'] : '';
             $eq_desc  = ! empty( $eq['description'] ) ? $eq['description'] : '';
@@ -230,10 +230,10 @@ $privacy_url  = function_exists( 'vbl_get_privacy_policy_url' ) ? vbl_get_privac
       <?php vbl_render_tinted_svg( vbl_img( 'estrela.svg' ), 'block w-full', 'aspect-ratio: 253 / 280;' ); ?>
     </div>
 
-    <div class="max-w-[1920px] mx-auto px-6 xl:px-[8.33%] grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start relative z-10">
+    <div class="max-w-[1920px] mx-auto px-6 xl:px-[8.33%] grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 lg:gap-16 xl:gap-20 items-start relative z-10">
       
       <!-- Lado Esquerdo: Textos -->
-      <div class="lg:col-span-5 flex flex-col items-start justify-center">
+      <div class="min-w-0 w-full [container-type:inline-size] flex flex-col items-start justify-center">
         <!-- Subtítulo -->
         <div class="flex items-center gap-4 mb-3">
           <div class="w-10 h-px bg-[var(--vbl-hotel-accent)] flex-shrink-0"></div>
@@ -243,7 +243,7 @@ $privacy_url  = function_exists( 'vbl_get_privacy_policy_url' ) ? vbl_get_privac
         </div>
 
         <!-- Título Display Serif -->
-        <h2 class="font-display text-[44px] sm:text-[56px] lg:text-[70px] xl:text-[80px] leading-[1.02] tracking-[1.5px] uppercase text-[#0d5257] mb-8 font-normal">
+        <h2 class="font-display text-[clamp(28px,9.6cqi,72px)] leading-[1.05] tracking-[1px] uppercase text-[#0d5257] mb-8 font-normal w-full max-w-full break-words">
           <?php echo wp_kses_post( $orc_title ); ?>
         </h2>
 
@@ -257,7 +257,7 @@ $privacy_url  = function_exists( 'vbl_get_privacy_policy_url' ) ? vbl_get_privac
       </div>
 
       <!-- Lado Direito: Formulário de Eventos -->
-      <div class="lg:col-span-7 flex flex-col justify-center">
+      <div class="min-w-0 flex flex-col justify-center">
         <form id="vblEventosForm" class="w-full flex flex-col gap-6">
           <input type="hidden" name="hotel" value="<?php echo esc_attr( $hotel_name ); ?>">
           
