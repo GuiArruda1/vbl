@@ -479,7 +479,7 @@ if ( empty( $exp_img_right ) ) {
 <section id="atividades" class="w-full py-16 md:py-24 xl:py-32 bg-white text-black overflow-hidden">
   
   <!-- Title (Aligned to standard container grid) -->
-  <div class="max-w-[1920px] mx-auto px-6 md:px-[6%] lg:px-[8.33%] mb-8 md:mb-10 lg:mb-12 xl:mb-14">
+  <div class="max-w-[1920px] mx-auto px-6 md:px-[6%] lg:px-[8.33%] mb-6 md:mb-10 lg:mb-12 xl:mb-14">
     <?php if ( ! empty( $exp_subtitle ) ) : ?>
     <div class="flex items-center gap-4 mb-3">
       <div class="w-8 h-px bg-[var(--vbl-hotel-accent)] flex-shrink-0"></div>
@@ -493,9 +493,36 @@ if ( empty( $exp_img_right ) ) {
     </h2>
   </div>
 
-  <!-- Mobile (< 768px) -->
-  <div class="md:hidden px-6 flex flex-col gap-10">
-    <div class="flex flex-col gap-6">
+  <!-- Mobile (< 768px) — Mosaico compacto igual ao Main (título → grelha alinhada → texto + botão) -->
+  <div class="md:hidden px-6 flex flex-col gap-6">
+    <!-- Grelha unificada de imagens (gap-4 uniforme) -->
+    <div class="flex flex-col gap-4">
+      <!-- Imagem Principal (proporção equilibrada 800/720 como no Main) -->
+      <div class="w-full aspect-[800/720] bg-gray-100 overflow-hidden shadow-sm">
+        <img src="<?php echo esc_url( $exp_img_center ); ?>" loading="lazy" decoding="async" class="w-full h-full object-cover" alt="Atividades">
+      </div>
+
+      <!-- 2 Colunas alinhadas (altura idêntica esquerda/direita) -->
+      <div class="grid grid-cols-2 gap-4 items-stretch relative">
+        <div class="flex flex-col gap-4">
+          <div class="w-full aspect-[432/240] bg-gray-100 overflow-hidden shadow-sm">
+            <img src="<?php echo esc_url( $exp_img_1 ); ?>" loading="lazy" decoding="async" class="w-full h-full object-cover" alt="Atividade">
+          </div>
+          <div class="w-full aspect-[432/240] bg-gray-100 overflow-hidden shadow-sm">
+            <img src="<?php echo esc_url( $exp_img_2 ); ?>" loading="lazy" decoding="async" class="w-full h-full object-cover" alt="Atividade">
+          </div>
+        </div>
+        <div class="relative w-full bg-gray-100 shadow-sm">
+          <img src="<?php echo esc_url( $exp_img_right ); ?>" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover" alt="Piscina interior">
+          <div class="absolute -bottom-8 -right-4 z-10 w-24 pointer-events-none mix-blend-multiply">
+            <?php vbl_render_tinted_svg( vbl_img( 'concha-cyan.svg' ), 'block w-full drop-shadow-md', 'aspect-ratio: 166 / 160;' ); ?>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Descrição + Botão abaixo da grelha (como no Main) -->
+    <div class="flex flex-col gap-6 pt-2">
       <p class="font-body font-light text-[15px] leading-relaxed text-black/70 max-w-[480px]">
         <?php echo nl2br( esc_html( $exp_desc ) ); ?>
       </p>
@@ -506,29 +533,6 @@ if ( empty( $exp_img_right ) ) {
           <path d="M1 11L11 1M11 1H3.5M11 1V8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </a>
-    </div>
-
-    <!-- Center Big Image -->
-    <div class="w-full aspect-[4/5] bg-gray-100 overflow-hidden shadow-sm">
-      <img src="<?php echo esc_url( $exp_img_center ); ?>" loading="lazy" decoding="async" class="w-full h-full object-cover" alt="Atividades">
-    </div>
-
-    <!-- Stacked Images + Right Image Grid -->
-    <div class="grid grid-cols-2 gap-4 items-end relative">
-      <div class="flex flex-col gap-4">
-        <div class="w-full aspect-[4/3] bg-gray-100 overflow-hidden shadow-sm">
-          <img src="<?php echo esc_url( $exp_img_1 ); ?>" loading="lazy" decoding="async" class="w-full h-full object-cover" alt="Atividade">
-        </div>
-        <div class="w-full aspect-[4/3] bg-gray-100 overflow-hidden shadow-sm">
-          <img src="<?php echo esc_url( $exp_img_2 ); ?>" loading="lazy" decoding="async" class="w-full h-full object-cover" alt="Atividade">
-        </div>
-      </div>
-      <div class="relative w-full aspect-[3/4] bg-gray-100 overflow-hidden shadow-sm">
-        <div class="absolute -top-12 -left-8 z-10 w-28 pointer-events-none mix-blend-multiply">
-          <?php vbl_render_tinted_svg( vbl_img( 'concha-cyan.svg' ), 'block w-full drop-shadow-md', 'aspect-ratio: 166 / 160;' ); ?>
-        </div>
-        <img src="<?php echo esc_url( $exp_img_right ); ?>" loading="lazy" decoding="async" class="w-full h-full object-cover" alt="Piscina interior">
-      </div>
     </div>
   </div>
 
