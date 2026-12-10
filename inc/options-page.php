@@ -225,7 +225,7 @@ function vbl_options_page_html() {
         array( 'label' => 'Carreiras',  'url' => home_url( '/carreiras' ) ),
         array( 'label' => 'Gift Card',  'url' => home_url( '/gift-card' ) ),
         array( 'label' => 'Notícias',   'url' => home_url( '/noticias' ) ),
-        array( 'label' => 'Eventos',    'url' => home_url( '/eventos' ) ),
+        array( 'label' => 'O Grupo',    'url' => home_url( '/o-grupo' ) ),
     );
     ?>
     <div class="wrap" style="max-width:900px;">
@@ -494,3 +494,36 @@ function vbl_options_page_html() {
     </div>
     <?php
 }
+
+/**
+ * One-time migration: replace legacy "Eventos" footer link with "O Grupo" (/o-grupo)
+ * in saved vbl_options so existing staging/production DBs update automatically on deploy
+ * while still allowing admins to customize footer_links afterwards.
+ */
+function vbl_migrate_footer_eventos_to_ogrupo() {
+    if ( get_option( 'vbl_migrated_footer_ogrupo_v1' ) ) {
+        return;
+    }
+
+    $opts = get_option( 'vbl_options', array() );
+    if ( ! empty( $opts['footer_links'] ) && is_array( $opts['footer_links'] ) ) {
+        $changed = false;
+        foreach ( $opts['footer_links'] as &$link ) {
+            $label = isset( $link['label'] ) ? trim( (string) $link['label'] ) : '';
+            $path  = isset( $link['url'] ) ? trim( (string) parse_url( $link['url'], PHP_URL_PATH ), '/' ) : '';
+            if ( strcasecmp( $label, 'Eventos' ) === 0 || strcasecmp( $path, 'eventos' ) === 0 ) {
+                $link['label'] = 'O Grupo';
+                $link['url']   = '/o-grupo';
+                $changed       = true;
+            }
+        }
+        unset( $link );
+
+        if ( $changed ) {
+            update_option( 'vbl_options', $opts );
+        }
+    }
+
+    update_option( 'vbl_migrated_footer_ogrupo_v1', 1, true );
+}
+add_action( 'init', 'vbl_migrate_footer_eventos_to_ogrupo', 20 );

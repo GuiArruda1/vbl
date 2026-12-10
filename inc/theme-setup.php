@@ -379,7 +379,7 @@ function vbl_footer_nav() {
           </div>
           <div class="flex flex-col gap-3 xl:gap-[8px]">
             <a href="<?php echo esc_url( home_url( '/noticias' ) ); ?>" class="font-light text-[16px] leading-[24px] hover:text-[#bc945b] transition-colors">Notícias</a>
-            <a href="<?php echo esc_url( home_url( '/eventos' ) ); ?>" class="font-light text-[16px] leading-[24px] hover:text-[#bc945b] transition-colors">Eventos</a>
+            <a href="<?php echo esc_url( home_url( '/o-grupo' ) ); ?>" class="font-light text-[16px] leading-[24px] hover:text-[#bc945b] transition-colors">O Grupo</a>
           </div>
         </div>
         <?php

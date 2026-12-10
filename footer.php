@@ -41,9 +41,9 @@ $youtube   = vbl_opt( 'youtube', 'https://www.youtube.com/@VilaBaleiraHotels' );
             <?php
             $footer_links = vbl_opt( 'footer_links', array(
                 array( 'label' => 'Carreiras',  'url' => home_url( '/carreiras' ) ),
-                array( 'label' => 'Notícias',   'url' => home_url( '/noticias' ) ),
                 array( 'label' => 'Gift Card',  'url' => home_url( '/gift-card' ) ),
-                array( 'label' => 'Eventos',    'url' => home_url( '/eventos' ) ),
+                array( 'label' => 'Notícias',   'url' => home_url( '/noticias' ) ),
+                array( 'label' => 'O Grupo',    'url' => home_url( '/o-grupo' ) ),
             ) );
             foreach ( $footer_links as $link ) :
                 if ( ! empty( $link['label'] ) ) :
