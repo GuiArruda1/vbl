@@ -1520,5 +1520,52 @@
     }
   })();
 
+  /* ========================================
+     Native OS Share Action (Single Notícia — Partilhar)
+     Uses Web Share API (navigator.share) with clipboard copy fallback
+     ======================================== */
+  (function () {
+    function showCopiedFeedback(btn) {
+      var label = btn.querySelector('span') || btn;
+      var orig = btn.getAttribute('data-orig-label') || label.textContent;
+      btn.setAttribute('data-orig-label', orig);
+      var isEn = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+      label.textContent = isEn ? 'Link copied!' : 'Link copiado!';
+      clearTimeout(btn._vblShareTimer);
+      btn._vblShareTimer = setTimeout(function () {
+        label.textContent = orig;
+      }, 2400);
+    }
+
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.vbl-share-btn');
+      if (!btn) return;
+      e.preventDefault();
+
+      var shareUrl = btn.getAttribute('data-share-url') || window.location.href;
+      if (!shareUrl || shareUrl === '#') {
+        shareUrl = window.location.href;
+      }
+      var shareTitle = btn.getAttribute('data-share-title') || document.title;
+
+      if (navigator.share) {
+        navigator.share({
+          title: shareTitle,
+          url: shareUrl,
+        }).catch(function () {
+          // User cancelled native share sheet
+        });
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(function () {
+          showCopiedFeedback(btn);
+        }).catch(function () {
+          window.prompt('Copiar link:', shareUrl);
+        });
+      } else {
+        window.prompt('Copiar link:', shareUrl);
+      }
+    });
+  })();
+
 })();
 

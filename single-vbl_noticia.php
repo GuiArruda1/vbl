@@ -104,14 +104,18 @@ $body_text_2   = vbl_field( 'vbl_noticia_body_text_2', false, '' );
 
 <?php
 // ── SECÇÃO 3: NAVEGAÇÃO DO ARTIGO ──
+$nav_links       = function_exists( 'vbl_get_noticia_nav_links' ) ? vbl_get_noticia_nav_links( get_the_ID() ) : array( 'prev_url' => home_url( '/noticias' ), 'next_url' => home_url( '/noticias' ), 'prev_title' => '', 'next_title' => '' );
 $nav_share_label = vbl_field( 'vbl_noticia_nav_share', false, 'Partilhar' );
 $nav_share_url   = vbl_field( 'vbl_noticia_nav_share_url', false, get_permalink() );
-$prev_post       = get_previous_post();
-$next_post       = get_next_post();
-$nav_prev_label  = vbl_field( 'vbl_noticia_nav_prev_label', false, $prev_post ? $prev_post->post_title : 'Anterior' );
-$nav_prev_url    = vbl_field( 'vbl_noticia_nav_prev_url',   false, $prev_post ? get_permalink( $prev_post ) : '#' );
-$nav_next_label  = vbl_field( 'vbl_noticia_nav_next_label', false, $next_post ? $next_post->post_title : 'Seguinte' );
-$nav_next_url    = vbl_field( 'vbl_noticia_nav_next_url',   false, $next_post ? get_permalink( $next_post ) : '#' );
+if ( empty( $nav_share_url ) || '#' === trim( (string) $nav_share_url ) ) {
+    $nav_share_url = get_permalink();
+}
+$nav_prev_label  = vbl_field( 'vbl_noticia_nav_prev_label', false, 'Anterior' );
+$nav_prev_url    = $nav_links['prev_url'];
+$nav_prev_title  = $nav_links['prev_title'];
+$nav_next_label  = vbl_field( 'vbl_noticia_nav_next_label', false, 'Seguinte' );
+$nav_next_url    = $nav_links['next_url'];
+$nav_next_title  = $nav_links['next_title'];
 
 $nav_share_label = function_exists( 'vbl__' ) ? vbl__( $nav_share_label ) : $nav_share_label;
 $nav_prev_label  = function_exists( 'vbl__' ) ? vbl__( $nav_prev_label ) : $nav_prev_label;
@@ -121,16 +125,18 @@ $nav_next_label  = function_exists( 'vbl__' ) ? vbl__( $nav_next_label ) : $nav_
 <!-- ====== SECÇÃO 3: NAVEGAÇÃO — Mobile/Tablet ====== -->
 <div class="xl:hidden px-6 md:px-10 mt-10 md:mt-12">
   <div class="font-body flex items-center gap-6">
-    <a href="<?php echo esc_url( $nav_share_url ); ?>" class="font-body text-[13px] tracking-[1.3px] uppercase text-[#0d5257] flex-shrink-0"><?php echo esc_html( $nav_share_label ); ?></a>
-    <div class="flex-1 h-px bg-[#eee8e5]"></div>
+    <button type="button" class="vbl-share-btn vbl-nav-link font-body text-[13px] tracking-[1.3px] uppercase text-[#0d5257] hover:text-[#bc945b] transition-colors duration-300 flex-shrink-0 cursor-pointer" data-share-title="<?php echo esc_attr( $article_title ); ?>" data-share-url="<?php echo esc_url( $nav_share_url ); ?>">
+      <span><?php echo esc_html( $nav_share_label ); ?></span>
+    </button>
+    <div class="flex-1 h-px bg-[#bc945b]"></div>
     <div class="font-body flex items-center gap-5 flex-shrink-0">
-      <a href="<?php echo esc_url( $nav_prev_url ); ?>" class="flex items-center gap-3 text-[13px] tracking-[1.3px] uppercase text-[#0d5257]">
-        <svg class="w-[6px] h-[10px]" viewBox="0 0 6 10" fill="none"><path d="M5 1L1 5L5 9" stroke="#0d5257" stroke-width="1.2"/></svg>
+      <a href="<?php echo esc_url( $nav_prev_url ); ?>"<?php echo $nav_prev_title ? ' title="' . esc_attr( $nav_prev_title ) . '"' : ''; ?> class="group vbl-nav-link flex items-center gap-3 text-[13px] tracking-[1.3px] uppercase text-[#0d5257] hover:text-[#bc945b] transition-colors duration-300">
+        <svg class="w-[6px] h-[10px] transition-transform duration-300 group-hover:-translate-x-1" viewBox="0 0 6 10" fill="none"><path d="M5 1L1 5L5 9" stroke="currentColor" stroke-width="1.2"/></svg>
         <span><?php echo esc_html( $nav_prev_label ); ?></span>
       </a>
-      <a href="<?php echo esc_url( $nav_next_url ); ?>" class="flex items-center gap-3 text-[13px] tracking-[1.3px] uppercase text-[#0d5257]">
+      <a href="<?php echo esc_url( $nav_next_url ); ?>"<?php echo $nav_next_title ? ' title="' . esc_attr( $nav_next_title ) . '"' : ''; ?> class="group vbl-nav-link flex items-center gap-3 text-[13px] tracking-[1.3px] uppercase text-[#0d5257] hover:text-[#bc945b] transition-colors duration-300">
         <span><?php echo esc_html( $nav_next_label ); ?></span>
-        <svg class="w-[6px] h-[10px]" viewBox="0 0 6 10" fill="none"><path d="M1 1L5 5L1 9" stroke="#0d5257" stroke-width="1.2"/></svg>
+        <svg class="w-[6px] h-[10px] transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 6 10" fill="none"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.2"/></svg>
       </a>
     </div>
   </div>
@@ -139,16 +145,18 @@ $nav_next_label  = function_exists( 'vbl__' ) ? vbl__( $nav_next_label ) : $nav_
 <!-- ====== SECÇÃO 3: NAVEGAÇÃO — Desktop ====== -->
 <div class="hidden xl:block max-w-[1920px] mx-auto px-[160px]" style="margin-top:80px">
   <div class="font-body mx-auto flex items-center gap-[40px]" style="max-width:1280px">
-    <a href="<?php echo esc_url( $nav_share_url ); ?>" class="font-body text-[14px] tracking-[1.4px] uppercase text-[#0d5257] flex-shrink-0 whitespace-nowrap"><?php echo esc_html( $nav_share_label ); ?></a>
-    <div class="flex-1 h-px bg-[#eee8e5]"></div>
+    <button type="button" class="vbl-share-btn vbl-nav-link font-body text-[14px] tracking-[1.4px] uppercase text-[#0d5257] hover:text-[#bc945b] transition-colors duration-300 flex-shrink-0 whitespace-nowrap cursor-pointer" data-share-title="<?php echo esc_attr( $article_title ); ?>" data-share-url="<?php echo esc_url( $nav_share_url ); ?>">
+      <span><?php echo esc_html( $nav_share_label ); ?></span>
+    </button>
+    <div class="flex-1 h-px bg-[#bc945b]"></div>
     <div class="font-body flex items-center gap-[24px] flex-shrink-0">
-      <a href="<?php echo esc_url( $nav_prev_url ); ?>" class="flex items-center gap-[16px] text-[14px] tracking-[1.4px] uppercase text-[#0d5257] whitespace-nowrap">
-        <svg class="w-[6px] h-[10px]" viewBox="0 0 6 10" fill="none"><path d="M5 1L1 5L5 9" stroke="#0d5257" stroke-width="1.2"/></svg>
+      <a href="<?php echo esc_url( $nav_prev_url ); ?>"<?php echo $nav_prev_title ? ' title="' . esc_attr( $nav_prev_title ) . '"' : ''; ?> class="group vbl-nav-link flex items-center gap-[16px] text-[14px] tracking-[1.4px] uppercase text-[#0d5257] hover:text-[#bc945b] transition-colors duration-300 whitespace-nowrap">
+        <svg class="w-[6px] h-[10px] transition-transform duration-300 group-hover:-translate-x-1" viewBox="0 0 6 10" fill="none"><path d="M5 1L1 5L5 9" stroke="currentColor" stroke-width="1.2"/></svg>
         <span><?php echo esc_html( $nav_prev_label ); ?></span>
       </a>
-      <a href="<?php echo esc_url( $nav_next_url ); ?>" class="flex items-center gap-[16px] text-[14px] tracking-[1.4px] uppercase text-[#0d5257] whitespace-nowrap">
+      <a href="<?php echo esc_url( $nav_next_url ); ?>"<?php echo $nav_next_title ? ' title="' . esc_attr( $nav_next_title ) . '"' : ''; ?> class="group vbl-nav-link flex items-center gap-[16px] text-[14px] tracking-[1.4px] uppercase text-[#0d5257] hover:text-[#bc945b] transition-colors duration-300 whitespace-nowrap">
         <span><?php echo esc_html( $nav_next_label ); ?></span>
-        <svg class="w-[6px] h-[10px]" viewBox="0 0 6 10" fill="none"><path d="M1 1L5 5L1 9" stroke="#0d5257" stroke-width="1.2"/></svg>
+        <svg class="w-[6px] h-[10px] transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 6 10" fill="none"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.2"/></svg>
       </a>
     </div>
   </div>
