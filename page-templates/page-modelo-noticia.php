@@ -82,13 +82,13 @@ $nav_next_url    = vbl_field( 'vbl_noticia_nav_next_url',    false, '#' );
 <!-- ====== SECÇÃO 2: CORPO DO ARTIGO — Mobile/Tablet ====== -->
 <div class="xl:hidden px-6 md:px-10 mt-10 md:mt-12">
   <div class="flex flex-col gap-8">
-    <div class="flex flex-col gap-5 font-light text-[15px] leading-[23px]">
+    <div class="font-body flex flex-col gap-5 font-light text-[16px] leading-[24px]">
       <?php echo wp_kses_post( $body_text_1 ); ?>
     </div>
     <div class="w-full overflow-hidden">
       <img src="<?php echo esc_url( $body_img ); ?>" alt="" class="w-full aspect-[800/375] object-cover">
     </div>
-    <div class="flex flex-col gap-5 font-light text-[15px] leading-[23px]">
+    <div class="font-body flex flex-col gap-5 font-light text-[16px] leading-[24px]">
       <?php echo wp_kses_post( $body_text_2 ); ?>
     </div>
   </div>
@@ -97,13 +97,13 @@ $nav_next_url    = vbl_field( 'vbl_noticia_nav_next_url',    false, '#' );
 <!-- ====== SECÇÃO 2: CORPO DO ARTIGO — Desktop ====== -->
 <div class="hidden xl:block max-w-[1920px] mx-auto px-[160px]" style="margin-top:80px">
   <div class="mx-auto flex flex-col gap-[40px] items-start" style="max-width:800px">
-    <div class="flex flex-col gap-6 font-light text-[16px] leading-[24px]">
+    <div class="font-body flex flex-col gap-6 font-light text-[16px] leading-[24px]">
       <?php echo wp_kses_post( $body_text_1 ); ?>
     </div>
     <div class="w-full overflow-hidden">
       <img src="<?php echo esc_url( $body_img ); ?>" alt="" class="w-full object-cover" style="aspect-ratio:800/375">
     </div>
-    <div class="flex flex-col gap-6 font-light text-[16px] leading-[24px]">
+    <div class="font-body flex flex-col gap-6 font-light text-[16px] leading-[24px]">
       <?php echo wp_kses_post( $body_text_2 ); ?>
     </div>
   </div>
@@ -111,10 +111,10 @@ $nav_next_url    = vbl_field( 'vbl_noticia_nav_next_url',    false, '#' );
 
 <!-- ====== SECÇÃO 3: NAVEGAÇÃO — Mobile/Tablet ====== -->
 <div class="xl:hidden px-6 md:px-10 mt-10 md:mt-12">
-  <div class="flex items-center gap-6">
-    <a href="<?php echo esc_url( $nav_share_url ); ?>" class="text-[13px] tracking-[1.3px] uppercase text-[#0d5257] flex-shrink-0"><?php echo esc_html( $nav_share_label ); ?></a>
+  <div class="font-body flex items-center gap-6">
+    <a href="<?php echo esc_url( $nav_share_url ); ?>" class="font-body text-[13px] tracking-[1.3px] uppercase text-[#0d5257] flex-shrink-0"><?php echo esc_html( $nav_share_label ); ?></a>
     <div class="flex-1 h-px bg-[#eee8e5]"></div>
-    <div class="flex items-center gap-5 flex-shrink-0">
+    <div class="font-body flex items-center gap-5 flex-shrink-0">
       <a href="<?php echo esc_url( $nav_prev_url ); ?>" class="flex items-center gap-3 text-[13px] tracking-[1.3px] uppercase text-[#0d5257]">
         <svg class="w-[6px] h-[10px]" viewBox="0 0 6 10" fill="none"><path d="M5 1L1 5L5 9" stroke="#0d5257" stroke-width="1.2"/></svg>
         <span><?php echo esc_html( $nav_prev_label ); ?></span>
@@ -129,10 +129,10 @@ $nav_next_url    = vbl_field( 'vbl_noticia_nav_next_url',    false, '#' );
 
 <!-- ====== SECÇÃO 3: NAVEGAÇÃO — Desktop ====== -->
 <div class="hidden xl:block max-w-[1920px] mx-auto px-[160px]" style="margin-top:80px">
-  <div class="mx-auto flex items-center gap-[40px]" style="max-width:1280px">
-    <a href="<?php echo esc_url( $nav_share_url ); ?>" class="text-[14px] tracking-[1.4px] uppercase text-[#0d5257] flex-shrink-0 whitespace-nowrap"><?php echo esc_html( $nav_share_label ); ?></a>
+  <div class="font-body mx-auto flex items-center gap-[40px]" style="max-width:1280px">
+    <a href="<?php echo esc_url( $nav_share_url ); ?>" class="font-body text-[14px] tracking-[1.4px] uppercase text-[#0d5257] flex-shrink-0 whitespace-nowrap"><?php echo esc_html( $nav_share_label ); ?></a>
     <div class="flex-1 h-px bg-[#eee8e5]"></div>
-    <div class="flex items-center gap-[24px] flex-shrink-0">
+    <div class="font-body flex items-center gap-[24px] flex-shrink-0">
       <a href="<?php echo esc_url( $nav_prev_url ); ?>" class="flex items-center gap-[16px] text-[14px] tracking-[1.4px] uppercase text-[#0d5257] whitespace-nowrap">
         <svg class="w-[6px] h-[10px]" viewBox="0 0 6 10" fill="none"><path d="M5 1L1 5L5 9" stroke="#0d5257" stroke-width="1.2"/></svg>
         <span><?php echo esc_html( $nav_prev_label ); ?></span>

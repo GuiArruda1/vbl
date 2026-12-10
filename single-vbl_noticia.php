@@ -67,7 +67,7 @@ $body_text_2   = vbl_field( 'vbl_noticia_body_text_2', false, '' );
 <!-- ====== SECÇÃO 2: CORPO DO ARTIGO — Mobile/Tablet ====== -->
 <div class="xl:hidden px-6 md:px-10 mt-10 md:mt-12">
   <div class="flex flex-col gap-8">
-    <div class="font-body flex flex-col gap-5 font-light text-[15px] leading-[23px]">
+    <div class="font-body flex flex-col gap-5 font-light text-[16px] leading-[24px]">
       <?php echo wp_kses_post( $body_text_1 ); ?>
     </div>
     <?php if ( ! empty( $body_img ) ) : ?>
@@ -76,7 +76,7 @@ $body_text_2   = vbl_field( 'vbl_noticia_body_text_2', false, '' );
     </div>
     <?php endif; ?>
     <?php if ( ! empty( $body_text_2 ) ) : ?>
-    <div class="font-body flex flex-col gap-5 font-light text-[15px] leading-[23px]">
+    <div class="font-body flex flex-col gap-5 font-light text-[16px] leading-[24px]">
       <?php echo wp_kses_post( $body_text_2 ); ?>
     </div>
     <?php endif; ?>
@@ -120,8 +120,8 @@ $nav_next_label  = function_exists( 'vbl__' ) ? vbl__( $nav_next_label ) : $nav_
 
 <!-- ====== SECÇÃO 3: NAVEGAÇÃO — Mobile/Tablet ====== -->
 <div class="xl:hidden px-6 md:px-10 mt-10 md:mt-12">
-  <div class="flex items-center gap-6">
-    <a href="<?php echo esc_url( $nav_share_url ); ?>" class="text-[13px] tracking-[1.3px] uppercase text-[#0d5257] flex-shrink-0"><?php echo esc_html( $nav_share_label ); ?></a>
+  <div class="font-body flex items-center gap-6">
+    <a href="<?php echo esc_url( $nav_share_url ); ?>" class="font-body text-[13px] tracking-[1.3px] uppercase text-[#0d5257] flex-shrink-0"><?php echo esc_html( $nav_share_label ); ?></a>
     <div class="flex-1 h-px bg-[#eee8e5]"></div>
     <div class="font-body flex items-center gap-5 flex-shrink-0">
       <a href="<?php echo esc_url( $nav_prev_url ); ?>" class="flex items-center gap-3 text-[13px] tracking-[1.3px] uppercase text-[#0d5257]">
@@ -138,8 +138,8 @@ $nav_next_label  = function_exists( 'vbl__' ) ? vbl__( $nav_next_label ) : $nav_
 
 <!-- ====== SECÇÃO 3: NAVEGAÇÃO — Desktop ====== -->
 <div class="hidden xl:block max-w-[1920px] mx-auto px-[160px]" style="margin-top:80px">
-  <div class="mx-auto flex items-center gap-[40px]" style="max-width:1280px">
-    <a href="<?php echo esc_url( $nav_share_url ); ?>" class="text-[14px] tracking-[1.4px] uppercase text-[#0d5257] flex-shrink-0 whitespace-nowrap"><?php echo esc_html( $nav_share_label ); ?></a>
+  <div class="font-body mx-auto flex items-center gap-[40px]" style="max-width:1280px">
+    <a href="<?php echo esc_url( $nav_share_url ); ?>" class="font-body text-[14px] tracking-[1.4px] uppercase text-[#0d5257] flex-shrink-0 whitespace-nowrap"><?php echo esc_html( $nav_share_label ); ?></a>
     <div class="flex-1 h-px bg-[#eee8e5]"></div>
     <div class="font-body flex items-center gap-[24px] flex-shrink-0">
       <a href="<?php echo esc_url( $nav_prev_url ); ?>" class="flex items-center gap-[16px] text-[14px] tracking-[1.4px] uppercase text-[#0d5257] whitespace-nowrap">
