@@ -190,7 +190,7 @@ $arrow_right = vbl_img( 'arrow-right.svg' );
     <div class="relative flex items-center gap-4 md:gap-6 lg:gap-8 xl:gap-12">
       <?php if ( $has_multiple_missao ) : ?>
       <!-- Seta esquerda -->
-      <button class="vbl-arrow w-11 h-11 lg:w-14 lg:h-14 xl:w-16 xl:h-16 border-2 border-[#bc945b] flex items-center justify-center z-20 cursor-pointer flex-shrink-0 hover:bg-[#bc945b] group transition-all" onclick="prevMissaoSlide()" aria-label="Anterior">
+      <button class="vbl-arrow w-12 h-12 lg:w-14 lg:h-14 xl:w-16 xl:h-16 border-2 border-[#bc945b] flex items-center justify-center z-20 cursor-pointer flex-shrink-0 hover:bg-[#bc945b] group active:scale-90 transition-all" onclick="prevMissaoSlide()" aria-label="Anterior">
         <img src="<?php echo esc_url( $arrow_left ); ?>" alt="" class="w-5 h-5 lg:w-6 lg:h-6 xl:w-[27px] xl:h-[27px] transition-all group-hover:brightness-0 group-hover:invert">
       </button>
       <?php endif; ?>
@@ -222,7 +222,7 @@ $arrow_right = vbl_img( 'arrow-right.svg' );
 
       <?php if ( $has_multiple_missao ) : ?>
       <!-- Seta direita -->
-      <button class="vbl-arrow w-11 h-11 lg:w-14 lg:h-14 xl:w-16 xl:h-16 border-2 border-[#bc945b] flex items-center justify-center z-20 cursor-pointer flex-shrink-0 hover:bg-[#bc945b] group transition-all" onclick="nextMissaoSlide()" aria-label="Seguinte">
+      <button class="vbl-arrow w-12 h-12 lg:w-14 lg:h-14 xl:w-16 xl:h-16 border-2 border-[#bc945b] flex items-center justify-center z-20 cursor-pointer flex-shrink-0 hover:bg-[#bc945b] group active:scale-90 transition-all" onclick="nextMissaoSlide()" aria-label="Seguinte">
         <img src="<?php echo esc_url( $arrow_right ); ?>" alt="" class="w-5 h-5 lg:w-6 lg:h-6 xl:w-[27px] xl:h-[27px] transition-all group-hover:brightness-0 group-hover:invert">
       </button>
       <?php endif; ?>
@@ -249,13 +249,13 @@ if ( empty($timeline_slides) || ! is_array($timeline_slides) ) {
   <div class="flex flex-col items-center gap-8 px-6 md:px-10">
     <!-- Linha de navegação: setas + ano activo centrado -->
     <div class="flex items-center justify-center gap-4 sm:gap-5 w-full">
-      <button class="vbl-arrow w-10 h-10 border-2 border-[#bc945b] flex items-center justify-center cursor-pointer flex-shrink-0 active:scale-90 transition-transform" data-tl-btn="prev" aria-label="Ano anterior"><img src="<?php echo esc_url( $arrow_left ); ?>" alt="" class="w-4 h-4"></button>
+      <button class="vbl-arrow w-10 h-10 md:w-12 md:h-12 border-2 border-[#bc945b] flex items-center justify-center cursor-pointer flex-shrink-0 hover:bg-[#bc945b] group active:scale-90 transition-all" data-tl-btn="prev" aria-label="Ano anterior"><img src="<?php echo esc_url( $arrow_left ); ?>" alt="" class="w-5 h-5 transition-all group-hover:brightness-0 group-hover:invert"></button>
       <!-- Ano activo: largura adaptativa com quebra segura -->
       <div class="min-w-0 flex-1 max-w-[240px] md:max-w-[340px] flex flex-col items-center gap-2 overflow-hidden">
         <span class="font-body text-[10px] md:text-[11px] tracking-[1px] leading-[1.35] uppercase text-[#0d5257] text-center break-words transition-opacity duration-300" data-tl-role="active-label"></span>
         <p class="font-display text-[clamp(48px,13vw,80px)] leading-[1] text-[#0d5257] uppercase text-center transition-opacity duration-300" data-tl-role="active-year"></p>
       </div>
-      <button class="vbl-arrow w-10 h-10 border-2 border-[#bc945b] flex items-center justify-center cursor-pointer flex-shrink-0 active:scale-90 transition-transform" data-tl-btn="next" aria-label="Próximo ano"><img src="<?php echo esc_url( $arrow_right ); ?>" alt="" class="w-4 h-4"></button>
+      <button class="vbl-arrow w-10 h-10 md:w-12 md:h-12 border-2 border-[#bc945b] flex items-center justify-center cursor-pointer flex-shrink-0 hover:bg-[#bc945b] group active:scale-90 transition-all" data-tl-btn="next" aria-label="Próximo ano"><img src="<?php echo esc_url( $arrow_right ); ?>" alt="" class="w-5 h-5 transition-all group-hover:brightness-0 group-hover:invert"></button>
     </div>
     <!-- Indicadores: Dinâmicos -->
     <div class="flex gap-2 flex-wrap justify-center">
@@ -282,8 +282,8 @@ if ( empty($timeline_slides) || ! is_array($timeline_slides) ) {
       <p class="font-display text-[clamp(44px,4.8vw,96px)] leading-[1] text-[#0d5257] uppercase mt-4 xl:mt-[22px] whitespace-nowrap transition-opacity duration-300" data-tl-role="prev-year"></p>
     </div>
     <!-- SETA ESQUERDA -->
-    <button class="vbl-arrow w-12 h-12 xl:w-16 xl:h-16 border-2 border-[#bc945b] flex items-center justify-center cursor-pointer flex-shrink-0 active:scale-90 transition-all duration-200" data-tl-btn="prev" aria-label="Ano anterior">
-      <img src="<?php echo esc_url( $arrow_left ); ?>" alt="" class="w-5 h-5 xl:w-[27px] xl:h-[27px]">
+    <button class="vbl-arrow w-12 h-12 lg:w-14 lg:h-14 xl:w-16 xl:h-16 border-2 border-[#bc945b] flex items-center justify-center cursor-pointer flex-shrink-0 hover:bg-[#bc945b] group active:scale-90 transition-all" data-tl-btn="prev" aria-label="Ano anterior">
+      <img src="<?php echo esc_url( $arrow_left ); ?>" alt="" class="w-5 h-5 lg:w-6 lg:h-6 xl:w-[27px] xl:h-[27px] transition-all group-hover:brightness-0 group-hover:invert">
     </button>
     <!-- SLOT ACTIVO -->
     <div class="min-w-0 px-2 xl:px-4">
@@ -299,8 +299,8 @@ if ( empty($timeline_slides) || ! is_array($timeline_slides) ) {
       </div>
     </div>
     <!-- SETA DIREITA -->
-    <button class="vbl-arrow w-12 h-12 xl:w-16 xl:h-16 border-2 border-[#bc945b] flex items-center justify-center cursor-pointer flex-shrink-0 active:scale-90 transition-all duration-200" data-tl-btn="next" aria-label="Próximo ano">
-      <img src="<?php echo esc_url( $arrow_right ); ?>" alt="" class="w-5 h-5 xl:w-[27px] xl:h-[27px]">
+    <button class="vbl-arrow w-12 h-12 lg:w-14 lg:h-14 xl:w-16 xl:h-16 border-2 border-[#bc945b] flex items-center justify-center cursor-pointer flex-shrink-0 hover:bg-[#bc945b] group active:scale-90 transition-all" data-tl-btn="next" aria-label="Próximo ano">
+      <img src="<?php echo esc_url( $arrow_right ); ?>" alt="" class="w-5 h-5 lg:w-6 lg:h-6 xl:w-[27px] xl:h-[27px] transition-all group-hover:brightness-0 group-hover:invert">
     </button>
     <!-- SLOT NEXT -->
     <div class="min-w-0 overflow-hidden opacity-25">
