@@ -34,6 +34,29 @@ $modal_fisico_label  = vbl_field( 'vbl_giftcard_modal_fisico_label', false, 'Gif
 $modal_fisico_title  = vbl_field( 'vbl_giftcard_modal_fisico_title', false, 'Pedido de<br>Gift Card' );
 $modal_fisico_text   = vbl_field( 'vbl_giftcard_modal_fisico_text', false, 'Convallis odio massa pellentesque elit non eu fusce auctor mattis. Diam integer ultricies vitae. Lorem ipsum dolor sit amet consectetur. Convallis odio massa pellentesque elit non eu fusce auctor mattis.' );
 $modal_btn           = vbl_field( 'vbl_giftcard_modal_btn', false, 'Enviar Pedido' );
+
+// Garante acento correto em "Físico" caso tenha sido gravado sem acento no ACF
+$vbl_fix_fisico = function( $text ) {
+    if ( ! is_string( $text ) || '' === $text ) {
+        return $text;
+    }
+    return preg_replace_callback( '/\bfisico\b/iu', function( $m ) {
+        $word = $m[0];
+        if ( strtoupper( $word ) === $word ) {
+            return 'FÍSICO';
+        }
+        if ( strtoupper( substr( $word, 0, 1 ) ) === substr( $word, 0, 1 ) ) {
+            return 'Físico';
+        }
+        return 'físico';
+    }, $text );
+};
+$fisico_title       = $vbl_fix_fisico( $fisico_title );
+$fisico_text        = $vbl_fix_fisico( $fisico_text );
+$fisico_text_desk   = $vbl_fix_fisico( $fisico_text_desk );
+$modal_fisico_label = $vbl_fix_fisico( $modal_fisico_label );
+$modal_fisico_title = $vbl_fix_fisico( $modal_fisico_title );
+$modal_fisico_text  = $vbl_fix_fisico( $modal_fisico_text );
 ?>
 
 <!-- ====== BANNER "GIFT CARD" ====== -->
@@ -259,7 +282,7 @@ $modal_btn           = vbl_field( 'vbl_giftcard_modal_btn', false, 'Enviar Pedid
 			<input type="checkbox" name="privacy" required class="w-4 h-4 bg-white rounded flex-shrink-0 accent-[#bc945b]">
           	<label class="font-light text-[13px]"><?php function_exists( 'vbl_e' ) ? vbl_e( 'Li e aceito a' ) : _e( 'Li e aceito a', 'vila-baleira' ); ?> <a href="<?php echo esc_url( $privacy_url ); ?>" class="underline underline-offset-2 hover:text-[#bc945b] transition-colors"><?php function_exists( 'vbl_e' ) ? vbl_e( 'Política de Privacidade.' ) : _e( 'Política de Privacidade.', 'vila-baleira' ); ?></a></label>
         </div>
-        <button type="submit" class="vbl-btn inline-flex items-center gap-16 px-4 py-2 border-t border-b border-[#bc945b] text-[#bc945b] text-[14px] tracking-[1.4px] uppercase self-start mt-2 cursor-pointer">
+        <button type="submit" class="group vbl-btn inline-flex items-center gap-16 px-4 py-2 border-t border-b border-[#bc945b] text-[#bc945b] text-[14px] tracking-[1.4px] uppercase self-start mt-2 cursor-pointer">
 			<span><?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( $modal_btn ) : $modal_btn ); ?></span>
 			<svg class="w-[10px] h-[10px] transition-transform duration-300 group-hover:rotate-45 fill-none" viewBox="0 0 11 11" fill="none">
 				<path d="M10.8535 10.5H9.85352V1.70703L0.707031 10.8535L0 10.1465L9.14648 1H0.353516V0H10.3535C10.6297 0 10.8535 0.223858 10.8535 0.5V10.5Z" fill="currentColor"/>
