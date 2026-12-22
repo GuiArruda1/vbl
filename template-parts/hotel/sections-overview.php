@@ -194,11 +194,11 @@ if ( empty( $exp_img_right ) ) {
 ?>
 
 <!-- ====== 1. O HOTEL (Introdução) ====== -->
-<section id="o-hotel" class="w-full py-24 lg:py-32 bg-white text-black overflow-hidden">
-  <div class="max-w-[1920px] mx-auto px-6 xl:px-[8.33%] grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 lg:gap-16 xl:gap-20 items-center">
+<section id="o-hotel" class="w-full py-16 lg:py-24 bg-white text-black overflow-hidden">
+  <div class="max-w-[1920px] mx-auto px-6 xl:px-[8.33%] grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-14 xl:gap-18 items-center">
     
     <!-- Coluna Esquerda: Texto -->
-    <div class="min-w-0 w-full [container-type:inline-size] flex flex-col items-start gap-8">
+    <div class="min-w-0 w-full [container-type:inline-size] flex flex-col items-start gap-6 lg:gap-7">
       <div class="w-full min-w-0 flex flex-col gap-2">
         <div class="flex items-center gap-4">
           <div class="w-8 h-px bg-[var(--vbl-hotel-accent)] flex-shrink-0"></div>
@@ -206,14 +206,14 @@ if ( empty( $exp_img_right ) ) {
             <?php echo esc_html( $sobre_subtitle ); ?>
           </span>
         </div>
-        <h2 class="font-display text-[clamp(28px,9.8cqi,68px)] leading-[1.06] uppercase text-[#0d5257] mt-2 w-full max-w-full break-words">
+        <h2 class="font-display text-[clamp(26px,7.2cqi,52px)] leading-[1.1] uppercase text-[#0d5257] mt-2 w-full max-w-full break-words [text-wrap:balance]">
           <?php echo wp_kses_post( $sobre_title ); ?>
         </h2>
       </div>
       
       <!-- Conteúdo Indentado como no Design -->
-      <div class="lg:ml-10 xl:ml-16 flex flex-col items-start gap-8 w-full max-w-full">
-        <p class="font-body font-light text-[15px] xl:text-[16px] leading-relaxed text-[#333333] max-w-[480px]">
+      <div class="lg:ml-8 xl:ml-12 flex flex-col items-start gap-6 lg:gap-7 w-full max-w-full">
+        <p class="font-body font-light text-[14px] lg:text-[15px] leading-[1.7] text-[#333333] max-w-[460px]">
           <?php echo nl2br( esc_html( $sobre_desc ) ); ?>
         </p>
         
@@ -244,7 +244,7 @@ if ( empty( $exp_img_right ) ) {
 </section>
 
 <!-- ====== 1.5. FRASE BANNER ====== -->
-<section id="banner-frase" class="relative w-full py-32 lg:py-48 flex items-center justify-center overflow-hidden">
+<section id="banner-frase" class="relative w-full py-24 lg:py-36 flex items-center justify-center overflow-hidden">
   <!-- Background Image -->
   <div class="absolute inset-0 w-full h-full">
     <img src="<?php echo esc_url( $frase_bg ); ?>" alt="Vila Baleira View" loading="lazy" decoding="async" class="w-full h-full object-cover">
@@ -253,7 +253,7 @@ if ( empty( $exp_img_right ) ) {
   
   <!-- Text Content -->
   <div class="relative z-10 max-w-[1920px] mx-auto px-6 xl:px-[8.33%] text-center">
-    <h2 class="font-display text-[32px] sm:text-[44px] md:text-[56px] lg:text-[72px] xl:text-[80px] text-white uppercase leading-[1.1] shadow-black/20 drop-shadow-md break-words">
+    <h2 class="font-display text-[clamp(28px,4.2vw,64px)] text-white uppercase leading-[1.1] shadow-black/20 drop-shadow-md break-words [text-wrap:balance]">
       <?php if ( ! empty( $frase_line_1 ) ) : ?>
         <span class="block"><?php echo esc_html( $frase_line_1 ); ?></span>
       <?php endif; ?>
@@ -268,9 +268,11 @@ if ( empty( $exp_img_right ) ) {
 </section>
 
 <!-- ====== 2. ROOMS & SUITES PREVIEW ====== -->
+<?php $has_multiple_rooms = is_array( $rooms_slides ) && count( $rooms_slides ) > 1; ?>
 <section id="quartos" class="w-full py-20 lg:py-32 bg-white text-black overflow-hidden">
   <div class="max-w-[1426px] mx-auto px-4 sm:px-6 md:px-14 lg:px-16 relative">
     
+    <?php if ( $has_multiple_rooms ) : ?>
     <!-- Tablet & Desktop Left Navigation Arrow (floating over left picture border, centered on horizontal midline) -->
     <button id="vblOverviewRoomsPrev" type="button" class="vbl-overview-rooms-prev hidden md:flex absolute left-14 lg:left-16 -translate-x-1/2 top-1/2 -translate-y-1/2 z-20 w-11 h-11 lg:w-16 lg:h-16 border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] bg-white/80 lg:bg-transparent items-center justify-center hover:bg-white hover:text-[var(--vbl-hotel-accent)] hover:border-[var(--vbl-hotel-accent)] transition-all duration-300 cursor-pointer shadow-sm" aria-label="Quarto Anterior">
       <svg class="w-5 h-5 lg:w-7 lg:h-7" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -284,11 +286,13 @@ if ( empty( $exp_img_right ) ) {
         <path d="M1 15H28M28 15L15 2M28 15L15 28" />
       </svg>
     </button>
+    <?php endif; ?>
     
     <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-8 md:gap-10 lg:gap-14 items-center min-h-[460px] lg:min-h-[682px]">
       
       <!-- Left Side: Large Image -->
       <div class="min-w-0 relative w-full h-full flex items-center">
+        <?php if ( $has_multiple_rooms ) : ?>
         <!-- Mobile Arrows (<768px only: centered directly over main room photo) -->
         <button type="button" class="vbl-overview-rooms-prev md:hidden absolute left-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] bg-white/90 flex items-center justify-center transition-all duration-300 cursor-pointer shadow-sm" aria-label="Quarto Anterior">
           <svg class="w-5 h-5" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -300,6 +304,7 @@ if ( empty( $exp_img_right ) ) {
             <path d="M1 15H28M28 15L15 2M28 15L15 28" />
           </svg>
         </button>
+        <?php endif; ?>
         <a id="vblOverviewRoomImgLink" href="<?php echo esc_url( $initial_room['url'] ); ?>" class="block w-full aspect-[4/4.2] md:aspect-[4/5] lg:aspect-auto lg:h-[682px] bg-gray-100 shadow-xl shadow-black/5 overflow-hidden group cursor-pointer" aria-label="Ver quarto">
           <img id="vblOverviewRoomImgMain" src="<?php echo esc_url( $initial_room['image'] ); ?>" alt="<?php echo esc_attr( strip_tags( $initial_room['title'] ) ); ?>" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
         </a>
@@ -315,7 +320,7 @@ if ( empty( $exp_img_right ) ) {
               <?php echo esc_html( $initial_room['subtitle'] ); ?>
             </span>
           </div>
-          <h2 id="vblOverviewRoomTitle" class="font-display text-[clamp(26px,9.5cqi,64px)] leading-[1.06] text-[#0d5257] uppercase mb-5 lg:mb-8 transition-opacity duration-300 w-full max-w-full break-words">
+          <h2 id="vblOverviewRoomTitle" class="font-display text-[clamp(24px,7.5cqi,52px)] leading-[1.08] text-[#0d5257] uppercase mb-5 lg:mb-6 transition-opacity duration-300 w-full max-w-full break-words [text-wrap:balance]">
             <a id="vblOverviewRoomTitleLink" href="<?php echo esc_url( $initial_room['url'] ); ?>">
               <?php echo wp_kses_post( $initial_room['title'] ); ?>
             </a>
@@ -342,6 +347,7 @@ if ( empty( $exp_img_right ) ) {
                 <path d="M1 11L11 1H3.5M11 1V8.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
+            <?php if ( $has_multiple_rooms ) : ?>
             <div class="flex md:hidden items-center gap-2.5">
               <button type="button" class="vbl-overview-rooms-prev w-11 h-11 border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] bg-white flex items-center justify-center transition-colors cursor-pointer" aria-label="Quarto Anterior">
                 <svg class="w-5 h-5" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -354,6 +360,7 @@ if ( empty( $exp_img_right ) ) {
                 </svg>
               </button>
             </div>
+            <?php endif; ?>
           </div>
         </div>
       </div>
@@ -488,7 +495,7 @@ if ( empty( $exp_img_right ) ) {
       </span>
     </div>
     <?php endif; ?>
-    <h2 class="font-display text-[clamp(30px,5vw,90px)] leading-[1.05] text-[#0d5257] uppercase break-words">
+    <h2 class="font-display text-[clamp(28px,4vw,64px)] leading-[1.08] text-[#0d5257] uppercase break-words [text-wrap:balance]">
       <?php echo wp_kses_post( $exp_title ); ?>
     </h2>
   </div>

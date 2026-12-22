@@ -244,14 +244,17 @@ if ( empty( $instalacoes ) ) {
   <section id="instalacoes" class="w-full py-20 lg:py-28 xl:py-36 bg-white overflow-hidden">
     <div class="max-w-[1920px] mx-auto px-4 sm:px-8 xl:px-[5%] 2xl:px-[8.33%] relative">
       
-      <div id="vblHotelInstalacoesSlider" class="relative px-2 sm:px-4 md:px-16 lg:px-20 xl:px-24">
+      <?php $has_multiple_inst = is_array( $instalacoes ) && count( $instalacoes ) > 1; ?>
+      <div id="vblHotelInstalacoesSlider" class="relative <?php echo $has_multiple_inst ? 'px-2 sm:px-4 md:px-16 lg:px-20 xl:px-24' : 'px-0'; ?>">
 
+        <?php if ( $has_multiple_inst ) : ?>
         <!-- Seta Esquerda (Tablet & Desktop: centralizada verticalmente na borda externa) -->
         <button type="button" class="vbl-slider-prev hidden md:flex absolute left-1 lg:left-4 xl:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 lg:w-12 lg:h-12 bg-transparent border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] hover:bg-[var(--vbl-hotel-accent)] hover:text-white hover:border-[var(--vbl-hotel-accent)] items-center justify-center transition-all duration-300 cursor-pointer hover:shadow-sm" aria-label="Instalação Anterior">
           <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M19 12H5M12 19l-7-7 7-7" />
           </svg>
         </button>
+        <?php endif; ?>
 
         <!-- Slides Wrapper -->
         <div class="relative w-full">
@@ -294,7 +297,7 @@ if ( empty( $instalacoes ) ) {
               </div>
 
               <!-- Miniatura da Próxima Área / Instalação Alinhada à Esquerda (visível em tablet e desktop) -->
-              <?php if ( ! empty( $thumb_img ) ) : ?>
+              <?php if ( $has_multiple_inst && ! empty( $thumb_img ) ) : ?>
               <div class="hidden md:block md:ml-6 lg:ml-12 xl:ml-16 vbl-slider-next-thumb w-full max-w-[240px] lg:max-w-[340px] xl:max-w-[380px] aspect-[4/3] bg-gray-100 overflow-hidden shadow-xs cursor-pointer group relative" title="Ver próxima instalação">
                 <img src="<?php echo esc_url( $thumb_img ); ?>" alt="Área adjacente" class="w-full h-full object-cover opacity-75 group-hover:opacity-100 transition-all duration-300">
                 <div class="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors"></div>
@@ -307,24 +310,28 @@ if ( empty( $instalacoes ) ) {
             <div class="w-full md:w-[52%] xl:w-[53%] min-w-0 flex items-center justify-center md:justify-end">
               <div class="relative w-full md:max-w-[560px] xl:max-w-[620px] aspect-[4/3] md:aspect-[1.05/1]">
                 
+                <?php if ( $has_multiple_inst ) : ?>
                 <!-- Seta Esquerda (Mobile <768px: simétrica sobre a lateral esquerda da foto) -->
                 <button type="button" class="vbl-slider-prev flex md:hidden absolute -left-4 sm:-left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 bg-white/90 border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] hover:bg-[var(--vbl-hotel-accent)] hover:text-white hover:border-[var(--vbl-hotel-accent)] items-center justify-center transition-all duration-300 cursor-pointer shadow-sm" aria-label="Instalação Anterior">
                   <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M19 12H5M12 19l-7-7 7-7" />
                   </svg>
                 </button>
+                <?php endif; ?>
 
                 <!-- Foto Principal com cantos nítidos -->
                 <div class="w-full h-full overflow-hidden bg-gray-100 shadow-sm">
                   <img src="<?php echo esc_url( $main_img ); ?>" alt="<?php echo esc_attr( $item_title ); ?>" class="w-full h-full object-cover">
                 </div>
 
+                <?php if ( $has_multiple_inst ) : ?>
                 <!-- Seta Direita (Seguinte) Sobreposta à lateral direita da foto (como no Figma) -->
                 <button type="button" class="vbl-slider-next absolute -right-4 sm:-right-6 md:-right-7 xl:-right-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 lg:w-12 lg:h-12 bg-white/90 md:bg-transparent border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] hover:bg-[var(--vbl-hotel-accent)] hover:text-white hover:border-[var(--vbl-hotel-accent)] flex items-center justify-center transition-all duration-300 cursor-pointer shadow-sm md:shadow-none hover:shadow-sm" aria-label="Instalação Seguinte">
                   <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M5 12h14M12 5l7 7-7 7" />
                   </svg>
                 </button>
+                <?php endif; ?>
 
               </div>
             </div>

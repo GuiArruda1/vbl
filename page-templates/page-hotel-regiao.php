@@ -172,6 +172,7 @@ if ( empty( $experiencias_list ) || ! is_array( $experiencias_list ) ) {
       </div>
 
       <!-- Slider de Experiências -->
+      <?php $has_multiple_exp = is_array( $experiencias_list ) && count( $experiencias_list ) > 1; ?>
       <div id="vblExperienciasRegiaoSlider" class="relative">
         
         <?php foreach ( $experiencias_list as $e_idx => $item ) : 
@@ -181,28 +182,32 @@ if ( empty( $experiencias_list ) || ! is_array( $experiencias_list ) ) {
           
           <!-- Lado Esquerdo: Fotografia + Seta Esquerda (e Direita em mobile <768px) -->
           <div class="w-full md:w-[48%] min-w-0 relative flex items-center justify-start">
+            <?php if ( $has_multiple_exp ) : ?>
             <!-- Seta Esquerda -->
             <button type="button" class="vbl-reg-prev absolute left-2 sm:left-3 md:-left-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 lg:w-12 lg:h-12 bg-white/90 md:bg-transparent border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] hover:bg-[var(--vbl-hotel-accent)] hover:text-white flex items-center justify-center transition-colors cursor-pointer shadow-sm" aria-label="Experiência Anterior">
               <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M28 15H1M1 15L14 2M1 15L14 28" />
               </svg>
             </button>
+            <?php endif; ?>
 
             <div class="w-full aspect-[4/3] max-w-[680px] bg-gray-100 shadow-sm overflow-hidden">
               <img src="<?php echo esc_url( $item['image'] ); ?>" alt="<?php echo esc_attr( strip_tags( $item['title'] ) ); ?>" class="w-full h-full object-cover">
             </div>
 
+            <?php if ( $has_multiple_exp ) : ?>
             <!-- Seta Direita (Mobile <768px: sobre a foto) -->
             <button type="button" class="vbl-reg-next md:hidden absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 z-10 w-11 h-11 bg-white/90 border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] hover:bg-[var(--vbl-hotel-accent)] hover:text-white flex items-center justify-center transition-colors cursor-pointer shadow-sm" aria-label="Próxima Experiência">
               <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M1 15H28M28 15L15 2M28 15L15 28" />
               </svg>
             </button>
+            <?php endif; ?>
           </div>
 
           <!-- Lado Direito: Textos + Seta Seguinte -->
           <div class="w-full md:w-[52%] min-w-0 [container-type:inline-size] relative flex items-center justify-between">
-            <div class="w-full min-w-0 flex flex-col items-start md:pr-12 lg:pr-16">
+            <div class="w-full min-w-0 flex flex-col items-start <?php echo $has_multiple_exp ? 'md:pr-12 lg:pr-16' : ''; ?>">
               <h3 class="font-display text-[clamp(26px,9.4cqi,48px)] leading-[1.06] uppercase text-[#0d5257] mb-5 lg:mb-6 font-normal w-full max-w-full break-words">
                 <?php echo wp_kses_post( $item['title'] ); ?>
               </h3>
@@ -212,12 +217,14 @@ if ( empty( $experiencias_list ) || ! is_array( $experiencias_list ) ) {
               </div>
             </div>
 
+            <?php if ( $has_multiple_exp ) : ?>
             <!-- Seta Direita (Tablet & Desktop) -->
             <button type="button" class="vbl-reg-next hidden md:flex absolute -right-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 lg:w-12 lg:h-12 border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] hover:bg-[var(--vbl-hotel-accent)] hover:text-white items-center justify-center transition-colors cursor-pointer shadow-sm" aria-label="Próxima Experiência">
               <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M1 15H28M28 15L15 2M28 15L15 28" />
               </svg>
             </button>
+            <?php endif; ?>
           </div>
 
         </div>

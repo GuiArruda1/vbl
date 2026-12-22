@@ -188,15 +188,19 @@ if ( empty( $restaurantes_list ) || ! is_array( $restaurantes_list ) ) {
             </div>
 
             <!-- Bloco de Ações e Miniatura Indentado -->
+            <?php $has_multiple_rest = is_array( $restaurantes_list ) && count( $restaurantes_list ) > 1; ?>
             <div class="md:ml-6 lg:ml-12 xl:ml-16 flex flex-col items-start">
+              <?php if ( $has_multiple_rest || ! empty( $thumb_img ) ) : ?>
               <!-- Miniatura com Seta Esquerda (Anterior) -->
               <div class="flex items-center gap-4 lg:gap-6 mb-6 lg:mb-8">
+                <?php if ( $has_multiple_rest ) : ?>
                 <!-- Seta Esquerda -->
                 <button type="button" class="vbl-rest-prev w-11 h-11 lg:w-12 lg:h-12 border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] hover:bg-[var(--vbl-hotel-accent)] hover:text-white flex items-center justify-center transition-colors cursor-pointer flex-shrink-0" aria-label="Restaurante Anterior">
                   <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M28 15H1M1 15L14 2M1 15L14 28" />
                   </svg>
                 </button>
+                <?php endif; ?>
 
                 <!-- Miniatura -->
                 <?php if ( ! empty( $thumb_img ) ) : ?>
@@ -205,6 +209,7 @@ if ( empty( $restaurantes_list ) || ! is_array( $restaurantes_list ) ) {
                 </div>
                 <?php endif; ?>
               </div>
+              <?php endif; ?>
 
               <!-- Botão Consultar Menu -->
               <?php if ( ! empty( $btn_url ) ) : ?>
@@ -226,12 +231,14 @@ if ( empty( $restaurantes_list ) || ! is_array( $restaurantes_list ) ) {
               <img src="<?php echo esc_url( $main_img ); ?>" alt="<?php echo esc_attr( strip_tags( $item['title'] ) ); ?>" class="w-full h-full object-cover">
             </div>
 
+            <?php if ( $has_multiple_rest ) : ?>
             <!-- Seta Direita (Seguinte) -->
             <button type="button" class="vbl-rest-next absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-10 w-12 h-12 border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] hover:bg-[var(--vbl-hotel-accent)] hover:text-white flex items-center justify-center transition-colors cursor-pointer shadow-sm" aria-label="Restaurante Seguinte">
               <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M1 15H28M28 15L15 2M28 15L15 28" />
               </svg>
             </button>
+            <?php endif; ?>
 
           </div>
 

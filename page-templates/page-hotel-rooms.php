@@ -190,6 +190,7 @@ if ( empty( $rooms_list ) ) {
   <section class="w-full py-20 lg:py-32 bg-[var(--vbl-hotel-accent-light)] relative overflow-hidden">
     <div class="max-w-[1920px] mx-auto px-6 xl:px-[8.33%] relative">
 
+      <?php if ( is_array( $rooms_list ) && count( $rooms_list ) > 1 ) : ?>
       <!-- Botão Seta Esquerda (Anterior) -->
       <button type="button" id="vblRoomsPrev" class="absolute left-0 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 border border-[var(--vbl-hotel-accent)] text-[var(--vbl-hotel-accent)] bg-transparent hover:bg-white hover:text-[var(--vbl-hotel-accent)] hover:border-[var(--vbl-hotel-accent)] flex items-center justify-center transition-all duration-300 cursor-pointer shadow-xs hover:shadow-sm" aria-label="Quarto Anterior">
         <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
@@ -203,6 +204,7 @@ if ( empty( $rooms_list ) ) {
           <path d="M5 12h14M12 5l7 7-7 7" />
         </svg>
       </button>
+      <?php endif; ?>
 
       <!-- Track do Slider -->
       <div class="overflow-hidden mx-4 sm:mx-6 lg:mx-8">
