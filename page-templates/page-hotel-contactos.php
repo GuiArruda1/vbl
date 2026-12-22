@@ -169,7 +169,7 @@ $privacy_url = function_exists( 'vbl_get_privacy_policy_url' ) ? vbl_get_privacy
   =========================================== -->
   <section class="relative w-full h-[280px] sm:h-[360px] max-h-[360px] overflow-hidden bg-black flex items-end vbl-hotel-subpage-hero">
     <div class="absolute inset-0 z-0">
-      <img src="<?php echo esc_url( $hero_bg ); ?>" alt="Contactos Hotel" class="w-full h-full object-cover object-center filter brightness-[0.85]">
+      <img src="<?php echo esc_url( $hero_bg ); ?>" alt="Contactos Hotel" class="w-full h-full object-cover object-top filter brightness-[0.85]">
       <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/50"></div>
     </div>
   </section>
