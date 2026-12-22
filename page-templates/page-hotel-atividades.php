@@ -423,7 +423,7 @@ if ( ! is_array( $tratamentos_list ) ) {
   <!-- ==========================================
        5. BANNER DE VÍDEO SPA
   =========================================== -->
-  <section id="vblSpaBanner" class="relative w-full h-[460px] sm:h-[520px] md:h-[580px] lg:h-[640px] min-h-[460px] sm:min-h-[520px] md:min-h-[580px] lg:min-h-[640px] overflow-hidden bg-black flex items-center justify-center">
+  <section id="vblSpaBanner" class="relative w-full h-[460px] sm:h-[500px] md:h-[540px] lg:h-[600px] min-h-[460px] sm:min-h-[500px] md:min-h-[540px] lg:min-h-[600px] overflow-hidden bg-black flex items-center justify-center">
     <!-- Imagem de Fundo -->
     <div class="absolute inset-0 z-0">
       <img src="<?php echo esc_url( $spa_bg ); ?>" alt="Spa & Bem-Estar" class="w-full h-full object-cover object-center filter brightness-[0.88]">
@@ -434,7 +434,7 @@ if ( ! is_array( $tratamentos_list ) ) {
     <div class="relative z-10 max-w-[1920px] w-full mx-auto px-6 md:px-10 lg:px-12 xl:px-[8.33%] flex flex-col md:flex-row items-center justify-between gap-8 md:gap-10 lg:gap-12">
       
       <!-- Lado Esquerdo: Tagline e Título (Alinhados ao Centro) -->
-      <div class="min-w-0 [container-type:inline-size] flex flex-col items-center text-center gap-4 sm:gap-5 w-full md:w-[58%] lg:w-[56%]">
+      <div class="min-w-0 flex flex-col items-center text-center gap-4 sm:gap-5 w-full md:w-[58%] lg:w-[56%]">
         <div class="flex items-center justify-center gap-3 sm:gap-4">
           <div class="w-8 sm:w-10 h-px bg-[var(--vbl-hotel-accent)] flex-shrink-0"></div>
           <span class="font-body text-[11px] sm:text-[12px] xl:text-[13px] tracking-[2px] uppercase text-white/95 font-light text-center drop-shadow-sm">
@@ -442,7 +442,7 @@ if ( ! is_array( $tratamentos_list ) ) {
           </span>
           <div class="w-8 sm:w-10 h-px bg-[var(--vbl-hotel-accent)] flex-shrink-0"></div>
         </div>
-        <h2 class="font-display text-[clamp(28px,6.8cqi,60px)] uppercase tracking-[1.5px] text-white leading-[1.1] text-center max-w-full break-words [&_em]:italic [&_em]:font-normal" style="text-shadow: 0 2px 24px rgba(0,0,0,0.35);">
+        <h2 class="font-display text-[clamp(28px,3.2vw,54px)] uppercase tracking-[1.5px] text-white leading-[1.1] text-center max-w-full break-words [text-wrap:balance] [&_em]:italic [&_em]:font-normal" style="text-shadow: 0 2px 24px rgba(0,0,0,0.35);">
           <?php echo wp_kses_post( $spa_title ); ?>
         </h2>
       </div>
@@ -450,7 +450,7 @@ if ( ! is_array( $tratamentos_list ) ) {
       <!-- Lado Direito: Botão Play de Vídeo (Mesmo do design e página O Grupo) -->
       <?php if ( ! empty( $spa_video_url ) ) : ?>
       <div class="flex items-center justify-center w-full md:w-[42%] lg:w-[44%]">
-        <button type="button" id="vblSpaVideoOpen" class="cursor-pointer opacity-90 hover:opacity-100 hover:scale-105 active:scale-95 transition-all duration-300 focus:outline-none w-[110px] sm:w-[130px] md:w-[140px] lg:w-[160px] xl:w-[176px] drop-shadow-[0_2px_16px_rgba(0,0,0,0.3)]" aria-label="Reproduzir Vídeo do Spa">
+        <button type="button" id="vblSpaVideoOpen" class="cursor-pointer opacity-90 hover:opacity-100 hover:scale-105 active:scale-95 transition-all duration-300 focus:outline-none w-[110px] sm:w-[125px] lg:w-[140px] xl:w-[152px] drop-shadow-[0_2px_16px_rgba(0,0,0,0.3)]" aria-label="Reproduzir Vídeo do Spa">
           <svg class="w-full h-auto block" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect x="1.5" y="1.5" width="197" height="197" stroke="white" stroke-width="3"/>
             <path d="M69 60L131 100L69 140V60Z" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>

@@ -202,7 +202,7 @@ if ( empty( $instalacoes ) ) {
   <!-- ==========================================
        3. BANNER DE VÍDEO (The Essence of Family)
   =========================================== -->
-  <section class="relative w-full h-[520px] md:h-[620px] lg:h-[720px] min-h-[520px] lg:min-h-[720px] overflow-hidden bg-black flex items-center justify-center">
+  <section class="relative w-full h-[460px] md:h-[540px] lg:h-[600px] min-h-[460px] md:min-h-[540px] lg:min-h-[600px] overflow-hidden bg-black flex items-center justify-center">
     <!-- Imagem de Fundo -->
     <div class="absolute inset-0 z-0">
       <img src="<?php echo esc_url( $video_bg ); ?>" alt="Vila Baleira Porto Santo" class="w-full h-full object-cover object-center filter brightness-[0.75]">
@@ -210,26 +210,26 @@ if ( empty( $instalacoes ) ) {
     </div>
 
     <!-- Conteúdo Centralizado / Layout com Play Button à Direita -->
-    <div class="relative z-10 max-w-[1920px] w-full mx-auto px-6 xl:px-[8.33%] flex flex-col md:flex-row items-center justify-between gap-12">
+    <div class="relative z-10 max-w-[1920px] w-full mx-auto px-6 md:px-10 lg:px-12 xl:px-[8.33%] flex flex-col md:flex-row items-center justify-between gap-8 md:gap-10 lg:gap-12">
       
       <!-- Lado Esquerdo: Tagline e Título (Alinhados ao Centro) -->
-      <div class="flex flex-col items-center text-center gap-4">
-        <div class="flex items-center justify-center gap-4">
+      <div class="min-w-0 w-full md:w-[58%] lg:w-[56%] flex flex-col items-center text-center gap-4">
+        <div class="flex items-center justify-center gap-3 sm:gap-4">
           <div class="w-8 lg:w-10 h-px bg-[var(--vbl-hotel-accent)] flex-shrink-0"></div>
-          <span class="font-body text-[11px] xl:text-[13px] tracking-[2px] uppercase text-white/90 font-light text-center">
+          <span class="font-body text-[11px] xl:text-[13px] tracking-[2px] uppercase text-white/95 font-light text-center">
             <?php echo esc_html( $video_tagline ); ?>
           </span>
           <div class="w-8 lg:w-10 h-px bg-[var(--vbl-hotel-accent)] flex-shrink-0"></div>
         </div>
-        <h2 class="font-display text-[40px] sm:text-[54px] md:text-[64px] lg:text-[76px] xl:text-[88px] uppercase tracking-[2px] text-white leading-[1.05] drop-shadow-md text-center">
+        <h2 class="font-display text-[clamp(28px,3.2vw,56px)] uppercase tracking-[1.5px] text-white leading-[1.08] drop-shadow-md text-center max-w-full break-words [text-wrap:balance]">
           <?php echo wp_kses_post( $video_title ); ?>
         </h2>
       </div>
 
       <!-- Lado Direito: Botão Play de Vídeo (Como no design e em O Grupo) -->
       <?php if ( ! empty( $video_url ) ) : ?>
-      <div class="flex items-center justify-center md:pr-12 lg:pr-20 xl:pr-28">
-        <button type="button" id="vblHotelVideoOpen" class="cursor-pointer opacity-80 hover:opacity-100 hover:scale-105 active:scale-95 transition-all duration-300 focus:outline-none w-[110px] sm:w-[130px] lg:w-[150px] xl:w-[170px]" aria-label="Reproduzir Vídeo">
+      <div class="flex items-center justify-center w-full md:w-[42%] lg:w-[44%]">
+        <button type="button" id="vblHotelVideoOpen" class="cursor-pointer opacity-85 hover:opacity-100 hover:scale-105 active:scale-95 transition-all duration-300 focus:outline-none w-[110px] sm:w-[125px] lg:w-[140px] xl:w-[152px]" aria-label="Reproduzir Vídeo">
           <img src="<?php echo vbl_img( 'ogrupo/play-icon.svg' ); ?>" alt="Reproduzir" class="w-full h-auto">
         </button>
       </div>

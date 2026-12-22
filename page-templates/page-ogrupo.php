@@ -106,23 +106,25 @@ $play_icon       = vbl_img( 'ogrupo/play-icon.svg' );
 </section>
 
 <!-- ====== FRASE VIDEO — Desktop ====== -->
-<section class="hidden lg:block w-full relative overflow-hidden">
-  <div class="relative min-h-[500px]" style="aspect-ratio:1920/787">
-    <img src="<?php echo esc_url( $video_bg ); ?>" alt="" class="absolute inset-0 w-full h-full object-cover">
-    <div class="absolute inset-0 bg-[rgba(29,29,27,0.2)] mix-blend-multiply"></div>
-    <!-- Título: left=8.33%, top=27.8%, w=40.7% (container Figma, texto quebra em 3 linhas) -->
-    <div class="absolute flex flex-col items-center" style="left:8.33%;top:27.8%;width:40.7%;gap:clamp(16px,1.25vw,24px)">
-      <div class="flex items-center gap-4">
-        <div class="w-10 h-px bg-[#BC945B]"></div>
-        <span class="font-body text-[14px] tracking-[1.4px] uppercase text-white text-center"><?php echo esc_html( $video_subtitle ); ?></span>
-        <div class="w-10 h-px bg-[#BC945B]"></div>
+<section class="hidden lg:flex w-full relative overflow-hidden h-[500px] xl:h-[600px] min-h-[500px] xl:min-h-[600px] items-center justify-center bg-black">
+  <img src="<?php echo esc_url( $video_bg ); ?>" alt="" class="absolute inset-0 w-full h-full object-cover">
+  <div class="absolute inset-0 bg-[rgba(29,29,27,0.22)] mix-blend-multiply"></div>
+  <div class="relative z-10 max-w-[1920px] w-full mx-auto px-10 xl:px-[8.33%] flex items-center justify-between gap-12">
+    <!-- Lado Esquerdo: Tagline + Título -->
+    <div class="min-w-0 w-[56%] flex flex-col items-center text-center gap-4">
+      <div class="flex items-center justify-center gap-4">
+        <div class="w-10 h-px bg-[#BC945B] flex-shrink-0"></div>
+        <span class="font-body text-[12px] xl:text-[13px] tracking-[2px] uppercase text-white/95 text-center"><?php echo esc_html( $video_subtitle ); ?></span>
+        <div class="w-10 h-px bg-[#BC945B] flex-shrink-0"></div>
       </div>
-      <p class="font-display text-[clamp(64px,5.21vw,100px)] leading-[clamp(64px,5.21vw,100px)] text-white uppercase text-center"><?php echo esc_html( $video_title_1 ); ?></p>
-      <p class="font-display italic text-[clamp(64px,5.21vw,100px)] leading-[clamp(64px,5.21vw,100px)] text-white uppercase text-center"><?php echo wp_kses_post( $video_title_2 ); ?></p>
+      <div class="flex flex-col items-center gap-1">
+        <p class="font-display text-[clamp(30px,3.2vw,56px)] leading-[1.08] tracking-[1.5px] text-white uppercase text-center [text-wrap:balance]" style="text-shadow: 0 2px 24px rgba(0,0,0,0.35);"><?php echo esc_html( $video_title_1 ); ?></p>
+        <p class="font-display italic text-[clamp(30px,3.2vw,56px)] leading-[1.08] tracking-[1.5px] text-white uppercase text-center [text-wrap:balance]" style="text-shadow: 0 2px 24px rgba(0,0,0,0.35);"><?php echo wp_kses_post( $video_title_2 ); ?></p>
+      </div>
     </div>
-    <!-- Play icon: left=65.6%, top=calc(50%+7.7%), w=200 -->
-    <div class="absolute -translate-y-1/2" style="left:65.6%;top:calc(50% + 60.5px)">
-      <button type="button" onclick="openVideoModal()" class="cursor-pointer opacity-80 hover:opacity-100 hover:scale-105 active:scale-95 transition-all duration-300 focus:outline-none" style="width:clamp(130px,10.42vw,200px)" aria-label="Reproduzir vídeo">
+    <!-- Lado Direito: Play icon -->
+    <div class="w-[44%] flex items-center justify-center">
+      <button type="button" onclick="openVideoModal()" class="cursor-pointer opacity-85 hover:opacity-100 hover:scale-105 active:scale-95 transition-all duration-300 focus:outline-none w-[128px] xl:w-[152px]" aria-label="Reproduzir vídeo">
         <img src="<?php echo esc_url( $play_icon ); ?>" alt="Reproduzir" class="w-full h-auto">
       </button>
     </div>

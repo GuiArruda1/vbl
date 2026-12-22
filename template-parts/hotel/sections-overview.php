@@ -118,9 +118,10 @@ if ( ! empty( $cpt_rooms ) ) {
             $q_thumb = $hotel_default_img;
         }
 
-        $desc = function_exists( 'vbl_field' ) ? vbl_field( 'vbl_quarto_capacidade', $q_id ) : '';
-        if ( empty( $desc ) ) {
-            $desc = get_the_excerpt( $q_id );
+        $desc = trim( wp_strip_all_tags( (string) get_the_excerpt( $q_id ) ) );
+        $raw_content = trim( wp_strip_all_tags( (string) get_post_field( 'post_content', $q_id ) ) );
+        if ( ( empty( $desc ) || ( mb_strlen( $desc ) < 25 && mb_strlen( $raw_content ) > mb_strlen( $desc ) ) ) && ! empty( $raw_content ) ) {
+            $desc = wp_trim_words( $raw_content, 32, '…' );
         }
         if ( empty( $desc ) ) {
             $desc = 'Quartos amplos, com varanda privada e uma decoração descontraída em cores vivas e muita luz.';
