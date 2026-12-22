@@ -340,21 +340,27 @@ $valor_3_text_dk = vbl_field( 'vbl_ogrupo_valor_3_text_desktop', false, 'At id s
   <!-- Imagem full-width -->
   <img src="<?php echo esc_url( $sust_img ); ?>" alt="Valores" class="w-full aspect-[800/400] object-cover">
   <!-- Valores como cards -->
-  <div class="px-6 md:px-10 pt-10 flex flex-col gap-8 md:grid md:grid-cols-3 md:gap-6">
-    <div class="flex flex-col gap-3 items-center text-center md:items-start md:text-left">
-      <img src="<?php echo esc_url( $valor_1_icon ); ?>" alt="" class="w-14 h-14">
-      <p class="font-body text-[13px] tracking-[1.3px] uppercase text-[#0d5257] font-medium"><?php echo esc_html( $valor_1_title ); ?></p>
-      <p class="font-body font-light text-[12px] leading-[18px] text-black/70"><?php echo esc_html( $valor_1_text ); ?></p>
+  <div class="px-6 md:px-10 pt-10 flex flex-col gap-7 md:gap-8">
+    <div class="flex items-start gap-4 text-left">
+      <img src="<?php echo esc_url( $valor_1_icon ); ?>" alt="" class="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0">
+      <div class="flex flex-col gap-2 min-w-0">
+        <p class="font-body text-[13px] sm:text-[14px] tracking-[1.3px] uppercase text-[#0d5257] font-medium"><?php echo esc_html( $valor_1_title ); ?></p>
+        <p class="font-body font-light text-[13px] sm:text-[14px] leading-[20px] text-black/70"><?php echo esc_html( $valor_1_text ); ?></p>
+      </div>
     </div>
-    <div class="flex flex-col gap-3 items-center text-center md:items-start md:text-left">
-      <img src="<?php echo esc_url( $valor_2_icon ); ?>" alt="" class="w-14 h-14">
-      <p class="font-body text-[13px] tracking-[1.3px] uppercase text-[#0d5257] font-medium"><?php echo esc_html( $valor_2_title ); ?></p>
-      <p class="font-body font-light text-[12px] leading-[18px] text-black/70"><?php echo esc_html( $valor_2_text ); ?></p>
+    <div class="flex items-start gap-4 text-left">
+      <img src="<?php echo esc_url( $valor_2_icon ); ?>" alt="" class="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0">
+      <div class="flex flex-col gap-2 min-w-0">
+        <p class="font-body text-[13px] sm:text-[14px] tracking-[1.3px] uppercase text-[#0d5257] font-medium"><?php echo esc_html( $valor_2_title ); ?></p>
+        <p class="font-body font-light text-[13px] sm:text-[14px] leading-[20px] text-black/70"><?php echo esc_html( $valor_2_text ); ?></p>
+      </div>
     </div>
-    <div class="flex flex-col gap-3 items-center text-center md:items-start md:text-left">
-      <img src="<?php echo esc_url( $valor_3_icon ); ?>" alt="" class="w-14 h-14">
-      <p class="font-body text-[13px] tracking-[1.3px] uppercase text-[#0d5257] font-medium"><?php echo esc_html( $valor_3_title ); ?></p>
-      <p class="font-body font-light text-[12px] leading-[18px] text-black/70"><?php echo esc_html( $valor_3_text ); ?></p>
+    <div class="flex items-start gap-4 text-left">
+      <img src="<?php echo esc_url( $valor_3_icon ); ?>" alt="" class="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0">
+      <div class="flex flex-col gap-2 min-w-0">
+        <p class="font-body text-[13px] sm:text-[14px] tracking-[1.3px] uppercase text-[#0d5257] font-medium"><?php echo esc_html( $valor_3_title ); ?></p>
+        <p class="font-body font-light text-[13px] sm:text-[14px] leading-[20px] text-black/70"><?php echo esc_html( $valor_3_text ); ?></p>
+      </div>
     </div>
   </div>
 </section>
