@@ -48,24 +48,11 @@ if ( $posts_per_page < 1 ) $posts_per_page = 6;
 // ── GRID DE NOTÍCIAS ──
 $fallback_img = vbl_img( 'noticias/noticia-1.jpg' );
 
-// Fallback mock data (usado quando CPT tem menos de 6 posts)
-$fallback_template = array(
-  'title' => 'Exemplo de título para notícia ou um evento a acontecer em 2026',
-  'desc'  => 'Lorem ipsum dolor sit amet consectetur. Penatibus posuere eget etiam viverra interdum ultricies enim. Egestas posuere lectus tempor in sed neque.',
-);
-$fallback_imgs = array(
-  vbl_img( 'noticias/noticia-1.jpg' ),
-  vbl_img( 'noticias/noticia-2.jpg' ),
-  vbl_img( 'noticias/noticia-3.jpg' ),
-  vbl_img( 'noticias/noticia-4.jpg' ),
-  vbl_img( 'noticias/noticia-5.jpg' ),
-  vbl_img( 'noticias/noticia-6.jpg' ),
-);
-
-// WP_Query for CPT vbl_noticia
+// WP_Query for CPT vbl_noticia (apenas notícias reais publicadas, sem itens simulados)
 $paged = get_query_var( 'paged' ) ? get_query_var( 'paged' ) : 1;
 $query_args = array(
   'post_type'      => 'vbl_noticia',
+  'post_status'    => 'publish',
   'posts_per_page' => $posts_per_page,
   'paged'          => $paged,
   'orderby'        => 'date',
@@ -79,44 +66,29 @@ if ( function_exists( 'pll_current_language' ) ) {
 }
 $noticias_query = new WP_Query( $query_args );
 
-// Build unified items: reais primeiro (com permalink), depois fallback (design mock)
-// Fallback link aponta para modelo-noticia (página de demonstração) para nunca ter "#"
-$modelo_url = home_url( '/modelo-noticia' );
 $noticias_items = array();
 if ( $noticias_query->have_posts() ) {
   while ( $noticias_query->have_posts() ) {
     $noticias_query->the_post();
     $img_real = get_the_post_thumbnail_url( get_the_ID(), 'large' );
     $noticias_items[] = array(
-      'img'      => $img_real ?: $fallback_img,
-      'title'    => get_the_title(),
-      'desc'     => get_the_excerpt() ?: $fallback_template['desc'],
-      'link'     => get_permalink(),
-      'fallback' => false,
+      'img'   => $img_real ?: $fallback_img,
+      'title' => get_the_title(),
+      'desc'  => get_the_excerpt(),
+      'link'  => get_permalink(),
     );
   }
   wp_reset_postdata();
 }
-// Completar até 6 com fallback mock
-$fb_i = 0;
-while ( count( $noticias_items ) < 6 ) {
-  $noticias_items[] = array(
-    'img'      => $fallback_imgs[ $fb_i % 6 ],
-    'title'    => $fallback_template['title'],
-    'desc'     => $fallback_template['desc'],
-    'link'     => $modelo_url,
-    'fallback' => true,
-  );
-  $fb_i++;
-}
 
-$total_pages = $noticias_query->have_posts() ? $noticias_query->max_num_pages : 1;
+$total_pages = $noticias_query->have_posts() ? (int) $noticias_query->max_num_pages : 1;
 if ( $total_pages < 1 ) $total_pages = 1;
 ?>
 
 <!-- ====== GRID DE NOTÍCIAS ====== -->
 <section class="max-w-[1920px] mx-auto px-6 md:px-10 xl:px-0 pb-[clamp(48px,4.17vw,80px)]">
   <div class="lg:mx-auto" style="max-width:1280px">
+    <?php if ( ! empty( $noticias_items ) ) : ?>
     <div class="grid grid-cols-1 md:grid-cols-2" style="gap:clamp(32px,3.33vw,64px)">
       <?php foreach ( $noticias_items as $noticia ) : ?>
         <a href="<?php echo esc_url( $noticia['link'] ); ?>" class="group flex flex-col" style="gap:clamp(20px,2.08vw,40px)">
@@ -130,7 +102,13 @@ if ( $total_pages < 1 ) $total_pages = 1;
         </a>
       <?php endforeach; ?>
     </div>
+    <?php else : ?>
+    <p class="font-body font-light text-[16px] leading-[24px] text-black/60 text-center py-12">
+      <?php echo esc_html( function_exists( 'vbl__' ) ? vbl__( 'Nenhuma notícia encontrada.' ) : 'Nenhuma notícia encontrada.' ); ?>
+    </p>
+    <?php endif; ?>
 
+    <?php if ( ! empty( $noticias_items ) ) : ?>
     <!-- Paginação -->
     <nav aria-label="<?php echo esc_attr( function_exists( 'vbl__' ) ? vbl__( 'Paginação' ) : 'Paginação' ); ?>" class="flex items-center gap-6 md:gap-8 mt-[clamp(40px,4.17vw,80px)]">
       <div class="flex-1 h-px bg-[#bc945b]"></div>
@@ -165,6 +143,7 @@ if ( $total_pages < 1 ) $total_pages = 1;
         <?php endif; ?>
       </div>
     </nav>
+    <?php endif; ?>
   </div>
 </section>
 
