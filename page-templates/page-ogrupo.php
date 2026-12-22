@@ -241,17 +241,17 @@ if ( empty($timeline_slides) || ! is_array($timeline_slides) ) {
 ?>
 
 <!-- ====== TIMELINE — Mobile/Tablet ====== -->
-<section class="xl:hidden bg-[#eee8e5] py-14 md:py-16 overflow-hidden" id="timelineMobile">
+<section class="lg:hidden bg-[#eee8e5] py-14 md:py-16 overflow-hidden" id="timelineMobile">
   <div class="flex flex-col items-center gap-8 px-6 md:px-10">
     <!-- Linha de navegação: setas + ano activo centrado -->
-    <div class="flex items-center justify-center gap-5 w-full">
-      <button class="vbl-arrow w-10 h-10 border-2 border-[#bc945b] flex items-center justify-center cursor-pointer flex-shrink-0 active:scale-90 transition-transform" data-tl-btn="prev"><img src="<?php echo esc_url( $arrow_left ); ?>" alt="" class="w-4 h-4"></button>
-      <!-- Ano activo: largura fixa para estabilidade -->
-      <div class="w-[200px] md:w-[280px] flex flex-col items-center gap-2 overflow-hidden">
-        <span class="font-body text-[10px] tracking-[1px] uppercase text-[#0d5257] text-center transition-opacity duration-300" data-tl-role="active-label"></span>
-        <p class="font-display text-[clamp(52px,13.8vw,80px)] leading-[1] text-[#0d5257] uppercase text-center transition-opacity duration-300" data-tl-role="active-year"></p>
+    <div class="flex items-center justify-center gap-4 sm:gap-5 w-full">
+      <button class="vbl-arrow w-10 h-10 border-2 border-[#bc945b] flex items-center justify-center cursor-pointer flex-shrink-0 active:scale-90 transition-transform" data-tl-btn="prev" aria-label="Ano anterior"><img src="<?php echo esc_url( $arrow_left ); ?>" alt="" class="w-4 h-4"></button>
+      <!-- Ano activo: largura adaptativa com quebra segura -->
+      <div class="min-w-0 flex-1 max-w-[240px] md:max-w-[340px] flex flex-col items-center gap-2 overflow-hidden">
+        <span class="font-body text-[10px] md:text-[11px] tracking-[1px] leading-[1.35] uppercase text-[#0d5257] text-center break-words transition-opacity duration-300" data-tl-role="active-label"></span>
+        <p class="font-display text-[clamp(48px,13vw,80px)] leading-[1] text-[#0d5257] uppercase text-center transition-opacity duration-300" data-tl-role="active-year"></p>
       </div>
-      <button class="vbl-arrow w-10 h-10 border-2 border-[#bc945b] flex items-center justify-center cursor-pointer flex-shrink-0 active:scale-90 transition-transform" data-tl-btn="next"><img src="<?php echo esc_url( $arrow_right ); ?>" alt="" class="w-4 h-4"></button>
+      <button class="vbl-arrow w-10 h-10 border-2 border-[#bc945b] flex items-center justify-center cursor-pointer flex-shrink-0 active:scale-90 transition-transform" data-tl-btn="next" aria-label="Próximo ano"><img src="<?php echo esc_url( $arrow_right ); ?>" alt="" class="w-4 h-4"></button>
     </div>
     <!-- Indicadores: Dinâmicos -->
     <div class="flex gap-2 flex-wrap justify-center">
@@ -266,36 +266,45 @@ if ( empty($timeline_slides) || ! is_array($timeline_slides) ) {
   </div>
 </section>
 
-<!-- ====== TIMELINE — Desktop ====== -->
-<section class="hidden xl:block w-full bg-[#eee8e5]" id="timelineDesktop">
-  <div class="max-w-[1920px] mx-auto relative" style="height:clamp(280px,20.83vw,400px)">
+<!-- ====== TIMELINE — Desktop (>=1024px) ====== -->
+<section class="hidden lg:block w-full bg-[#eee8e5] overflow-hidden" id="timelineDesktop">
+  <div class="max-w-[1920px] mx-auto px-6 xl:px-[4.2%] py-14 xl:py-[clamp(64px,5.2vw,100px)] grid grid-cols-[minmax(0,1.05fr)_auto_minmax(0,3.1fr)_auto_minmax(0,1.05fr)] items-center gap-4 lg:gap-6 xl:gap-8">
     <!-- SLOT PREV -->
-    <div class="absolute" style="left:4.2%;top:50%;transform:translateY(-50%)">
-      <div class="opacity-25">
-        <div class="flex items-center gap-4"><div class="w-10 h-px bg-[#BC945B]"></div><span class="font-body text-[14px] tracking-[1.4px] uppercase text-[#0d5257] transition-opacity duration-300" data-tl-role="prev-label"></span></div>
-        <p class="font-display text-[clamp(64px,5.21vw,100px)] leading-[clamp(64px,5.21vw,100px)] text-[#0d5257] uppercase mt-[22px] transition-opacity duration-300" data-tl-role="prev-year"></p>
+    <div class="min-w-0 overflow-hidden opacity-25">
+      <div class="flex items-center gap-3 xl:gap-4 min-w-0">
+        <div class="w-6 xl:w-10 h-px bg-[#BC945B] flex-shrink-0"></div>
+        <span class="font-body text-[11px] xl:text-[13px] tracking-[1.2px] leading-[1.35] uppercase text-[#0d5257] break-words transition-opacity duration-300" data-tl-role="prev-label"></span>
       </div>
+      <p class="font-display text-[clamp(44px,4.8vw,96px)] leading-[1] text-[#0d5257] uppercase mt-4 xl:mt-[22px] whitespace-nowrap transition-opacity duration-300" data-tl-role="prev-year"></p>
     </div>
     <!-- SETA ESQUERDA -->
-    <button class="vbl-arrow absolute w-16 h-16 border-2 border-[#bc945b] flex items-center justify-center cursor-pointer active:scale-90 transition-all duration-200" style="left:20.5%;top:50%;transform:translateY(-50%)" data-tl-btn="prev"><img src="<?php echo esc_url( $arrow_left ); ?>" alt="" class="w-[27px] h-[27px]"></button>
+    <button class="vbl-arrow w-12 h-12 xl:w-16 xl:h-16 border-2 border-[#bc945b] flex items-center justify-center cursor-pointer flex-shrink-0 active:scale-90 transition-all duration-200" data-tl-btn="prev" aria-label="Ano anterior">
+      <img src="<?php echo esc_url( $arrow_left ); ?>" alt="" class="w-5 h-5 xl:w-[27px] xl:h-[27px]">
+    </button>
     <!-- SLOT ACTIVO -->
-    <div class="absolute" style="left:28%;top:50%;transform:translateY(-50%)">
-      <div class="flex items-end" style="gap:clamp(40px,4.17vw,80px)">
-        <div class="flex flex-col gap-[22px] flex-shrink-0 w-[clamp(180px,15.63vw,300px)]">
-          <div class="flex items-center gap-4"><div class="w-10 h-px bg-[#BC945B]"></div><span class="font-body text-[14px] tracking-[1.4px] uppercase text-[#0d5257] transition-opacity duration-300" data-tl-role="active-label"></span></div>
-          <p class="font-display text-[clamp(64px,5.21vw,100px)] leading-[clamp(64px,5.21vw,100px)] text-[#0d5257] uppercase transition-opacity duration-300" data-tl-role="active-year"></p>
+    <div class="min-w-0 px-2 xl:px-4">
+      <div class="flex items-end justify-center gap-6 lg:gap-8 xl:gap-[clamp(32px,3.6vw,72px)]">
+        <div class="flex flex-col gap-4 xl:gap-[22px] flex-shrink-0 w-[clamp(160px,15vw,280px)] min-w-0">
+          <div class="flex items-center gap-3 xl:gap-4 min-w-0">
+            <div class="w-6 xl:w-10 h-px bg-[#BC945B] flex-shrink-0"></div>
+            <span class="font-body text-[11px] xl:text-[13px] tracking-[1.2px] leading-[1.35] uppercase text-[#0d5257] break-words transition-opacity duration-300" data-tl-role="active-label"></span>
+          </div>
+          <p class="font-display text-[clamp(48px,5vw,100px)] leading-[1] text-[#0d5257] uppercase whitespace-nowrap transition-opacity duration-300" data-tl-role="active-year"></p>
         </div>
-        <p class="font-body font-light text-[16px] leading-[24px] w-[clamp(280px,22.92vw,440px)] pb-1 transition-opacity duration-300" data-tl-role="desc"></p>
+        <p class="font-body font-light text-[13px] lg:text-[14px] xl:text-[16px] leading-[1.55] flex-1 max-w-[440px] min-w-0 pb-1 transition-opacity duration-300" data-tl-role="desc"></p>
       </div>
     </div>
     <!-- SETA DIREITA -->
-    <button class="vbl-arrow absolute w-16 h-16 border-2 border-[#bc945b] flex items-center justify-center cursor-pointer active:scale-90 transition-all duration-200" style="left:76.1%;top:50%;transform:translateY(-50%)" data-tl-btn="next"><img src="<?php echo esc_url( $arrow_right ); ?>" alt="" class="w-[27px] h-[27px]"></button>
+    <button class="vbl-arrow w-12 h-12 xl:w-16 xl:h-16 border-2 border-[#bc945b] flex items-center justify-center cursor-pointer flex-shrink-0 active:scale-90 transition-all duration-200" data-tl-btn="next" aria-label="Próximo ano">
+      <img src="<?php echo esc_url( $arrow_right ); ?>" alt="" class="w-5 h-5 xl:w-[27px] xl:h-[27px]">
+    </button>
     <!-- SLOT NEXT -->
-    <div class="absolute" style="left:83.6%;top:50%;transform:translateY(-50%)">
-      <div class="opacity-25">
-        <div class="flex items-center gap-4"><div class="w-10 h-px bg-[#BC945B]"></div><span class="font-body text-[14px] tracking-[1.4px] uppercase text-[#0d5257] transition-opacity duration-300" data-tl-role="next-label"></span></div>
-        <p class="font-display text-[clamp(64px,5.21vw,100px)] leading-[clamp(64px,5.21vw,100px)] text-[#0d5257] uppercase mt-[22px] transition-opacity duration-300" data-tl-role="next-year"></p>
+    <div class="min-w-0 overflow-hidden opacity-25">
+      <div class="flex items-center gap-3 xl:gap-4 min-w-0">
+        <div class="w-6 xl:w-10 h-px bg-[#BC945B] flex-shrink-0"></div>
+        <span class="font-body text-[11px] xl:text-[13px] tracking-[1.2px] leading-[1.35] uppercase text-[#0d5257] break-words transition-opacity duration-300" data-tl-role="next-label"></span>
       </div>
+      <p class="font-display text-[clamp(44px,4.8vw,96px)] leading-[1] text-[#0d5257] uppercase mt-4 xl:mt-[22px] whitespace-nowrap transition-opacity duration-300" data-tl-role="next-year"></p>
     </div>
   </div>
 </section>
