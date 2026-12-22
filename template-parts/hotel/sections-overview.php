@@ -194,30 +194,30 @@ if ( empty( $exp_img_right ) ) {
 ?>
 
 <!-- ====== 1. O HOTEL (Introdução) ====== -->
-<section id="o-hotel" class="w-full py-16 lg:py-24 bg-white text-black overflow-hidden">
-  <div class="max-w-[1920px] mx-auto px-6 xl:px-[8.33%] grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-14 xl:gap-18 items-center">
+<section id="o-hotel" class="w-full py-16 md:py-20 lg:py-24 bg-white text-black overflow-hidden">
+  <div class="max-w-[1920px] mx-auto px-6 md:px-10 xl:px-[8.33%] grid grid-cols-1 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 md:gap-10 lg:gap-14 xl:gap-18 items-center">
     
     <!-- Coluna Esquerda: Texto -->
-    <div class="min-w-0 w-full [container-type:inline-size] flex flex-col items-start gap-6 lg:gap-7">
+    <div class="min-w-0 w-full [container-type:inline-size] flex flex-col items-start gap-5 md:gap-6 lg:gap-7">
       <div class="w-full min-w-0 flex flex-col gap-2">
-        <div class="flex items-center gap-4">
+        <div class="flex items-center gap-3 md:gap-4">
           <div class="w-8 h-px bg-[var(--vbl-hotel-accent)] flex-shrink-0"></div>
           <span class="font-body text-[10px] xl:text-[11px] tracking-[1.5px] uppercase text-[var(--vbl-hotel-accent)] font-medium">
             <?php echo esc_html( $sobre_subtitle ); ?>
           </span>
         </div>
-        <h2 class="font-display text-[clamp(26px,7.2cqi,52px)] leading-[1.1] uppercase text-[#0d5257] mt-2 w-full max-w-full break-words [text-wrap:balance]">
+        <h2 class="font-display text-[clamp(22px,7.2cqi,52px)] leading-[1.1] uppercase text-[#0d5257] mt-2 w-full max-w-full break-words [text-wrap:balance]">
           <?php echo wp_kses_post( $sobre_title ); ?>
         </h2>
       </div>
       
       <!-- Conteúdo Indentado como no Design -->
-      <div class="lg:ml-8 xl:ml-12 flex flex-col items-start gap-6 lg:gap-7 w-full max-w-full">
-        <p class="font-body font-light text-[14px] lg:text-[15px] leading-[1.7] text-[#333333] max-w-[460px]">
+      <div class="md:ml-4 lg:ml-8 xl:ml-12 flex flex-col items-start gap-5 md:gap-6 lg:gap-7 w-full max-w-full">
+        <p class="font-body font-light text-[13px] md:text-[14px] lg:text-[15px] leading-[1.65] lg:leading-[1.7] text-[#333333] max-w-[460px]">
           <?php echo nl2br( esc_html( $sobre_desc ) ); ?>
         </p>
         
-        <div class="pt-2">
+        <div class="pt-1 lg:pt-2">
           <a href="<?php echo esc_url( $sobre_btn_url ); ?>" class="vbl-btn-microsite">
             <span><?php echo esc_html( $sobre_btn_label ); ?></span>
             <svg viewBox="0 0 12 12" fill="none">
@@ -230,11 +230,11 @@ if ( empty( $exp_img_right ) ) {
     
     <!-- Coluna Direita: Imagem -->
     <div class="min-w-0 relative flex justify-end">
-      <div class="relative w-full aspect-[4/3] lg:aspect-auto lg:h-[720px] max-w-[800px]">
+      <div class="relative w-full aspect-[4/3] md:aspect-[4/4.6] lg:aspect-auto lg:h-[680px] xl:h-[720px] max-w-[800px]">
         <img src="<?php echo esc_url( $sobre_img ); ?>" alt="<?php echo esc_attr( strip_tags( $sobre_title ) ); ?>" loading="lazy" decoding="async" class="w-full h-full object-cover">
         
         <!-- Decoration: Starfish SVG Overlay -->
-        <div class="absolute -bottom-16 -left-16 lg:-bottom-24 lg:-left-24 z-10 w-48 h-48 lg:w-64 lg:h-64 pointer-events-none text-[var(--vbl-hotel-accent)]">
+        <div class="absolute -bottom-10 -left-10 md:-bottom-14 md:-left-14 lg:-bottom-24 lg:-left-24 z-10 w-36 h-36 md:w-44 md:h-44 lg:w-64 lg:h-64 pointer-events-none text-[var(--vbl-hotel-accent)]">
           <?php vbl_render_tinted_svg( vbl_img( 'estrela.svg' ), 'block w-full h-full drop-shadow-sm', 'aspect-ratio: 253 / 280;' ); ?>
         </div>
       </div>

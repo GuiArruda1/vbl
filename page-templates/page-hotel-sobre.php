@@ -151,16 +151,16 @@ if ( empty( $instalacoes ) ) {
   <!-- ==========================================
        2. CONHEÇA O HOTEL (Apresentação da Unidade)
   =========================================== -->
-  <section id="conheca-o-hotel" class="w-full py-20 lg:py-28 xl:py-32 bg-white">
-    <div class="max-w-[1920px] mx-auto px-6 xl:px-[8.33%] grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 lg:gap-16 xl:gap-20 items-start">
+  <section id="conheca-o-hotel" class="w-full py-16 md:py-20 lg:py-28 xl:py-32 bg-white">
+    <div class="max-w-[1920px] mx-auto px-6 md:px-10 xl:px-[8.33%] grid grid-cols-1 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 md:gap-10 lg:gap-16 xl:gap-20 items-center md:items-start">
       
       <!-- Coluna Esquerda: Imagem com Concha Sobreposta -->
       <div class="min-w-0 relative flex justify-start">
-        <div class="relative w-full lg:max-w-[480px] aspect-[4/3] lg:aspect-[500/550] shadow-sm">
+        <div class="relative w-full lg:max-w-[480px] aspect-[4/3] md:aspect-[500/550] shadow-sm">
           <img src="<?php echo esc_url( $conheca_img ); ?>" alt="<?php echo esc_attr( strip_tags( $conheca_title ) ); ?>" class="w-full h-full object-cover">
           
           <!-- Concha Decorativa em Outline Ciano Sobreposta (Canto inferior direito) -->
-          <div class="absolute bottom-2 lg:bottom-4 -right-10 sm:-right-14 lg:-right-16 xl:-right-20 z-10 w-36 sm:w-44 lg:w-48 xl:w-56 pointer-events-none">
+          <div class="absolute bottom-2 lg:bottom-4 -right-8 md:-right-10 lg:-right-16 xl:-right-20 z-10 w-32 md:w-36 lg:w-48 xl:w-56 pointer-events-none">
             <?php vbl_render_tinted_svg( vbl_img( 'concha-cyan.svg' ), 'block w-full', 'aspect-ratio: 166 / 160;' ); ?>
           </div>
         </div>
@@ -178,12 +178,12 @@ if ( empty( $instalacoes ) ) {
         </div>
 
         <!-- Título Display -->
-        <h2 class="font-display text-[clamp(30px,9.4cqi,62px)] leading-[1.06] tracking-[1.5px] uppercase text-[#0d5257] mb-8 lg:mb-10 font-normal w-full max-w-full break-words">
+        <h2 class="font-display text-[clamp(24px,8.2cqi,60px)] leading-[1.08] tracking-[1.5px] uppercase text-[#0d5257] mb-6 md:mb-7 lg:mb-10 font-normal w-full max-w-full break-words [text-wrap:balance]">
           <?php echo wp_kses_post( $conheca_title ); ?>
         </h2>
 
         <!-- Parágrafos de Apresentação Indentados à Direita (como no design) -->
-        <div class="flex flex-col gap-5 max-w-[460px] xl:max-w-[490px] lg:ml-12 xl:ml-16 font-body font-light text-[13px] sm:text-[14px] xl:text-[15px] leading-[22px] xl:leading-[24px] text-[#4a4a4a]">
+        <div class="flex flex-col gap-5 max-w-[460px] xl:max-w-[490px] md:ml-4 lg:ml-12 xl:ml-16 font-body font-light text-[13px] sm:text-[14px] xl:text-[15px] leading-[22px] xl:leading-[24px] text-[#4a4a4a]">
           <p>
             <?php echo nl2br( esc_html( $conheca_p1 ) ); ?>
           </p>

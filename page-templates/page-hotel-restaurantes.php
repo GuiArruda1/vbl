@@ -76,11 +76,11 @@ if ( empty( $restaurantes_list ) || ! is_array( $restaurantes_list ) ) {
   <!-- ==========================================
        2. APRESENTAÇÃO DA GASTRONOMIA
   =========================================== -->
-  <section class="w-full py-20 lg:py-32 bg-white">
-    <div class="max-w-[1920px] mx-auto px-6 xl:px-[8.33%] grid grid-cols-1 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-12 lg:gap-16 xl:gap-20 items-center">
+  <section class="w-full py-16 md:py-20 lg:py-32 bg-white">
+    <div class="max-w-[1920px] mx-auto px-6 md:px-10 xl:px-[8.33%] grid grid-cols-1 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-10 md:gap-10 lg:gap-16 xl:gap-20 items-center">
       
       <!-- Coluna Esquerda: Textos -->
-      <div class="min-w-0 w-full [container-type:inline-size] flex flex-col items-start justify-center lg:pr-8 order-2 lg:order-1">
+      <div class="min-w-0 w-full [container-type:inline-size] flex flex-col items-start justify-center md:pr-2 lg:pr-8 order-2 md:order-1">
         
         <!-- Subtítulo com Traço Ciano -->
         <div class="flex items-center gap-4 mb-4">
@@ -91,12 +91,12 @@ if ( empty( $restaurantes_list ) || ! is_array( $restaurantes_list ) ) {
         </div>
 
         <!-- Título Display Serif -->
-        <h1 class="font-display text-[clamp(30px,9.4cqi,80px)] leading-[1.04] tracking-[1.5px] uppercase text-[#0d5257] mb-8 lg:mb-10 font-normal w-full max-w-full break-words">
+        <h1 class="font-display text-[clamp(24px,8.2cqi,68px)] leading-[1.06] tracking-[1.5px] uppercase text-[#0d5257] mb-6 lg:mb-10 font-normal w-full max-w-full break-words [text-wrap:balance]">
           <?php echo wp_kses_post( $apres_title ); ?>
         </h1>
 
         <!-- Parágrafos de Apresentação Indentados como no Design -->
-        <div class="flex flex-col gap-6 max-w-[480px] xl:max-w-[520px] lg:ml-12 xl:ml-16 font-body font-light text-[14px] lg:text-[15px] xl:text-[16px] leading-relaxed text-[#333333]">
+        <div class="flex flex-col gap-5 max-w-[480px] xl:max-w-[520px] md:ml-4 lg:ml-12 xl:ml-16 font-body font-light text-[13px] md:text-[14px] lg:text-[15px] xl:text-[16px] leading-relaxed text-[#333333]">
           <p>
             <?php echo nl2br( esc_html( $apres_p1 ) ); ?>
           </p>
@@ -110,8 +110,8 @@ if ( empty( $restaurantes_list ) || ! is_array( $restaurantes_list ) ) {
       </div>
 
       <!-- Coluna Direita: Fotografia Vertical do Restaurante -->
-      <div class="min-w-0 relative flex justify-center lg:justify-end order-1 lg:order-2">
-        <div class="relative w-full lg:max-w-[480px] aspect-[4/3] lg:aspect-[4/5] shadow-sm">
+      <div class="min-w-0 relative flex justify-center md:justify-end order-1 md:order-2">
+        <div class="relative w-full lg:max-w-[480px] aspect-[4/3] md:aspect-[4/5] shadow-sm">
           <img src="<?php echo esc_url( $apres_img ); ?>" alt="<?php echo esc_attr( strip_tags( $apres_title ) ); ?>" class="w-full h-full object-cover">
         </div>
       </div>

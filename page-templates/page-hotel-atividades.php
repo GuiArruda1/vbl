@@ -144,18 +144,18 @@ if ( empty( $tratamentos_list ) || ! is_array( $tratamentos_list ) ) {
   <!-- ==========================================
        2. APRESENTAÇÃO DAS ATIVIDADES
   =========================================== -->
-  <section class="w-full py-16 lg:py-24 bg-white">
-    <div class="max-w-[1920px] mx-auto px-6 xl:px-[8.33%] grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-14 xl:gap-18 items-center">
+  <section class="w-full py-16 md:py-20 lg:py-24 bg-white">
+    <div class="max-w-[1920px] mx-auto px-6 md:px-10 xl:px-[8.33%] grid grid-cols-1 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 md:gap-10 lg:gap-14 xl:gap-18 items-center">
       
       <!-- Coluna Esquerda: Fotografia (Apresentação Atividades) -->
       <div class="min-w-0 relative flex justify-start">
-        <div class="relative w-full lg:max-w-[560px] xl:max-w-[620px] aspect-[4/3] lg:aspect-square shadow-sm">
+        <div class="relative w-full lg:max-w-[560px] xl:max-w-[620px] aspect-[4/3] md:aspect-square shadow-sm">
           <img src="<?php echo esc_url( $apres_img ); ?>" alt="<?php echo esc_attr( strip_tags( $apres_title ) ); ?>" class="w-full h-full object-cover">
         </div>
       </div>
 
       <!-- Coluna Direita: Textos -->
-      <div class="min-w-0 w-full [container-type:inline-size] flex flex-col items-start justify-center lg:pl-6 xl:pl-8">
+      <div class="min-w-0 w-full [container-type:inline-size] flex flex-col items-start justify-center md:pl-2 lg:pl-6 xl:pl-8">
         
         <!-- Subtítulo com Traço Ciano -->
         <div class="flex items-center gap-4 mb-4">
@@ -166,12 +166,12 @@ if ( empty( $tratamentos_list ) || ! is_array( $tratamentos_list ) ) {
         </div>
 
         <!-- Título Display Serif -->
-        <h1 class="font-display text-[clamp(28px,7.8cqi,62px)] leading-[1.08] tracking-[1.5px] uppercase text-[#0d5257] mb-6 lg:mb-8 font-normal w-full max-w-full break-words">
+        <h1 class="font-display text-[clamp(24px,7.8cqi,62px)] leading-[1.08] tracking-[1.5px] uppercase text-[#0d5257] mb-6 lg:mb-8 font-normal w-full max-w-full break-words [text-wrap:balance]">
           <?php echo wp_kses_post( $apres_title ); ?>
         </h1>
 
         <!-- Parágrafos de Apresentação Indentados como no Design -->
-        <div class="flex flex-col gap-5 max-w-[480px] xl:max-w-[520px] lg:ml-10 xl:ml-14 font-body font-light text-[14px] lg:text-[15px] leading-[1.7] text-[#333333]">
+        <div class="flex flex-col gap-5 max-w-[480px] xl:max-w-[520px] md:ml-4 lg:ml-10 xl:ml-14 font-body font-light text-[13px] md:text-[14px] lg:text-[15px] leading-[1.7] text-[#333333]">
           <p>
             <?php echo nl2br( esc_html( $apres_p1 ) ); ?>
           </p>
