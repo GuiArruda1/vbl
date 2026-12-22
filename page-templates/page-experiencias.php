@@ -215,7 +215,7 @@ $arrow_right = vbl_img( 'arrow-right.svg' );
       <span id="vblExpSubtitleMob" class="font-body text-[11px] tracking-[1.1px] uppercase text-[#0d5257]"><?php echo esc_html( $exp_subtitle ); ?></span>
       <div class="w-8 h-px bg-[#BC945B]"></div>
     </div>
-    <h2 class="font-display text-[clamp(32px,8.5vw,48px)] leading-[clamp(36px,9vw,52px)] text-[#0d5257] uppercase"><?php echo esc_html( $exp_title ); ?></h2>
+    <h2 class="font-display text-[clamp(22px,6.4vw,46px)] leading-[1.08] text-[#0d5257] uppercase [text-wrap:balance]"><?php echo wp_kses_post( $vbl_format_two_line_title( $exp_title ) ); ?></h2>
     <p class="font-body font-light text-[13px] leading-[19px] text-black/80 max-w-[480px]"><?php echo esc_html( $exp_desc ); ?></p>
   </div>
 
@@ -262,7 +262,7 @@ $arrow_right = vbl_img( 'arrow-right.svg' );
       <span class="font-body text-[14px] tracking-[1.4px] uppercase text-[#0d5257]"><?php echo esc_html( $exp_subtitle ); ?></span>
       <div class="w-10 h-px bg-[#BC945B]"></div>
     </div>
-    <h2 class="font-display text-[clamp(64px,5.21vw,100px)] leading-[clamp(64px,5.21vw,100px)] text-[#0d5257] uppercase mt-[clamp(24px,1.77vw,34px)] w-[clamp(620px,48.44vw,930px)]"><?php echo esc_html( $exp_title ); ?></h2>
+    <h2 class="font-display text-[clamp(44px,4.8vw,96px)] leading-[1.04] text-[#0d5257] uppercase mt-[clamp(24px,1.77vw,34px)] w-full max-w-[min(90vw,1160px)] px-6 [text-wrap:balance]"><?php echo esc_html( $exp_title ); ?></h2>
     <p class="font-body font-light text-[16px] leading-[24px] mt-[clamp(16px,1.56vw,30px)] w-[clamp(420px,33.33vw,640px)]"><?php echo esc_html( $exp_desc ); ?></p>
   </div>
 
