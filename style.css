@@ -562,8 +562,7 @@ body.admin-bar .header-fixo {
    Prevents long uppercase words (e.g. EXPERIÊNCIAS, TRANQUILIDADE)
    from overflowing the viewport on mobile and small tablets across all pages.
    ======================================== */
-main .font-display,
-section .font-display {
+:where(main .font-display, section .font-display) {
   max-width: 100%;
   overflow-wrap: break-word;
   word-wrap: break-word;

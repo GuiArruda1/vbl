@@ -198,7 +198,7 @@ $arrow_right = vbl_img( 'arrow-right.svg' );
       </div>
       <!-- Conteúdo -->
       <div class="p-6 md:p-8 md:flex-1 flex flex-col justify-center gap-4">
-        <h3 id="vblExpTitleMob" class="font-display text-[clamp(24px,6.4vw,36px)] leading-[clamp(28px,7.2vw,40px)] text-[#0d5257] uppercase max-w-[10ch] [text-wrap:balance] transition-opacity duration-300">
+        <h3 id="vblExpTitleMob" class="font-display text-[clamp(24px,6.4vw,36px)] leading-[clamp(28px,7.2vw,40px)] text-[#0d5257] uppercase max-w-[7.1em] [text-wrap:balance] transition-opacity duration-300">
           <?php echo esc_html( $first_slide['title'] ); ?>
         </h3>
         <p id="vblExpTextMob" class="font-body font-light text-[13px] leading-[19px] text-black/80 transition-opacity duration-300">
@@ -254,7 +254,7 @@ $arrow_right = vbl_img( 'arrow-right.svg' );
         </div>
         <!-- Título + texto RIGHT -->
         <div class="flex-1 min-w-0 font-body">
-          <h3 id="vblExpTitle" class="font-display text-[clamp(36px,3.2vw,60px)] leading-[1.08] text-[#0d5257] uppercase max-w-[10ch] [text-wrap:balance] transition-opacity duration-300">
+          <h3 id="vblExpTitle" class="font-display text-[clamp(36px,3.2vw,60px)] leading-[1.08] text-[#0d5257] uppercase max-w-[7.1em] [text-wrap:balance] transition-opacity duration-300">
             <?php echo esc_html( $first_slide['title'] ); ?>
           </h3>
           <p id="vblExpText" class="font-body font-light text-[15px] xl:text-[16px] leading-[1.65] mt-[clamp(20px,2.08vw,36px)] ml-[clamp(32px,3.5vw,72px)] max-w-[480px] transition-opacity duration-300">
