@@ -34,7 +34,7 @@ $arvore_svg = $is_microsite ? vbl_img('hoteis/arvore-newsletter-porto-santo.svg'
 // Posicionamento e opacidade da árvore
 $tree_mobile_class   = $is_microsite ? '-right-[20%]' : '-left-[20%]';
 $tree_desktop_class  = $is_microsite ? 'right-0 xl:right-[2%]' : 'left-0 xl:left-[1%]';
-$tree_mobile_opacity = $is_microsite ? '0.20' : '0.45';
+$tree_mobile_opacity = $is_microsite ? '0.15' : '0.10';
 
 // Resolve o ID do hotel associado se estivermos num microsite
 $target_hotel_id = get_the_ID();
