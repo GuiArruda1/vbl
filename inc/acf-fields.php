@@ -1067,8 +1067,8 @@ function vbl_register_acf_fields() {
                 'ui'            => 1,
             ),
             array( 'key' => 'field_vbl_hativ_trat_tagline', 'label' => 'Tagline', 'name' => 'vbl_hativ_trat_tagline', 'type' => 'text', 'default_value' => 'TRATAMENTOS & SPA' ),
-            array( 'key' => 'field_vbl_hativ_trat_title', 'label' => 'Título Geral', 'name' => 'vbl_hativ_trat_title', 'type' => 'text', 'default_value' => 'TÍTULO PARA OS<br>PROGRAMAS' ),
-            array( 'key' => 'field_vbl_hativ_trat_desc', 'label' => 'Descrição Geral', 'name' => 'vbl_hativ_trat_desc', 'type' => 'textarea', 'rows' => 3, 'default_value' => 'Elementum mauris dolor vitae at porttitor. Consequat sapien facilisi platea viverra. Facilisi a viverra sollicitudin euismod.' ),
+            array( 'key' => 'field_vbl_hativ_trat_title', 'label' => 'Título Geral', 'name' => 'vbl_hativ_trat_title', 'type' => 'text', 'default_value' => '' ),
+            array( 'key' => 'field_vbl_hativ_trat_desc', 'label' => 'Descrição Geral', 'name' => 'vbl_hativ_trat_desc', 'type' => 'textarea', 'rows' => 3, 'default_value' => '' ),
             array(
                 'key'     => 'field_vbl_hativ_trat_notice',
                 'label'   => 'Slides de Tratamentos (PURUS SIT EU, etc.)',

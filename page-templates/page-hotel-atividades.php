@@ -100,32 +100,37 @@ $spa_video_embed = vbl_get_youtube_embed_url( $spa_video_url );
 
 // ACF Fields: Tratamentos & Programas
 $trat_tagline = vbl_field( 'vbl_hativ_trat_tagline', false, 'TRATAMENTOS & SPA' );
-$trat_title   = vbl_field( 'vbl_hativ_trat_title', false, 'TÍTULO PARA OS<br>PROGRAMAS' );
-$trat_desc    = vbl_field( 'vbl_hativ_trat_desc', false, 'Elementum mauris dolor vitae at porttitor. Consequat sapien facilisi platea viverra. Facilisi a viverra sollicitudin euismod.' );
+$trat_title   = vbl_field( 'vbl_hativ_trat_title', false, '' );
+$trat_desc    = vbl_field( 'vbl_hativ_trat_desc', false, '' );
+
+// Remove texto simulado (Lorem Ipsum) caso ainda exista gravado no ACF
+$vbl_is_lorem = function( $str ) {
+    if ( ! is_string( $str ) || '' === trim( $str ) ) {
+        return false;
+    }
+    return (bool) preg_match( '/\b(lorem ipsum|elementum mauris|consequat sapien|facilisi a viverra|aliquet dignissim|gravida turpis|rhoncus faucibus|purus sit eu)\b/i', $str );
+};
+if ( $vbl_is_lorem( $trat_desc ) ) {
+    $trat_desc = '';
+}
 
 $tratamentos_list = vbl_field( 'vbl_hativ_tratamentos_list', false, array() );
 if ( ! empty( $tratamentos_list ) && is_array( $tratamentos_list ) ) {
     foreach ( $tratamentos_list as &$t_item ) {
-        if ( is_array( $t_item ) && ! empty( $t_item['image'] ) ) {
-            $t_img_id = isset( $t_item['image_id'] ) ? (int) $t_item['image_id'] : null;
-            $t_item['image'] = function_exists( 'vbl_get_highres_image_url' ) ? vbl_get_highres_image_url( $t_item['image'], $t_img_id ) : $t_item['image'];
+        if ( is_array( $t_item ) ) {
+            if ( ! empty( $t_item['image'] ) ) {
+                $t_img_id = isset( $t_item['image_id'] ) ? (int) $t_item['image_id'] : null;
+                $t_item['image'] = function_exists( 'vbl_get_highres_image_url' ) ? vbl_get_highres_image_url( $t_item['image'], $t_img_id ) : $t_item['image'];
+            }
+            if ( ! empty( $t_item['description'] ) && $vbl_is_lorem( $t_item['description'] ) ) {
+                $t_item['description'] = '';
+            }
         }
     }
     unset( $t_item );
 }
-if ( empty( $tratamentos_list ) || ! is_array( $tratamentos_list ) ) {
-    $tratamentos_list = array(
-        array(
-            'title'       => 'PURUS SIT EU<br>RHONCUS FAUCIBUS',
-            'description' => 'Aliquet dignissim dui tortor massa morbi scelerisque mi tincidunt. Quam id morbi tincidunt turpis ut eget amet metus.' . "\n\n" . 'Gravida turpis posuere in mauris. Eget placerat pretium tempus pellentesque amet venenatis enim est. Sed id condimentum eget amet augue pretium et leo integer. Neque eu ut vulputate nisi sed.',
-            'image'       => vbl_img( 'hoteis/porto-santo-520x400.jpg' ),
-        ),
-        array(
-            'title'       => 'MASSAGEM DE ASSINATURA<br>VILA BALEIRA',
-            'description' => 'Técnica exclusiva desenvolvida para libertar tensões musculares, aliando óleos essenciais naturais à envolvência do clima calmo das ilhas.',
-            'image'       => vbl_img( 'hoteis/suites-680x400.jpg' ),
-        ),
-    );
+if ( ! is_array( $tratamentos_list ) ) {
+    $tratamentos_list = array();
 }
 ?>
 
@@ -463,13 +468,15 @@ if ( empty( $tratamentos_list ) || ! is_array( $tratamentos_list ) ) {
   <?php
   $show_trat_raw    = get_post_meta( get_the_ID(), 'vbl_hativ_show_tratamentos', true );
   $show_tratamentos = ( '' === $show_trat_raw ) ? true : (bool) $show_trat_raw;
-  if ( $show_tratamentos ) :
+  if ( $show_tratamentos && ( ! empty( $tratamentos_list ) || ! empty( $trat_title ) ) ) :
   ?>
   <section class="w-full py-16 lg:py-24 bg-white relative overflow-hidden">
     <div class="max-w-[1920px] mx-auto px-6 md:px-14 xl:px-[8.33%]">
       
       <!-- Cabeçalho Central -->
+      <?php if ( ! empty( $trat_tagline ) || ! empty( $trat_title ) || ! empty( $trat_desc ) ) : ?>
       <div class="text-center mb-12 lg:mb-14 flex flex-col items-center">
+        <?php if ( ! empty( $trat_tagline ) ) : ?>
         <div class="flex items-center justify-center gap-4 mb-3">
           <div class="w-10 h-px bg-[var(--vbl-hotel-accent)]"></div>
           <span class="font-body text-[11px] xl:text-[12px] tracking-[2.5px] uppercase text-[var(--vbl-hotel-accent)] font-medium">
@@ -477,10 +484,13 @@ if ( empty( $tratamentos_list ) || ! is_array( $tratamentos_list ) ) {
           </span>
           <div class="w-10 h-px bg-[var(--vbl-hotel-accent)]"></div>
         </div>
+        <?php endif; ?>
 
+        <?php if ( ! empty( $trat_title ) ) : ?>
         <h2 class="font-display text-[clamp(30px,4vw,56px)] leading-[1.06] tracking-[1.2px] uppercase text-[#0d5257] font-normal mb-4">
           <?php echo wp_kses_post( $trat_title ); ?>
         </h2>
+        <?php endif; ?>
 
         <?php if ( ! empty( $trat_desc ) ) : ?>
         <p class="font-body font-light text-[14px] lg:text-[15px] leading-[1.7] text-[#333333] max-w-[560px]">
@@ -488,6 +498,7 @@ if ( empty( $tratamentos_list ) || ! is_array( $tratamentos_list ) ) {
         </p>
         <?php endif; ?>
       </div>
+      <?php endif; ?>
 
       <!-- Slider de Tratamentos -->
       <?php $has_multiple_trat = is_array( $tratamentos_list ) && count( $tratamentos_list ) > 1; ?>
