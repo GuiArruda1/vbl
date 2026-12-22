@@ -150,11 +150,11 @@ $privacy_url  = function_exists( 'vbl_get_privacy_policy_url' ) ? vbl_get_privac
   <!-- ==========================================
        4. PLANTA & EQUIPAMENTOS
   =========================================== -->
-  <section class="w-full py-24 lg:py-36 bg-white">
-    <div class="max-w-[1920px] mx-auto px-6 xl:px-[8.33%] grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-12 lg:gap-16 xl:gap-20 items-start">
+  <section class="w-full py-20 lg:py-32 bg-white">
+    <div class="max-w-[1920px] mx-auto px-6 xl:px-[8.33%] grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-14 lg:gap-20 xl:gap-28 items-start lg:items-center">
       
       <!-- Lado Esquerdo: Textos + Botão Consultar Planta -->
-      <div class="min-w-0 w-full [container-type:inline-size] flex flex-col items-start justify-center">
+      <div class="min-w-0 w-full [container-type:inline-size] flex flex-col items-start justify-center lg:pr-6">
         
         <!-- Subtítulo com Traço Ciano -->
         <div class="flex items-center gap-4 mb-4">
@@ -165,14 +165,14 @@ $privacy_url  = function_exists( 'vbl_get_privacy_policy_url' ) ? vbl_get_privac
         </div>
 
         <!-- Título Display Serif -->
-        <h2 class="font-display text-[clamp(28px,9.6cqi,68px)] leading-[1.05] tracking-[1px] uppercase text-[#0d5257] mb-8 font-normal w-full max-w-full break-words">
+        <h2 class="font-display text-[clamp(26px,8.2cqi,58px)] leading-[1.08] tracking-[1px] uppercase text-[#0d5257] mb-6 lg:mb-8 font-normal w-full max-w-full break-words [text-wrap:balance]">
           <?php echo wp_kses_post( $planta_title ); ?>
         </h2>
 
         <!-- Bloco de Conteúdo Indentado -->
-        <div class="lg:ml-12 xl:ml-16 flex flex-col items-start">
+        <div class="lg:ml-10 xl:ml-14 flex flex-col items-start">
           <!-- Descrição -->
-          <p class="font-body font-light text-[14px] lg:text-[15px] xl:text-[16px] leading-relaxed text-[#333333] mb-10 max-w-[500px]">
+          <p class="font-body font-light text-[14px] lg:text-[15px] leading-[1.7] text-[#333333] mb-8 lg:mb-10 max-w-[480px]">
             <?php echo nl2br( esc_html( $planta_desc ) ); ?>
           </p>
 
@@ -190,7 +190,7 @@ $privacy_url  = function_exists( 'vbl_get_privacy_policy_url' ) ? vbl_get_privac
       </div>
 
       <!-- Lado Direito: Lista de 4 Equipamentos / Serviços com Ícone -->
-      <div class="min-w-0 flex flex-col gap-8 pt-4 lg:pt-8">
+      <div class="min-w-0 flex flex-col gap-7 lg:gap-8">
         <?php foreach ( $equipamentos_list as $eq_idx => $eq ) : 
             $eq_title = ! empty( $eq['title'] ) ? $eq['title'] : '';
             $eq_desc  = ! empty( $eq['description'] ) ? $eq['description'] : '';
@@ -230,10 +230,10 @@ $privacy_url  = function_exists( 'vbl_get_privacy_policy_url' ) ? vbl_get_privac
       <?php vbl_render_tinted_svg( vbl_img( 'estrela.svg' ), 'block w-full', 'aspect-ratio: 253 / 280;' ); ?>
     </div>
 
-    <div class="max-w-[1920px] mx-auto px-6 xl:px-[8.33%] grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 lg:gap-16 xl:gap-20 items-start relative z-10">
+    <div class="max-w-[1920px] mx-auto px-6 xl:px-[8.33%] grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-14 md:gap-16 lg:gap-20 xl:gap-28 2xl:gap-32 items-start lg:items-center relative z-10">
       
       <!-- Lado Esquerdo: Textos -->
-      <div class="min-w-0 w-full [container-type:inline-size] flex flex-col items-start justify-center">
+      <div class="min-w-0 w-full [container-type:inline-size] flex flex-col items-start justify-center lg:pr-6 xl:pr-8">
         <!-- Subtítulo -->
         <div class="flex items-center gap-4 mb-3">
           <div class="w-10 h-px bg-[var(--vbl-hotel-accent)] flex-shrink-0"></div>
@@ -243,12 +243,12 @@ $privacy_url  = function_exists( 'vbl_get_privacy_policy_url' ) ? vbl_get_privac
         </div>
 
         <!-- Título Display Serif -->
-        <h2 class="font-display text-[clamp(28px,9.6cqi,72px)] leading-[1.05] tracking-[1px] uppercase text-[#0d5257] mb-8 font-normal w-full max-w-full break-words">
+        <h2 class="font-display text-[clamp(26px,7.6cqi,56px)] leading-[1.08] tracking-[1px] uppercase text-[#0d5257] mb-6 lg:mb-8 font-normal w-full max-w-full break-words [text-wrap:balance]">
           <?php echo wp_kses_post( $orc_title ); ?>
         </h2>
 
         <!-- Parágrafos -->
-        <div class="flex flex-col gap-5 max-w-[440px] font-body font-light text-[13px] xl:text-[14px] leading-relaxed text-[#333333]">
+        <div class="flex flex-col gap-5 max-w-[440px] font-body font-light text-[14px] lg:text-[15px] leading-[1.7] text-[#333333]">
           <p><?php echo nl2br( esc_html( $orc_p1 ) ); ?></p>
           <?php if ( ! empty( $orc_p2 ) ) : ?>
             <p><?php echo nl2br( esc_html( $orc_p2 ) ); ?></p>
@@ -257,11 +257,11 @@ $privacy_url  = function_exists( 'vbl_get_privacy_policy_url' ) ? vbl_get_privac
       </div>
 
       <!-- Lado Direito: Formulário de Eventos -->
-      <div class="min-w-0 flex flex-col justify-center">
-        <form id="vblEventosForm" class="w-full flex flex-col gap-6">
+      <div class="min-w-0 flex flex-col justify-center lg:pl-4 xl:pl-8">
+        <form id="vblEventosForm" class="w-full flex flex-col gap-7 lg:gap-8">
           <input type="hidden" name="hotel" value="<?php echo esc_attr( $hotel_name ); ?>">
           
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
             <!-- Nome -->
             <div>
               <input type="text" name="nome" placeholder="<?php function_exists( 'vbl_attr_e' ) ? vbl_attr_e( 'NOME' ) : _e( 'NOME', 'vila-baleira' ); ?>" required class="w-full px-1 py-3 border-b border-black/30 bg-transparent text-[13px] tracking-[1.5px] uppercase outline-none focus:border-[var(--vbl-hotel-accent)] placeholder:text-black/60 transition-colors font-body">
@@ -273,7 +273,7 @@ $privacy_url  = function_exists( 'vbl_get_privacy_policy_url' ) ? vbl_get_privac
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
             <!-- Telefone -->
             <div>
               <input type="tel" name="telefone" placeholder="<?php function_exists( 'vbl_attr_e' ) ? vbl_attr_e( 'CONTACTO TELEFÓNICO' ) : _e( 'CONTACTO TELEFÓNICO', 'vila-baleira' ); ?>" required class="w-full px-1 py-3 border-b border-black/30 bg-transparent text-[13px] tracking-[1.5px] uppercase outline-none focus:border-[var(--vbl-hotel-accent)] placeholder:text-black/60 transition-colors font-body">
