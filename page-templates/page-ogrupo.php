@@ -327,10 +327,10 @@ $valor_3_text    = vbl_field( 'vbl_ogrupo_valor_3_text', false, 'At id suspendis
 $valor_3_text_dk = vbl_field( 'vbl_ogrupo_valor_3_text_desktop', false, 'At id suspendisse arcu auctor placerat enim vitae diam. Cras nisl euismod ut vel maecenas sollicitudin eu risus. Nunc pulvinar vivamus posuere auctor aliquam quam et.' );
 ?>
 
-<!-- ====== SUSTENTABILIDADE / VALORES — Mobile/Tablet ====== -->
-<section class="xl:hidden py-12">
+<!-- ====== SUSTENTABILIDADE / VALORES — Mobile (<768px) ====== -->
+<section class="md:hidden py-12">
   <!-- Título -->
-  <div class="px-6 md:px-10 mb-6">
+  <div class="px-6 mb-6">
     <div class="flex items-center gap-3 mb-3">
       <div class="w-8 h-px bg-[#BC945B]"></div>
       <span class="font-body text-[11px] tracking-[1.1px] uppercase text-[#0d5257]"><?php echo esc_html( $sust_subtitle ); ?></span>
@@ -340,7 +340,7 @@ $valor_3_text_dk = vbl_field( 'vbl_ogrupo_valor_3_text_desktop', false, 'At id s
   <!-- Imagem full-width -->
   <img src="<?php echo esc_url( $sust_img ); ?>" alt="Valores" class="w-full aspect-[800/400] object-cover">
   <!-- Valores como cards -->
-  <div class="px-6 md:px-10 pt-10 flex flex-col gap-7 md:gap-8">
+  <div class="px-6 pt-10 flex flex-col gap-7">
     <div class="flex items-start gap-4 text-left">
       <img src="<?php echo esc_url( $valor_1_icon ); ?>" alt="" class="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0">
       <div class="flex flex-col gap-2 min-w-0">
@@ -365,46 +365,46 @@ $valor_3_text_dk = vbl_field( 'vbl_ogrupo_valor_3_text_desktop', false, 'At id s
   </div>
 </section>
 
-<!-- ====== SUSTENTABILIDADE / VALORES — Desktop ====== -->
-<section class="hidden xl:block max-w-[1920px] mx-auto lg:px-[8.33%]">
-  <div class="py-[clamp(48px,5vw,96px)]">
+<!-- ====== SUSTENTABILIDADE / VALORES — Tablet & Desktop (>=768px) ====== -->
+<section class="hidden md:block max-w-[1920px] mx-auto px-10 lg:px-[8.33%]">
+  <div class="py-16 lg:py-[clamp(48px,5vw,96px)]">
     <!-- Título full width -->
-    <div class="flex flex-col gap-[clamp(14px,1.15vw,22px)] mb-[clamp(30px,3.65vw,70px)]">
+    <div class="flex flex-col gap-[clamp(12px,1.15vw,22px)] mb-10 lg:mb-[clamp(30px,3.65vw,70px)]">
       <div class="flex items-center gap-4">
         <div class="w-10 h-px bg-[#BC945B]"></div>
-        <span class="font-body text-[14px] tracking-[1.4px] uppercase text-[#0d5257]"><?php echo esc_html( $sust_subtitle ); ?></span>
+        <span class="font-body text-[12px] lg:text-[14px] tracking-[1.4px] uppercase text-[#0d5257]"><?php echo esc_html( $sust_subtitle ); ?></span>
       </div>
-      <h2 class="font-display text-[clamp(56px,5.21vw,100px)] leading-[clamp(56px,5.21vw,100px)] text-[#0d5257] uppercase" style="white-space:nowrap"><?php echo esc_html( $sust_title ); ?></h2>
+      <h2 class="font-display text-[clamp(32px,4.6vw,92px)] leading-[1.06] text-[#0d5257] uppercase break-words"><?php echo esc_html( $sust_title ); ?></h2>
     </div>
     <!-- Conteúdo: valores left + imagem right -->
-    <div class="flex">
-      <!-- Valores: left=80 (5%), w=560 (35%) -->
-      <div class="w-[35%] flex-shrink-0 ml-[clamp(40px,4.17vw,80px)] flex flex-col" style="gap:clamp(24px,2.5vw,48px)">
-        <div class="flex items-start" style="gap:clamp(10px,0.83vw,16px)">
-          <img src="<?php echo esc_url( $valor_1_icon ); ?>" alt="" class="flex-shrink-0" style="width:clamp(48px,3.33vw,64px);height:clamp(48px,3.33vw,64px)">
-          <div class="flex flex-col gap-[16px]">
-            <p class="font-body text-[16px] tracking-[1.6px] uppercase text-[#0d5257]"><?php echo esc_html( $valor_1_title ); ?></p>
-            <p class="font-body font-light text-[16px] leading-[24px]"><?php echo esc_html( $valor_1_text_dk ); ?></p>
+    <div class="flex items-start gap-8 lg:gap-12 xl:gap-[8%]">
+      <!-- Valores -->
+      <div class="w-[46%] lg:w-[40%] xl:w-[36%] flex-shrink-0 lg:ml-[clamp(20px,3.5vw,80px)] flex flex-col gap-6 lg:gap-8 xl:gap-[clamp(24px,2.5vw,48px)]">
+        <div class="flex items-start gap-3.5 lg:gap-4">
+          <img src="<?php echo esc_url( $valor_1_icon ); ?>" alt="" class="w-11 h-11 lg:w-12 lg:h-12 xl:w-16 xl:h-16 flex-shrink-0">
+          <div class="flex flex-col gap-2 lg:gap-3 xl:gap-4 min-w-0">
+            <p class="font-body text-[13px] lg:text-[14px] xl:text-[16px] tracking-[1.4px] uppercase text-[#0d5257]"><?php echo esc_html( $valor_1_title ); ?></p>
+            <p class="font-body font-light text-[13px] lg:text-[14px] xl:text-[16px] leading-[1.55]"><?php echo esc_html( $valor_1_text_dk ); ?></p>
           </div>
         </div>
-        <div class="flex items-start" style="gap:clamp(10px,0.83vw,16px)">
-          <img src="<?php echo esc_url( $valor_2_icon ); ?>" alt="" class="flex-shrink-0" style="width:clamp(48px,3.33vw,64px);height:clamp(48px,3.33vw,64px)">
-          <div class="flex flex-col gap-[16px]">
-            <p class="font-body text-[16px] tracking-[1.6px] uppercase text-[#0d5257]"><?php echo esc_html( $valor_2_title ); ?></p>
-            <p class="font-body font-light text-[16px] leading-[24px]"><?php echo esc_html( $valor_2_text_dk ); ?></p>
+        <div class="flex items-start gap-3.5 lg:gap-4">
+          <img src="<?php echo esc_url( $valor_2_icon ); ?>" alt="" class="w-11 h-11 lg:w-12 lg:h-12 xl:w-16 xl:h-16 flex-shrink-0">
+          <div class="flex flex-col gap-2 lg:gap-3 xl:gap-4 min-w-0">
+            <p class="font-body text-[13px] lg:text-[14px] xl:text-[16px] tracking-[1.4px] uppercase text-[#0d5257]"><?php echo esc_html( $valor_2_title ); ?></p>
+            <p class="font-body font-light text-[13px] lg:text-[14px] xl:text-[16px] leading-[1.55]"><?php echo esc_html( $valor_2_text_dk ); ?></p>
           </div>
         </div>
-        <div class="flex items-start" style="gap:clamp(10px,0.83vw,16px)">
-          <img src="<?php echo esc_url( $valor_3_icon ); ?>" alt="" class="flex-shrink-0" style="width:clamp(48px,3.33vw,64px);height:clamp(48px,3.33vw,64px)">
-          <div class="flex flex-col gap-[16px]">
-            <p class="font-body text-[16px] tracking-[1.6px] uppercase text-[#0d5257]"><?php echo esc_html( $valor_3_title ); ?></p>
-            <p class="font-body font-light text-[16px] leading-[24px]"><?php echo esc_html( $valor_3_text_dk ); ?></p>
+        <div class="flex items-start gap-3.5 lg:gap-4">
+          <img src="<?php echo esc_url( $valor_3_icon ); ?>" alt="" class="w-11 h-11 lg:w-12 lg:h-12 xl:w-16 xl:h-16 flex-shrink-0">
+          <div class="flex flex-col gap-2 lg:gap-3 xl:gap-4 min-w-0">
+            <p class="font-body text-[13px] lg:text-[14px] xl:text-[16px] tracking-[1.4px] uppercase text-[#0d5257]"><?php echo esc_html( $valor_3_title ); ?></p>
+            <p class="font-body font-light text-[13px] lg:text-[14px] xl:text-[16px] leading-[1.55]"><?php echo esc_html( $valor_3_text_dk ); ?></p>
           </div>
         </div>
       </div>
-      <!-- Imagem: right, w=50% -->
-      <div class="flex-1 self-start ml-[10%]">
-        <img src="<?php echo esc_url( $sust_img ); ?>" alt="Valores" class="w-full aspect-[800/400] object-cover">
+      <!-- Imagem: right -->
+      <div class="flex-1 min-w-0 self-start">
+        <img src="<?php echo esc_url( $sust_img ); ?>" alt="Valores" class="w-full aspect-[16/10] xl:aspect-[800/400] object-cover">
       </div>
     </div>
   </div>
