@@ -45,6 +45,36 @@ if ( function_exists( 'pll_current_language' ) ) {
 
 $exp_query = new WP_Query( $exp_query_args );
 
+// Formata títulos de experiências em exatamente 2 linhas equilibradas (PT & EN)
+$vbl_format_two_line_title = function( $raw_title ) {
+    $clean = trim( wp_strip_all_tags( (string) $raw_title ) );
+    if ( '' === $clean || false !== stripos( (string) $raw_title, '<br' ) ) {
+        return $raw_title;
+    }
+    $words = preg_split( '/\s+/', $clean );
+    $count = is_array( $words ) ? count( $words ) : 0;
+    if ( $count <= 1 ) {
+        return esc_html( $clean );
+    }
+    if ( 2 === $count ) {
+        return esc_html( $words[0] ) . '<br>' . esc_html( $words[1] );
+    }
+    $best_split = 1;
+    $best_diff  = PHP_INT_MAX;
+    for ( $i = 1; $i < $count; $i++ ) {
+        $l1   = implode( ' ', array_slice( $words, 0, $i ) );
+        $l2   = implode( ' ', array_slice( $words, $i ) );
+        $diff = abs( mb_strlen( $l1, 'UTF-8' ) - mb_strlen( $l2, 'UTF-8' ) );
+        if ( $diff < $best_diff ) {
+            $best_diff  = $diff;
+            $best_split = $i;
+        }
+    }
+    $line1 = implode( ' ', array_slice( $words, 0, $best_split ) );
+    $line2 = implode( ' ', array_slice( $words, $best_split ) );
+    return esc_html( $line1 ) . '<br>' . esc_html( $line2 );
+};
+
 if ( $exp_query->have_posts() ) {
     while ( $exp_query->have_posts() ) {
         $exp_query->the_post();
@@ -54,7 +84,7 @@ if ( $exp_query->have_posts() ) {
         
         $exp_posts[] = array(
             'id'       => $p_id,
-            'title'    => get_the_title(),
+            'title'    => $vbl_format_two_line_title( get_the_title() ),
             'subtitle' => vbl_field( 'vbl_exp_subtitle', $p_id, $exp_subtitle ),
             'text'     => get_the_excerpt(),
             'img'      => $img,
@@ -67,21 +97,21 @@ if ( $exp_query->have_posts() ) {
 if ( empty( $exp_posts ) ) {
     $exp_posts = array(
         array(
-            'title'    => 'RHONCUS FAUCIBUS EU PURUS SIT EU',
+            'title'    => $vbl_format_two_line_title( 'RHONCUS FAUCIBUS EU PURUS SIT EU' ),
             'subtitle' => $exp_subtitle,
             'text'     => 'Rhoncus faucibus eu purus quis vitae aliquam vitae. Nunc diam tempus accumsan nulla commodo sagittis. Quis amet velit cursus etiam ipsum semper augue. Quam consectetur sodales mattis id commodo urna. In non vitae amet enim. Ipsum vitae felis at purus nam nibh tincidunt.',
             'img'      => vbl_img( 'experiencias/carrossel-520x480.jpg' ),
             'link'     => '#',
         ),
         array(
-            'title'    => 'EXPERIÊNCIA THALASSO & BEM-ESTAR',
+            'title'    => $vbl_format_two_line_title( 'EXPERIÊNCIA THALASSO & BEM-ESTAR' ),
             'subtitle' => 'BEM-ESTAR & SPA',
             'text'     => 'Desfrute de tratamentos revigorantes de talassoterapia com água do mar aquecida e areia dourada do Porto Santo, proporcionando relaxamento profundo e benefícios comprovados para a sua saúde.',
             'img'      => vbl_img( 'experiencias/carrossel-520x480.jpg' ),
             'link'     => '#',
         ),
         array(
-            'title'    => 'PASSEIOS DE BARCO & ILHAS DESERTAS',
+            'title'    => $vbl_format_two_line_title( 'PASSEIOS DE BARCO & ILHAS DESERTAS' ),
             'subtitle' => 'DESPORTO & NATUREZA',
             'text'     => 'Explore a deslumbrante costa da ilha e as águas cristalinas do arquipélago, com rotas exclusivas para observação de cetáceos e mergulho em locais únicos de biodiversidade marinha.',
             'img'      => vbl_img( 'experiencias/carrossel-520x480.jpg' ),
@@ -197,9 +227,9 @@ $arrow_right = vbl_img( 'arrow-right.svg' );
         <img id="vblExpImgMob" src="<?php echo esc_url( $first_slide['img'] ); ?>" alt="Experiência" class="w-full aspect-[520/480] object-cover transition-opacity duration-300">
       </div>
       <!-- Conteúdo -->
-      <div class="p-6 md:p-8 md:flex-1 flex flex-col justify-center gap-4">
-        <h3 id="vblExpTitleMob" class="font-display text-[clamp(24px,6.4vw,36px)] leading-[clamp(28px,7.2vw,40px)] text-[#0d5257] uppercase max-w-[7.1em] [text-wrap:balance] transition-opacity duration-300">
-          <?php echo esc_html( $first_slide['title'] ); ?>
+      <div class="p-6 md:p-8 md:flex-1 min-w-0 [container-type:inline-size] flex flex-col justify-center gap-4">
+        <h3 id="vblExpTitleMob" class="font-display text-[clamp(20px,8.2cqi,34px)] leading-[1.12] text-[#0d5257] uppercase transition-opacity duration-300">
+          <?php echo wp_kses_post( $first_slide['title'] ); ?>
         </h3>
         <p id="vblExpTextMob" class="font-body font-light text-[13px] leading-[19px] text-black/80 transition-opacity duration-300">
           <?php echo esc_html( $first_slide['text'] ); ?>
@@ -253,9 +283,9 @@ $arrow_right = vbl_img( 'arrow-right.svg' );
           <img id="vblExpImg" src="<?php echo esc_url( $first_slide['img'] ); ?>" alt="Experiência" class="w-full aspect-[520/480] object-cover transition-opacity duration-300">
         </div>
         <!-- Título + texto RIGHT -->
-        <div class="flex-1 min-w-0 font-body">
-          <h3 id="vblExpTitle" class="font-display text-[clamp(36px,3.2vw,60px)] leading-[1.08] text-[#0d5257] uppercase max-w-[7.1em] [text-wrap:balance] transition-opacity duration-300">
-            <?php echo esc_html( $first_slide['title'] ); ?>
+        <div class="flex-1 min-w-0 [container-type:inline-size] font-body">
+          <h3 id="vblExpTitle" class="font-display text-[clamp(24px,8.2cqi,54px)] leading-[1.08] text-[#0d5257] uppercase transition-opacity duration-300">
+            <?php echo wp_kses_post( $first_slide['title'] ); ?>
           </h3>
           <p id="vblExpText" class="font-body font-light text-[15px] xl:text-[16px] leading-[1.65] mt-[clamp(20px,2.08vw,36px)] ml-[clamp(32px,3.5vw,72px)] max-w-[480px] transition-opacity duration-300">
             <?php echo esc_html( $first_slide['text'] ); ?>
