@@ -147,8 +147,9 @@ $arrow_left  = vbl_img( 'arrow-left.svg' );
 $arrow_right = vbl_img( 'arrow-right.svg' );
 ?>
 
-<!-- ====== MISSÃO (carrossel) — Mobile/Tablet ====== -->
-<section class="xl:hidden py-12 md:py-16 px-6 md:px-10 overflow-hidden">
+<!-- ====== MISSÃO (carrossel) — Mobile (<768px) ====== -->
+<?php $has_multiple_missao = is_array( $missao_slides ) && count( $missao_slides ) > 1; ?>
+<section class="md:hidden py-12 px-6 overflow-hidden">
   <div class="flex flex-col relative" id="missao-mobile-slides">
     <?php foreach ( $missao_slides as $i => $slide ) : 
       $active_class = $i === 0 ? 'opacity-100 relative z-10' : 'opacity-0 absolute top-0 left-0 w-full z-0 pointer-events-none';
@@ -162,66 +163,73 @@ $arrow_right = vbl_img( 'arrow-right.svg' );
         <!-- Gradient overlay -->
         <div class="absolute inset-0" style="background:linear-gradient(to top right, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.25) 40%, rgba(0,0,0,0) 70%)"></div>
         <!-- Título sobre a imagem -->
-        <div class="absolute left-6 md:left-10 bottom-6 md:bottom-10">
+        <div class="absolute left-6 bottom-6">
           <div class="flex items-center gap-3 mb-2">
             <div class="w-8 h-px bg-[#BC945B]"></div>
             <span class="font-body text-[11px] tracking-[1.1px] uppercase text-white/90"><?php echo esc_html( $slide['subtitle'] ); ?></span>
           </div>
-          <h2 class="font-display text-[clamp(48px,12.8vw,72px)] leading-[clamp(52px,13.3vw,76px)] text-white uppercase"><?php echo esc_html( $slide['title'] ); ?></h2>
+          <h2 class="font-display text-[clamp(40px,11.5vw,64px)] leading-[1.06] text-white uppercase"><?php echo esc_html( $slide['title'] ); ?></h2>
         </div>
       </div>
       <!-- Texto -->
-      <div class="pt-8 md:pt-10 pb-2">
-        <p class="font-body font-light text-[13px] leading-[19px] md:max-w-[500px] min-h-[60px]"><?php echo esc_html( $slide['text'] ); ?></p>
+      <div class="pt-8 pb-2">
+        <p class="font-body font-light text-[13px] leading-[19px] min-h-[60px]"><?php echo esc_html( $slide['text'] ); ?></p>
       </div>
     </div>
     <?php endforeach; ?>
     
+    <?php if ( $has_multiple_missao ) : ?>
     <!-- Setas Mobile -->
     <div class="flex gap-3 self-end relative z-20 pt-4">
-      <button class="vbl-arrow w-11 h-11 border-2 border-[#bc945b] flex items-center justify-center cursor-pointer hover:bg-[#bc945b] group transition-all" onclick="prevMissaoSlide()"><img src="<?php echo esc_url( $arrow_left ); ?>" alt="" class="w-5 h-5 transition-all group-hover:brightness-0 group-hover:invert"></button>
-      <button class="vbl-arrow w-11 h-11 border-2 border-[#bc945b] flex items-center justify-center cursor-pointer hover:bg-[#bc945b] group transition-all" onclick="nextMissaoSlide()"><img src="<?php echo esc_url( $arrow_right ); ?>" alt="" class="w-5 h-5 transition-all group-hover:brightness-0 group-hover:invert"></button>
+      <button class="vbl-arrow w-11 h-11 border-2 border-[#bc945b] flex items-center justify-center cursor-pointer hover:bg-[#bc945b] group transition-all" onclick="prevMissaoSlide()" aria-label="Anterior"><img src="<?php echo esc_url( $arrow_left ); ?>" alt="" class="w-5 h-5 transition-all group-hover:brightness-0 group-hover:invert"></button>
+      <button class="vbl-arrow w-11 h-11 border-2 border-[#bc945b] flex items-center justify-center cursor-pointer hover:bg-[#bc945b] group transition-all" onclick="nextMissaoSlide()" aria-label="Seguinte"><img src="<?php echo esc_url( $arrow_right ); ?>" alt="" class="w-5 h-5 transition-all group-hover:brightness-0 group-hover:invert"></button>
     </div>
+    <?php endif; ?>
   </div>
 </section>
 
-<!-- ====== MISSÃO (carrossel) — Desktop ====== -->
-<section class="hidden xl:block max-w-[1920px] mx-auto lg:px-[10%]">
-  <div class="py-[clamp(32px,3.33vw,64px)]">
-    <div class="relative" style="min-height:clamp(320px,25vw,480px)">
+<!-- ====== MISSÃO (carrossel) — Tablet & Desktop (>=768px) ====== -->
+<section class="hidden md:block max-w-[1920px] mx-auto px-6 md:px-10 lg:px-[8.33%] xl:px-[10%]">
+  <div class="py-12 lg:py-[clamp(36px,3.5vw,72px)]">
+    <div class="relative flex items-center gap-4 md:gap-6 lg:gap-8 xl:gap-12">
+      <?php if ( $has_multiple_missao ) : ?>
       <!-- Seta esquerda -->
-      <button class="vbl-arrow absolute left-0 w-16 h-16 border-2 border-[#bc945b] flex items-center justify-center z-20 cursor-pointer hover:bg-[#bc945b] group transition-all" onclick="prevMissaoSlide()" style="top:clamp(138px,10.83vw,208px)">
-        <img src="<?php echo esc_url( $arrow_left ); ?>" alt="" class="w-[27px] h-[27px] transition-all group-hover:brightness-0 group-hover:invert">
+      <button class="vbl-arrow w-11 h-11 lg:w-14 lg:h-14 xl:w-16 xl:h-16 border-2 border-[#bc945b] flex items-center justify-center z-20 cursor-pointer flex-shrink-0 hover:bg-[#bc945b] group transition-all" onclick="prevMissaoSlide()" aria-label="Anterior">
+        <img src="<?php echo esc_url( $arrow_left ); ?>" alt="" class="w-5 h-5 lg:w-6 lg:h-6 xl:w-[27px] xl:h-[27px] transition-all group-hover:brightness-0 group-hover:invert">
       </button>
+      <?php endif; ?>
       
       <!-- Slides Container -->
-      <div id="missao-desktop-slides" class="relative w-full h-full">
+      <div id="missao-desktop-slides" class="relative flex-1 min-w-0 grid">
         <?php foreach ( $missao_slides as $i => $slide ) : 
           $active_class = $i === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none';
         ?>
-        <div class="missao-slide absolute inset-0 transition-opacity duration-500 ease-in-out <?php echo $active_class; ?>">
-          <!-- Imagem -->
-          <?php if (!empty($slide['img'])): ?>
-          <img src="<?php echo esc_url( $slide['img'] ); ?>" alt="<?php echo esc_attr( $slide['title'] ); ?>" class="absolute top-0 right-[clamp(48px,6.67vw,128px)] object-cover" style="width:clamp(340px,27.08vw,520px);aspect-ratio:520/480">
-          <?php endif; ?>
-          <!-- Título -->
-          <div class="absolute" style="left:clamp(48px,6.67vw,128px);top:clamp(40px,3.13vw,60px)">
-            <div class="flex items-center gap-4">
-              <div class="w-10 h-px bg-[#BC945B]"></div>
-              <span class="font-body text-[14px] tracking-[1.4px] uppercase text-[#0d5257]"><?php echo esc_html( $slide['subtitle'] ); ?></span>
+        <div class="missao-slide col-start-1 row-start-1 grid grid-cols-[minmax(0,1fr)_minmax(0,0.88fr)] items-center gap-6 md:gap-8 lg:gap-12 xl:gap-16 transition-opacity duration-500 ease-in-out <?php echo $active_class; ?>">
+          <!-- Coluna Esquerda: Título + Texto -->
+          <div class="min-w-0 w-full [container-type:inline-size] flex flex-col items-start">
+            <div class="flex items-center gap-3 lg:gap-4">
+              <div class="w-8 lg:w-10 h-px bg-[#BC945B] flex-shrink-0"></div>
+              <span class="font-body text-[11px] lg:text-[13px] xl:text-[14px] tracking-[1.4px] uppercase text-[#0d5257]"><?php echo esc_html( $slide['subtitle'] ); ?></span>
             </div>
-            <h2 class="font-display text-[clamp(56px,5.21vw,100px)] leading-[clamp(56px,5.21vw,100px)] text-[#0d5257] uppercase mt-[clamp(14px,1.15vw,22px)]" style="white-space:nowrap"><?php echo esc_html( $slide['title'] ); ?></h2>
+            <h2 class="font-display text-[clamp(30px,10.5cqi,88px)] leading-[1.04] text-[#0d5257] uppercase mt-3 lg:mt-5 w-full max-w-full break-words"><?php echo esc_html( $slide['title'] ); ?></h2>
+            <p class="font-body font-light text-[13px] md:text-[14px] xl:text-[16px] leading-[1.6] mt-5 lg:mt-7 md:ml-6 lg:ml-10 xl:ml-16 max-w-[480px]"><?php echo esc_html( $slide['text'] ); ?></p>
           </div>
-          <!-- Texto -->
-          <p class="font-body absolute font-light text-[16px] leading-[24px]" style="left:clamp(100px,10.83vw,208px);top:clamp(162px,12.66vw,243px);width:clamp(360px,27.08vw,520px)"><?php echo esc_html( $slide['text'] ); ?></p>
+          <!-- Coluna Direita: Imagem -->
+          <div class="min-w-0 flex justify-end">
+            <?php if (!empty($slide['img'])): ?>
+            <img src="<?php echo esc_url( $slide['img'] ); ?>" alt="<?php echo esc_attr( $slide['title'] ); ?>" class="w-full max-w-[340px] lg:max-w-[440px] xl:max-w-[520px] aspect-[520/480] object-cover">
+            <?php endif; ?>
+          </div>
         </div>
         <?php endforeach; ?>
       </div>
 
+      <?php if ( $has_multiple_missao ) : ?>
       <!-- Seta direita -->
-      <button class="vbl-arrow absolute right-0 w-16 h-16 border-2 border-[#bc945b] flex items-center justify-center z-20 cursor-pointer hover:bg-[#bc945b] group transition-all" onclick="nextMissaoSlide()" style="top:clamp(138px,10.83vw,208px)">
-        <img src="<?php echo esc_url( $arrow_right ); ?>" alt="" class="w-[27px] h-[27px] transition-all group-hover:brightness-0 group-hover:invert">
+      <button class="vbl-arrow w-11 h-11 lg:w-14 lg:h-14 xl:w-16 xl:h-16 border-2 border-[#bc945b] flex items-center justify-center z-20 cursor-pointer flex-shrink-0 hover:bg-[#bc945b] group transition-all" onclick="nextMissaoSlide()" aria-label="Seguinte">
+        <img src="<?php echo esc_url( $arrow_right ); ?>" alt="" class="w-5 h-5 lg:w-6 lg:h-6 xl:w-[27px] xl:h-[27px] transition-all group-hover:brightness-0 group-hover:invert">
       </button>
+      <?php endif; ?>
     </div>
   </div>
 </section>
