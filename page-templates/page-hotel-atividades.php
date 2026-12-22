@@ -144,8 +144,8 @@ if ( empty( $tratamentos_list ) || ! is_array( $tratamentos_list ) ) {
   <!-- ==========================================
        2. APRESENTAÇÃO DAS ATIVIDADES
   =========================================== -->
-  <section class="w-full py-20 lg:py-32 bg-white">
-    <div class="max-w-[1920px] mx-auto px-6 xl:px-[8.33%] grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 lg:gap-16 xl:gap-20 items-center">
+  <section class="w-full py-16 lg:py-24 bg-white">
+    <div class="max-w-[1920px] mx-auto px-6 xl:px-[8.33%] grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-14 xl:gap-18 items-center">
       
       <!-- Coluna Esquerda: Fotografia (Apresentação Atividades) -->
       <div class="min-w-0 relative flex justify-start">
@@ -166,12 +166,12 @@ if ( empty( $tratamentos_list ) || ! is_array( $tratamentos_list ) ) {
         </div>
 
         <!-- Título Display Serif -->
-        <h1 class="font-display text-[clamp(30px,9.4cqi,80px)] leading-[1.04] tracking-[1.5px] uppercase text-[#0d5257] mb-8 lg:mb-10 font-normal w-full max-w-full break-words">
+        <h1 class="font-display text-[clamp(28px,7.8cqi,62px)] leading-[1.08] tracking-[1.5px] uppercase text-[#0d5257] mb-6 lg:mb-8 font-normal w-full max-w-full break-words">
           <?php echo wp_kses_post( $apres_title ); ?>
         </h1>
 
         <!-- Parágrafos de Apresentação Indentados como no Design -->
-        <div class="flex flex-col gap-6 max-w-[480px] xl:max-w-[520px] lg:ml-12 xl:ml-16 font-body font-light text-[14px] lg:text-[15px] xl:text-[16px] leading-relaxed text-[#333333]">
+        <div class="flex flex-col gap-5 max-w-[480px] xl:max-w-[520px] lg:ml-10 xl:ml-14 font-body font-light text-[14px] lg:text-[15px] leading-[1.7] text-[#333333]">
           <p>
             <?php echo nl2br( esc_html( $apres_p1 ) ); ?>
           </p>
@@ -195,7 +195,7 @@ if ( empty( $tratamentos_list ) || ! is_array( $tratamentos_list ) ) {
   $show_prog_semanal = vbl_field( 'vbl_hativ_show_programa', false, false );
   if ( ! empty( $show_prog_semanal ) ) : 
   ?>
-  <section class="w-full py-20 lg:py-32 bg-[var(--vbl-hotel-accent-light)] relative overflow-hidden">
+  <section class="w-full py-16 lg:py-24 bg-[var(--vbl-hotel-accent-light)] relative overflow-hidden">
     
     <!-- Cabeçalho Alinhado à Esquerda (Como no Design) -->
     <div class="max-w-[1920px] mx-auto px-6 xl:px-[8.33%]">
@@ -209,13 +209,13 @@ if ( empty( $tratamentos_list ) || ! is_array( $tratamentos_list ) ) {
       </div>
 
       <!-- Título Principal Display à Esquerda -->
-      <h2 class="font-display text-[44px] sm:text-[58px] lg:text-[72px] xl:text-[84px] leading-[1.02] tracking-[1.5px] uppercase text-[#0d5257] font-normal mb-6">
+      <h2 class="font-display text-[clamp(32px,4.2vw,62px)] leading-[1.06] tracking-[1.5px] uppercase text-[#0d5257] font-normal mb-5">
         <?php echo esc_html( $prog_title ); ?>
       </h2>
 
       <!-- Parágrafo Introdutório Indentado à Direita -->
       <?php if ( ! empty( $prog_text ) ) : ?>
-      <div class="lg:ml-12 xl:ml-16 max-w-[540px] xl:max-w-[580px] font-body font-light text-[14px] lg:text-[15px] xl:text-[16px] leading-relaxed text-[#333333]">
+      <div class="lg:ml-10 xl:ml-14 max-w-[540px] xl:max-w-[580px] font-body font-light text-[14px] lg:text-[15px] leading-[1.7] text-[#333333]">
         <p><?php echo nl2br( esc_html( $prog_text ) ); ?></p>
       </div>
       <?php endif; ?>
@@ -330,7 +330,7 @@ if ( empty( $tratamentos_list ) || ! is_array( $tratamentos_list ) ) {
   <!-- ==========================================
        4. CLUBES OU ESPAÇOS TEMÁTICOS (Slider Bipartido)
   =========================================== -->
-  <section class="w-full py-24 lg:py-36 bg-white overflow-hidden">
+  <section class="w-full py-16 lg:py-28 bg-white overflow-hidden">
     <div class="max-w-[1920px] mx-auto px-4 sm:px-8 xl:px-[5%] 2xl:px-[8.33%] relative">
       
       <div id="vblAnimSlider" class="relative px-0 md:px-14 lg:px-20 xl:px-24">
@@ -368,12 +368,12 @@ if ( empty( $tratamentos_list ) || ! is_array( $tratamentos_list ) ) {
               </div>
 
               <!-- Título Serif Display -->
-              <h2 class="font-display text-[clamp(28px,9.4cqi,78px)] leading-[1.04] tracking-[1.5px] uppercase text-[#0d5257] mb-6 lg:mb-10 font-normal w-full max-w-full break-words">
+              <h2 class="font-display text-[clamp(26px,7.8cqi,56px)] leading-[1.08] tracking-[1.5px] uppercase text-[#0d5257] mb-5 lg:mb-7 font-normal w-full max-w-full break-words">
                 <?php echo esc_html( $slide['title'] ); ?>
               </h2>
 
               <!-- Parágrafos de Texto Indentados à Direita como no Figma -->
-              <div class="md:ml-6 lg:ml-12 xl:ml-16 max-w-[460px] xl:max-w-[500px] flex flex-col gap-5 font-body font-light text-[13px] lg:text-[14px] xl:text-[15px] leading-relaxed text-[#4a4a4a]">
+              <div class="md:ml-6 lg:ml-10 xl:ml-14 max-w-[460px] xl:max-w-[500px] flex flex-col gap-4 font-body font-light text-[13px] lg:text-[14px] xl:text-[15px] leading-[1.7] text-[#4a4a4a]">
                 <?php echo nl2br( esc_html( $slide['description'] ) ); ?>
               </div>
 
@@ -409,34 +409,34 @@ if ( empty( $tratamentos_list ) || ! is_array( $tratamentos_list ) ) {
   <!-- ==========================================
        5. BANNER DE VÍDEO SPA
   =========================================== -->
-  <section id="vblSpaBanner" class="relative w-full h-[560px] md:h-[640px] lg:h-[720px] min-h-[560px] md:min-h-[640px] lg:min-h-[720px] overflow-hidden bg-black flex items-center justify-center">
+  <section id="vblSpaBanner" class="relative w-full h-[460px] sm:h-[520px] md:h-[580px] lg:h-[640px] min-h-[460px] sm:min-h-[520px] md:min-h-[580px] lg:min-h-[640px] overflow-hidden bg-black flex items-center justify-center">
     <!-- Imagem de Fundo -->
     <div class="absolute inset-0 z-0">
       <img src="<?php echo esc_url( $spa_bg ); ?>" alt="Spa & Bem-Estar" class="w-full h-full object-cover object-center filter brightness-[0.88]">
-      <div class="absolute inset-0 bg-black/15"></div>
+      <div class="absolute inset-0 bg-black/20"></div>
     </div>
 
     <!-- Conteúdo Centralizado / Layout com Play Button à Direita -->
-    <div class="relative z-10 max-w-[1920px] w-full mx-auto px-6 lg:px-12 xl:px-[8.33%] flex flex-col md:flex-row items-center justify-between gap-10 md:gap-0">
+    <div class="relative z-10 max-w-[1920px] w-full mx-auto px-6 md:px-10 lg:px-12 xl:px-[8.33%] flex flex-col md:flex-row items-center justify-between gap-8 md:gap-10 lg:gap-12">
       
       <!-- Lado Esquerdo: Tagline e Título (Alinhados ao Centro) -->
-      <div class="flex flex-col items-center text-center gap-2.5 sm:gap-3 w-full md:w-1/2">
-        <div class="flex items-center justify-center gap-4">
+      <div class="min-w-0 [container-type:inline-size] flex flex-col items-center text-center gap-4 sm:gap-5 w-full md:w-[58%] lg:w-[56%]">
+        <div class="flex items-center justify-center gap-3 sm:gap-4">
           <div class="w-8 sm:w-10 h-px bg-[var(--vbl-hotel-accent)] flex-shrink-0"></div>
           <span class="font-body text-[11px] sm:text-[12px] xl:text-[13px] tracking-[2px] uppercase text-white/95 font-light text-center drop-shadow-sm">
             <?php echo esc_html( $spa_tagline ); ?>
           </span>
           <div class="w-8 sm:w-10 h-px bg-[var(--vbl-hotel-accent)] flex-shrink-0"></div>
         </div>
-        <h2 class="font-display text-[44px] sm:text-[56px] md:text-[68px] lg:text-[80px] xl:text-[92px] uppercase tracking-[2px] text-white leading-[1.04] text-center [&_em]:italic [&_em]:font-normal" style="text-shadow: 0 2px 24px rgba(0,0,0,0.35);">
+        <h2 class="font-display text-[clamp(28px,6.8cqi,60px)] uppercase tracking-[1.5px] text-white leading-[1.1] text-center max-w-full break-words [&_em]:italic [&_em]:font-normal" style="text-shadow: 0 2px 24px rgba(0,0,0,0.35);">
           <?php echo wp_kses_post( $spa_title ); ?>
         </h2>
       </div>
 
       <!-- Lado Direito: Botão Play de Vídeo (Mesmo do design e página O Grupo) -->
       <?php if ( ! empty( $spa_video_url ) ) : ?>
-      <div class="flex items-center justify-center w-full md:w-1/2">
-        <button type="button" id="vblSpaVideoOpen" class="cursor-pointer opacity-90 hover:opacity-100 hover:scale-105 active:scale-95 transition-all duration-300 focus:outline-none w-[130px] sm:w-[150px] md:w-[170px] lg:w-[190px] xl:w-[200px] drop-shadow-[0_2px_16px_rgba(0,0,0,0.3)]" aria-label="Reproduzir Vídeo do Spa">
+      <div class="flex items-center justify-center w-full md:w-[42%] lg:w-[44%]">
+        <button type="button" id="vblSpaVideoOpen" class="cursor-pointer opacity-90 hover:opacity-100 hover:scale-105 active:scale-95 transition-all duration-300 focus:outline-none w-[110px] sm:w-[130px] md:w-[140px] lg:w-[160px] xl:w-[176px] drop-shadow-[0_2px_16px_rgba(0,0,0,0.3)]" aria-label="Reproduzir Vídeo do Spa">
           <svg class="w-full h-auto block" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect x="1.5" y="1.5" width="197" height="197" stroke="white" stroke-width="3"/>
             <path d="M69 60L131 100L69 140V60Z" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
@@ -456,11 +456,11 @@ if ( empty( $tratamentos_list ) || ! is_array( $tratamentos_list ) ) {
   $show_tratamentos = ( '' === $show_trat_raw ) ? true : (bool) $show_trat_raw;
   if ( $show_tratamentos ) :
   ?>
-  <section class="w-full py-20 lg:py-32 bg-white relative overflow-hidden">
+  <section class="w-full py-16 lg:py-24 bg-white relative overflow-hidden">
     <div class="max-w-[1920px] mx-auto px-6 md:px-14 xl:px-[8.33%]">
       
       <!-- Cabeçalho Central -->
-      <div class="text-center mb-16 flex flex-col items-center">
+      <div class="text-center mb-12 lg:mb-14 flex flex-col items-center">
         <div class="flex items-center justify-center gap-4 mb-3">
           <div class="w-10 h-px bg-[var(--vbl-hotel-accent)]"></div>
           <span class="font-body text-[11px] xl:text-[12px] tracking-[2.5px] uppercase text-[var(--vbl-hotel-accent)] font-medium">
@@ -469,12 +469,12 @@ if ( empty( $tratamentos_list ) || ! is_array( $tratamentos_list ) ) {
           <div class="w-10 h-px bg-[var(--vbl-hotel-accent)]"></div>
         </div>
 
-        <h2 class="font-display text-[42px] sm:text-[54px] lg:text-[68px] leading-[1.02] uppercase text-[#0d5257] font-normal mb-5">
+        <h2 class="font-display text-[clamp(30px,4vw,56px)] leading-[1.06] tracking-[1.2px] uppercase text-[#0d5257] font-normal mb-4">
           <?php echo wp_kses_post( $trat_title ); ?>
         </h2>
 
         <?php if ( ! empty( $trat_desc ) ) : ?>
-        <p class="font-body font-light text-[14px] lg:text-[15px] text-[#333333] max-w-[580px]">
+        <p class="font-body font-light text-[14px] lg:text-[15px] leading-[1.7] text-[#333333] max-w-[560px]">
           <?php echo nl2br( esc_html( $trat_desc ) ); ?>
         </p>
         <?php endif; ?>
@@ -512,11 +512,11 @@ if ( empty( $tratamentos_list ) || ! is_array( $tratamentos_list ) ) {
           <!-- Lado Direito: Textos + Seta Seguinte -->
           <div class="w-full md:w-[52%] min-w-0 [container-type:inline-size] relative flex items-center justify-between">
             <div class="w-full min-w-0 flex flex-col items-start md:pr-12 lg:pr-16">
-              <h3 class="font-display text-[clamp(26px,9.4cqi,48px)] leading-[1.06] uppercase text-[#0d5257] mb-5 lg:mb-6 w-full max-w-full break-words">
+              <h3 class="font-display text-[clamp(24px,7.5cqi,44px)] leading-[1.1] uppercase text-[#0d5257] mb-4 lg:mb-5 w-full max-w-full break-words">
                 <?php echo wp_kses_post( $trat['title'] ); ?>
               </h3>
 
-              <div class="flex flex-col gap-4 lg:gap-5 font-body font-light text-[13px] lg:text-[15px] xl:text-[16px] leading-relaxed text-[#333333] max-w-[480px] xl:max-w-[520px] md:ml-4 lg:ml-12 xl:ml-16">
+              <div class="flex flex-col gap-4 font-body font-light text-[13px] lg:text-[15px] leading-[1.7] text-[#333333] max-w-[480px] xl:max-w-[520px] md:ml-4 lg:ml-10 xl:ml-14">
                 <?php 
                 $paragraphs = explode( "\n\n", str_replace( "\r", '', $trat['description'] ) );
                 foreach ( $paragraphs as $p ) :
