@@ -557,7 +557,7 @@ $frase2_desc  = vbl_field( 'vbl_frase2_desc', false, '' );
   <section class="relative w-full bg-[#eee8e5] overflow-hidden hidden lg:block min-h-[420px] xl:min-h-[500px]" style="aspect-ratio: 1920/743;">
     <img src="<?php echo vbl_img( 'arvore.svg' ); ?>" alt="" class="absolute left-[-17.6%] top-[-4.3%] w-[35.2%] h-auto pointer-events-none">
     <p class="absolute left-[32.2%] top-[28.9%] font-display text-[clamp(42px,4.8vw,100px)] leading-[1.02] text-[#0d5257] uppercase" style="white-space:nowrap"><?php echo esc_html( $frase2_line1 ); ?></p>
-    <p class="absolute left-[25.8%] top-[44.5%] font-display text-[clamp(42px,4.8vw,100px)] leading-[1.02] text-[#0d5257] uppercase italic" style="white-space:nowrap"><?php echo esc_html( $frase2_line2 ); ?></p>
+    <p class="absolute left-1/2 -translate-x-1/2 top-[44.5%] font-display text-[clamp(42px,4.8vw,100px)] leading-[1.02] text-[#0d5257] uppercase italic text-center" style="white-space:nowrap"><?php echo esc_html( $frase2_line2 ); ?></p>
     <?php if ( ! empty( $frase2_desc ) ) : ?>
     <p class="font-body absolute left-[66%] top-[44%] xl:top-[46%] w-[26%] xl:w-[22%] max-w-[304px] text-[11px] xl:text-[12px] tracking-[1.2px] uppercase leading-[15px]"><?php echo esc_html( $frase2_desc ); ?></p>
     <?php endif; ?>
