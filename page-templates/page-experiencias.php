@@ -121,18 +121,18 @@ $arrow_right = vbl_img( 'arrow-right.svg' );
 <!-- ====== HERO: "MADEIRA E PORTO SANTO" — Desktop ====== -->
 <section class="hidden lg:block max-w-[1920px] mx-auto lg:px-[8.33%] pt-[80px]">
   <div class="pt-[clamp(32px,3.13vw,60px)] pb-[clamp(80px,7.29vw,140px)]">
-    <div class="relative flex">
+    <div class="relative flex items-start">
       <!-- Coluna esquerda: título + texto -->
-      <div class="flex-1 pt-[clamp(40px,4.17vw,80px)]">
+      <div class="flex-1 min-w-0 pr-8 pt-[clamp(40px,4.17vw,80px)]">
         <div class="flex items-center gap-4">
           <div class="w-10 h-px bg-[#BC945B]"></div>
           <span class="font-body text-[14px] tracking-[1.4px] uppercase text-[#0d5257]"><?php echo esc_html( $hero_subtitle ); ?></span>
         </div>
-        <h1 class="font-display text-[clamp(56px,5.21vw,100px)] leading-[clamp(56px,5.21vw,100px)] text-[#0d5257] uppercase mt-[24px]"><?php echo wp_kses_post( $hero_title ); ?></h1>
-        <div class="ml-[clamp(40px,4.17vw,80px)] mt-[clamp(20px,2.14vw,41px)] w-[clamp(400px,25vw,480px)]">
-          <p class="font-body font-light text-[16px] leading-[24px]"><?php echo esc_html( $hero_text_1 ); ?></p>
+        <h1 class="font-display text-[clamp(48px,5vw,96px)] leading-[1.04] text-[#0d5257] uppercase mt-[24px]"><?php echo wp_kses_post( $hero_title ); ?></h1>
+        <div class="ml-[clamp(24px,3.2vw,80px)] mt-[clamp(20px,2.14vw,41px)] w-full max-w-[300px] xl:max-w-[380px] 2xl:max-w-[460px]">
+          <p class="font-body font-light text-[14px] xl:text-[16px] leading-[1.6]"><?php echo esc_html( $hero_text_1 ); ?></p>
           <?php if ( ! empty( $hero_text_2 ) ) : ?>
-            <p class="font-body font-light text-[16px] leading-[24px] mt-[clamp(12px,1.04vw,20px)]"><?php echo esc_html( $hero_text_2 ); ?></p>
+            <p class="font-body font-light text-[14px] xl:text-[16px] leading-[1.6] mt-[clamp(12px,1.04vw,20px)]"><?php echo esc_html( $hero_text_2 ); ?></p>
           <?php endif; ?>
         </div>
       </div>
@@ -161,14 +161,18 @@ $arrow_right = vbl_img( 'arrow-right.svg' );
 
 <!-- ====== FRASE BANNER — Desktop ====== -->
 <section class="hidden lg:block w-full relative overflow-hidden">
-  <div class="relative min-h-[500px]" style="aspect-ratio:1920/787">
+  <div class="relative min-h-[460px] xl:min-h-[540px]" style="aspect-ratio:1920/787">
     <div class="absolute inset-0 overflow-hidden">
-      <img src="<?php echo esc_url( $frase_bg ); ?>" alt="" class="absolute left-0 top-0 w-full h-[183%] object-cover">
+      <img src="<?php echo esc_url( $frase_bg ); ?>" alt="" class="w-full h-full object-cover">
     </div>
     <div class="absolute inset-0 bg-[rgba(29,29,27,0.2)] mix-blend-multiply"></div>
-    <p class="absolute font-display text-[clamp(64px,4.21vw,100px)] leading-[clamp(64px,5.21vw,100px)] text-white uppercase" style="white-space:nowrap;left:calc(50% - clamp(427px,33.39vw,641px));top:calc(50% - clamp(101px,7.89vw,151.5px))"><?php echo esc_html( $frase_line_1 ); ?></p>
-    <p class="absolute font-display italic text-[clamp(64px,4.21vw,100px)] leading-[clamp(64px,5.21vw,100px)] text-white uppercase" style="white-space:nowrap;left:calc(50% - clamp(267px,20.89vw,401px));top:calc(50% - clamp(24px,1.85vw,35.5px))"><?php echo esc_html( $frase_line_2 ); ?></p>
-    <p class="absolute font-display text-[clamp(64px,4.21vw,100px)] leading-[clamp(64px,5.21vw,100px)] text-white uppercase" style="white-space:nowrap;left:calc(50% - clamp(397px,30.99vw,595px));top:calc(50% + clamp(54px,4.19vw,80.5px))"><?php echo esc_html( $frase_line_3 ); ?></p>
+    <div class="absolute inset-0 flex flex-col justify-center items-center px-8">
+      <div class="flex flex-col gap-[clamp(8px,0.9vw,16px)] max-w-[92%]">
+        <p class="font-display text-[clamp(38px,4.3vw,88px)] leading-[1.04] text-white uppercase self-start" style="text-shadow:0 2px 20px rgba(0,0,0,0.25)"><?php echo esc_html( $frase_line_1 ); ?></p>
+        <p class="font-display italic text-[clamp(38px,4.3vw,88px)] leading-[1.04] text-white uppercase self-center pl-[clamp(24px,4vw,80px)]" style="text-shadow:0 2px 20px rgba(0,0,0,0.25)"><?php echo esc_html( $frase_line_2 ); ?></p>
+        <p class="font-display text-[clamp(38px,4.3vw,88px)] leading-[1.04] text-white uppercase self-start pl-[clamp(12px,1.5vw,28px)]" style="text-shadow:0 2px 20px rgba(0,0,0,0.25)"><?php echo esc_html( $frase_line_3 ); ?></p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -194,7 +198,7 @@ $arrow_right = vbl_img( 'arrow-right.svg' );
       </div>
       <!-- Conteúdo -->
       <div class="p-6 md:p-8 md:flex-1 flex flex-col justify-center gap-4">
-        <h3 id="vblExpTitleMob" class="font-display text-[clamp(24px,6.4vw,36px)] leading-[clamp(28px,7.2vw,40px)] text-[#0d5257] uppercase transition-opacity duration-300">
+        <h3 id="vblExpTitleMob" class="font-display text-[clamp(24px,6.4vw,36px)] leading-[clamp(28px,7.2vw,40px)] text-[#0d5257] uppercase max-w-[10ch] [text-wrap:balance] transition-opacity duration-300">
           <?php echo esc_html( $first_slide['title'] ); ?>
         </h3>
         <p id="vblExpTextMob" class="font-body font-light text-[13px] leading-[19px] text-black/80 transition-opacity duration-300">
@@ -243,17 +247,17 @@ $arrow_right = vbl_img( 'arrow-right.svg' );
       </button>
 
       <!-- Conteúdo central -->
-      <div class="flex items-start mx-[clamp(48px,5.21vw,100px)]" style="gap:clamp(40px,5.21vw,100px)">
+      <div class="flex items-center mx-[clamp(48px,5.21vw,100px)]" style="gap:clamp(40px,5.21vw,100px)">
         <!-- Imagem LEFT -->
         <div class="w-[clamp(340px,27.08vw,520px)] flex-shrink-0 overflow-hidden">
           <img id="vblExpImg" src="<?php echo esc_url( $first_slide['img'] ); ?>" alt="Experiência" class="w-full aspect-[520/480] object-cover transition-opacity duration-300">
         </div>
         <!-- Título + texto RIGHT -->
-        <div class="flex-1 pt-[clamp(30px,3.13vw,60px)] font-body">
-          <h3 id="vblExpTitle" class="font-display text-[clamp(42px,3.33vw,64px)] leading-[clamp(44px,3.54vw,68px)] text-[#0d5257] uppercase transition-opacity duration-300">
+        <div class="flex-1 min-w-0 font-body">
+          <h3 id="vblExpTitle" class="font-display text-[clamp(36px,3.2vw,60px)] leading-[1.08] text-[#0d5257] uppercase max-w-[10ch] [text-wrap:balance] transition-opacity duration-300">
             <?php echo esc_html( $first_slide['title'] ); ?>
           </h3>
-          <p id="vblExpText" class="font-body font-light text-[16px] leading-[24px] mt-[clamp(20px,2.08vw,40px)] ml-[clamp(40px,4.17vw,80px)] max-w-[520px] transition-opacity duration-300">
+          <p id="vblExpText" class="font-body font-light text-[15px] xl:text-[16px] leading-[1.65] mt-[clamp(20px,2.08vw,36px)] ml-[clamp(32px,3.5vw,72px)] max-w-[480px] transition-opacity duration-300">
             <?php echo esc_html( $first_slide['text'] ); ?>
           </p>
         </div>
