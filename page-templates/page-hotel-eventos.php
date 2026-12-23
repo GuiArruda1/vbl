@@ -41,26 +41,29 @@ $planta_desc     = vbl_field( 'vbl_hevent_planta_desc', false, 'Consequat sapien
 $planta_url      = vbl_field( 'vbl_hevent_planta_url', false, '#' );
 $planta_btn      = vbl_field( 'vbl_hevent_planta_btn', false, 'CONSULTAR PLANTA' );
 
-$equipamentos_list = vbl_field( 'vbl_hevent_equip_list', false, array() );
-if ( empty( $equipamentos_list ) || ! is_array( $equipamentos_list ) ) {
-    $equipamentos_list = array(
-        array(
-            'title'       => 'CONSECTETUR AC VENENATIS EU EGESTAS',
-            'description' => 'Sistemas integrados de projeção de alta definição e ecrãs motorizados de grandes dimensões.',
-        ),
-        array(
-            'title'       => 'FERMENTUM TURPIS MALESUADA NEC',
-            'description' => 'Soluções completas de sonorização profissional, microfones sem fios e controlo acústico.',
-        ),
-        array(
-            'title'       => 'TINCIDUNT ADIPISCING AC PRAESENT',
-            'description' => 'Ambientes climatizados individualmente, iluminação regulável e acessos diretos para cargas.',
-        ),
-        array(
-            'title'       => 'PULVINAR SAGITTIS MALESUADA VELIT',
-            'description' => 'Serviço personalizado de catering, coffee-breaks exclusivos e banquetes com gastronomia regional.',
-        ),
-    );
+$has_saved_equip   = metadata_exists( 'post', get_the_ID(), 'vbl_hevent_equip_list' );
+$equipamentos_list = get_post_meta( get_the_ID(), 'vbl_hevent_equip_list', true );
+if ( ! $has_saved_equip || ! is_array( $equipamentos_list ) ) {
+    $equipamentos_list = function_exists( 'vbl_get_default_hotel_eventos_equip' )
+        ? vbl_get_default_hotel_eventos_equip()
+        : array(
+            array(
+                'title'       => 'CONSECTETUR AC VENENATIS EU EGESTAS',
+                'description' => 'Sistemas integrados de projeção de alta definição e ecrãs motorizados de grandes dimensões.',
+            ),
+            array(
+                'title'       => 'FERMENTUM TURPIS MALESUADA NEC',
+                'description' => 'Soluções completas de sonorização profissional, microfones sem fios e controlo acústico.',
+            ),
+            array(
+                'title'       => 'TINCIDUNT ADIPISCING AC PRAESENT',
+                'description' => 'Ambientes climatizados individualmente, iluminação regulável e acessos diretos para cargas.',
+            ),
+            array(
+                'title'       => 'PULVINAR SAGITTIS MALESUADA VELIT',
+                'description' => 'Serviço personalizado de catering, coffee-breaks exclusivos e banquetes com gastronomia regional.',
+            ),
+        );
 }
 
 // ACF Fields: Pedido de Orçamento

@@ -1204,16 +1204,11 @@ function vbl_register_acf_fields() {
             array( 'key' => 'field_vbl_hevent_planta_url', 'label' => 'Link ou PDF da Planta', 'name' => 'vbl_hevent_planta_url', 'type' => 'text', 'default_value' => '#' ),
             array( 'key' => 'field_vbl_hevent_planta_btn', 'label' => 'Texto do Botão', 'name' => 'vbl_hevent_planta_btn', 'type' => 'text', 'default_value' => 'CONSULTAR PLANTA' ),
             array(
-                'key'          => 'field_vbl_hevent_equip_list',
-                'label'        => 'Lista de Equipamentos / Serviços',
-                'name'         => 'vbl_hevent_equip_list',
-                'type'         => 'repeater',
-                'button_label' => 'Adicionar Equipamento',
-                'layout'       => 'row',
-                'sub_fields'   => array(
-                    array( 'key' => 'field_vbl_hequip_title', 'label' => 'Título do Serviço / Equipamento', 'name' => 'title', 'type' => 'text', 'required' => 1 ),
-                    array( 'key' => 'field_vbl_hequip_desc', 'label' => 'Descrição / Detalhe', 'name' => 'description', 'type' => 'textarea', 'rows' => 2 ),
-                ),
+                'key'     => 'field_vbl_hevent_equip_notice',
+                'label'   => 'Lista de Equipamentos / Serviços',
+                'name'    => '',
+                'type'    => 'message',
+                'message' => 'A gestão desta lista (títulos e descrições do lado direito) é feita na caixa nativa <strong>"🏛️ Equipamentos &amp; Serviços da Sala (Lista)"</strong> logo abaixo nesta página, com suporte para editar, adicionar, remover e reordenar por arrasto (sem necessidade de ACF Pro).',
             ),
 
             /* Tab: Pedido de Orçamento */
