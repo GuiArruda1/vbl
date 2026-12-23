@@ -515,7 +515,7 @@ $frase2_desc  = vbl_field( 'vbl_frase2_desc', false, '' );
       <div class="w-10 h-px bg-[#BC945B] flex-shrink-0"></div>
       <span class="font-body text-[12px] xl:text-[14px] tracking-[1.4px] uppercase text-[#0d5257]"><?php echo esc_html( $ilhas_subtitle ); ?></span>
     </div>
-    <div class="absolute right-[8.3%] top-[3.3%] max-w-[60%] text-right z-10">
+    <div class="absolute left-[8.3%] right-[8.3%] top-[3.3%] text-right z-10">
       <h2 class="font-display text-[clamp(44px,4.5vw,92px)] leading-[1.06] text-[#0d5257] uppercase break-words"><?php echo wp_kses_post( $ilhas_title ); ?></h2>
     </div>
     <img src="<?php echo vbl_img( 'estrela.svg' ); ?>" alt="" class="absolute left-[10.4%] top-[19.6%] w-[13.2%] h-auto pointer-events-none z-10">
