@@ -38,32 +38,22 @@ $frase_line3 = vbl_field( 'vbl_hevent_frase_line3', false, 'LACUS EGET UT SIT.' 
 $planta_subtitle = vbl_field( 'vbl_hevent_planta_subtitle', false, 'PLANTA & EQUIPAMENTOS' );
 $planta_title    = vbl_field( 'vbl_hevent_planta_title', false, 'SIT LACUS EGET<br>LOREM IPSUM' );
 $planta_desc     = vbl_field( 'vbl_hevent_planta_desc', false, 'Consequat sapien facilisi platea viverra. Facilisi a viverra sollicitudin euismod. Nisl ac ultricies augue ante tortor consequat quam porttitor. Lacus tempor venenatis hendrerit in. Elementum mauris dolor vitae at porttitor.' );
-$planta_url      = vbl_field( 'vbl_hevent_planta_url', false, '#' );
+$planta_url      = trim( (string) vbl_field( 'vbl_hevent_planta_url', false, '' ) );
 $planta_btn      = vbl_field( 'vbl_hevent_planta_btn', false, 'CONSULTAR PLANTA' );
 
-$has_saved_equip   = metadata_exists( 'post', get_the_ID(), 'vbl_hevent_equip_list' );
-$equipamentos_list = get_post_meta( get_the_ID(), 'vbl_hevent_equip_list', true );
-if ( ! $has_saved_equip || ! is_array( $equipamentos_list ) ) {
-    $equipamentos_list = function_exists( 'vbl_get_default_hotel_eventos_equip' )
-        ? vbl_get_default_hotel_eventos_equip()
-        : array(
-            array(
-                'title'       => 'CONSECTETUR AC VENENATIS EU EGESTAS',
-                'description' => 'Sistemas integrados de projeção de alta definição e ecrãs motorizados de grandes dimensões.',
-            ),
-            array(
-                'title'       => 'FERMENTUM TURPIS MALESUADA NEC',
-                'description' => 'Soluções completas de sonorização profissional, microfones sem fios e controlo acústico.',
-            ),
-            array(
-                'title'       => 'TINCIDUNT ADIPISCING AC PRAESENT',
-                'description' => 'Ambientes climatizados individualmente, iluminação regulável e acessos diretos para cargas.',
-            ),
-            array(
-                'title'       => 'PULVINAR SAGITTIS MALESUADA VELIT',
-                'description' => 'Serviço personalizado de catering, coffee-breaks exclusivos e banquetes com gastronomia regional.',
-            ),
-        );
+$raw_equip_list    = get_post_meta( get_the_ID(), 'vbl_hevent_equip_list', true );
+$equipamentos_list = array();
+if ( is_array( $raw_equip_list ) ) {
+    foreach ( $raw_equip_list as $eq ) {
+        $eq_title = isset( $eq['title'] ) ? trim( (string) $eq['title'] ) : '';
+        $eq_desc  = isset( $eq['description'] ) ? trim( (string) $eq['description'] ) : '';
+        if ( '' !== $eq_title || '' !== $eq_desc ) {
+            $equipamentos_list[] = array(
+                'title'       => $eq_title,
+                'description' => $eq_desc,
+            );
+        }
+    }
 }
 
 // ACF Fields: Pedido de Orçamento
@@ -153,11 +143,12 @@ $privacy_url  = function_exists( 'vbl_get_privacy_policy_url' ) ? vbl_get_privac
   <!-- ==========================================
        4. PLANTA & EQUIPAMENTOS
   =========================================== -->
+  <?php $has_equip_items = ! empty( $equipamentos_list ); ?>
   <section class="w-full py-20 lg:py-32 bg-white">
-    <div class="max-w-[1920px] mx-auto px-6 xl:px-[8.33%] grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-14 lg:gap-20 xl:gap-28 items-start lg:items-center">
+    <div class="max-w-[1920px] mx-auto px-6 xl:px-[8.33%] <?php echo $has_equip_items ? 'grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-14 lg:gap-20 xl:gap-28 items-start lg:items-center' : 'flex flex-col items-start'; ?>">
       
       <!-- Lado Esquerdo: Textos + Botão Consultar Planta -->
-      <div class="min-w-0 w-full [container-type:inline-size] flex flex-col items-start justify-center lg:pr-6">
+      <div class="min-w-0 w-full <?php echo $has_equip_items ? '' : 'max-w-[760px]'; ?> [container-type:inline-size] flex flex-col items-start justify-center lg:pr-6">
         
         <!-- Subtítulo com Traço Ciano -->
         <div class="flex items-center gap-4 mb-4">
@@ -180,7 +171,7 @@ $privacy_url  = function_exists( 'vbl_get_privacy_policy_url' ) ? vbl_get_privac
           </p>
 
           <!-- Botão Consultar Planta -->
-          <?php if ( ! empty( $planta_url ) ) : ?>
+          <?php if ( '' !== $planta_url ) : ?>
           <a href="<?php echo esc_url( $planta_url ); ?>" target="_blank" rel="noopener" class="vbl-btn-microsite">
             <span><?php echo esc_html( $planta_btn ); ?></span>
             <svg viewBox="0 0 12 12" fill="none">
@@ -192,12 +183,13 @@ $privacy_url  = function_exists( 'vbl_get_privacy_policy_url' ) ? vbl_get_privac
 
       </div>
 
-      <!-- Lado Direito: Lista de 4 Equipamentos / Serviços com Ícone -->
+      <?php if ( $has_equip_items ) : ?>
+      <!-- Lado Direito: Lista de Equipamentos / Serviços com Ícone -->
       <div class="min-w-0 flex flex-col gap-7 lg:gap-8">
         <?php foreach ( $equipamentos_list as $eq_idx => $eq ) : 
             $eq_title = ! empty( $eq['title'] ) ? $eq['title'] : '';
             $eq_desc  = ! empty( $eq['description'] ) ? $eq['description'] : '';
-            if ( empty( $eq_title ) ) continue;
+            if ( '' === $eq_title && '' === $eq_desc ) continue;
         ?>
         <div class="flex items-start gap-5">
           <!-- Ícone Geométrico Elegante Ciano -->
@@ -208,10 +200,12 @@ $privacy_url  = function_exists( 'vbl_get_privacy_policy_url' ) ? vbl_get_privac
           </div>
 
           <div class="flex flex-col gap-1.5">
+            <?php if ( '' !== $eq_title ) : ?>
             <h3 class="font-body font-medium text-[13px] xl:text-[14px] uppercase tracking-[1.5px] text-[#0d5257]">
               <?php echo esc_html( $eq_title ); ?>
             </h3>
-            <?php if ( ! empty( $eq_desc ) ) : ?>
+            <?php endif; ?>
+            <?php if ( '' !== $eq_desc ) : ?>
             <p class="font-body font-light text-[13px] leading-relaxed text-[#333333]/80 max-w-[480px]">
               <?php echo esc_html( $eq_desc ); ?>
             </p>
@@ -220,6 +214,7 @@ $privacy_url  = function_exists( 'vbl_get_privacy_policy_url' ) ? vbl_get_privac
         </div>
         <?php endforeach; ?>
       </div>
+      <?php endif; ?>
 
     </div>
   </section>

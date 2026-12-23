@@ -50,27 +50,10 @@ function vbl_hotel_eventos_admin_scripts( $hook ) {
 add_action( 'admin_enqueue_scripts', 'vbl_hotel_eventos_admin_scripts' );
 
 /**
- * 3. Valores padrão iniciais (mostrados no admin quando ainda não foi gravada lista personalizada)
+ * 3. Valores padrão iniciais (vazio por defeito — sem Lorem Ipsum simulado)
  */
 function vbl_get_default_hotel_eventos_equip() {
-    return array(
-        array(
-            'title'       => 'CONSECTETUR AC VENENATIS EU EGESTAS',
-            'description' => 'Sistemas integrados de projeção de alta definição e ecrãs motorizados de grandes dimensões.',
-        ),
-        array(
-            'title'       => 'FERMENTUM TURPIS MALESUADA NEC',
-            'description' => 'Soluções completas de sonorização profissional, microfones sem fios e controlo acústico.',
-        ),
-        array(
-            'title'       => 'TINCIDUNT ADIPISCING AC PRAESENT',
-            'description' => 'Ambientes climatizados individualmente, iluminação regulável e acessos diretos para cargas.',
-        ),
-        array(
-            'title'       => 'PULVINAR SAGITTIS MALESUADA VELIT',
-            'description' => 'Serviço personalizado de catering, coffee-breaks exclusivos e banquetes com gastronomia regional.',
-        ),
-    );
+    return array();
 }
 
 /**
@@ -80,14 +63,8 @@ function vbl_render_hotel_eventos_metabox( $post ) {
     wp_nonce_field( 'vbl_save_hotel_eventos_data', 'vbl_hotel_eventos_meta_nonce' );
 
     $post_id     = $post->ID;
-    $has_saved   = metadata_exists( 'post', $post_id, 'vbl_hevent_equip_list' );
     $saved_items = get_post_meta( $post_id, 'vbl_hevent_equip_list', true );
-
-    if ( $has_saved && is_array( $saved_items ) ) {
-        $items = $saved_items;
-    } else {
-        $items = vbl_get_default_hotel_eventos_equip();
-    }
+    $items       = is_array( $saved_items ) ? $saved_items : array();
     ?>
     <style>
         .vbl-hequip-alert {

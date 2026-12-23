@@ -269,7 +269,7 @@ function vbl_render_hotel_restaurantes_metabox( $post ) {
                 $image_id   = isset( $item['image_id'] ) ? $item['image_id'] : '';
                 $thumb      = isset( $item['thumb'] ) ? $item['thumb'] : '';
                 $thumb_id   = isset( $item['thumb_id'] ) ? $item['thumb_id'] : '';
-                $menu_url   = isset( $item['menu_url'] ) ? $item['menu_url'] : '#';
+                $menu_url   = isset( $item['menu_url'] ) ? $item['menu_url'] : '';
                 $menu_label = isset( $item['menu_label'] ) ? $item['menu_label'] : 'CONSULTAR MENU';
             ?>
             <div class="vbl-rest-row" data-index="<?php echo esc_attr( $index ); ?>">
@@ -296,7 +296,7 @@ function vbl_render_hotel_restaurantes_metabox( $post ) {
                     <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 12px;">
                         <div>
                             <label>Link do Menu / Carta (URL ou ficheiro PDF):</label>
-                            <input type="text" name="vbl_hrest_list[<?php echo esc_attr( $index ); ?>][menu_url]" value="<?php echo esc_attr( $menu_url ); ?>" placeholder="Ex: https://.../menu.pdf ou #" />
+                            <input type="text" name="vbl_hrest_list[<?php echo esc_attr( $index ); ?>][menu_url]" value="<?php echo esc_attr( $menu_url ); ?>" placeholder="Ex: https://.../menu.pdf (deixar vazio para ocultar botão)" />
                         </div>
                         <div>
                             <label>Texto do Botão:</label>
@@ -376,7 +376,7 @@ function vbl_render_hotel_restaurantes_metabox( $post ) {
             <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 12px;">
                 <div>
                     <label>Link do Menu / Carta (URL ou ficheiro PDF):</label>
-                    <input type="text" name="vbl_hrest_list[{{INDEX}}][menu_url]" value="#" placeholder="Ex: https://.../menu.pdf ou #" />
+                    <input type="text" name="vbl_hrest_list[{{INDEX}}][menu_url]" value="" placeholder="Ex: https://.../menu.pdf (deixar vazio para ocultar botão)" />
                 </div>
                 <div>
                     <label>Texto do Botão:</label>

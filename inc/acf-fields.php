@@ -1208,7 +1208,7 @@ function vbl_register_acf_fields() {
                 'label'   => 'Lista de Equipamentos / Serviços',
                 'name'    => '',
                 'type'    => 'message',
-                'message' => 'A gestão desta lista (títulos e descrições do lado direito) é feita na caixa nativa <strong>"🏛️ Equipamentos &amp; Serviços da Sala (Lista)"</strong> logo abaixo nesta página, com suporte para editar, adicionar, remover e reordenar por arrasto (sem necessidade de ACF Pro).',
+                'message' => 'A gestão desta lista (títulos e descrições do lado direito) é feita na caixa nativa <strong>"🏛️ Equipamentos &amp; Serviços da Sala (Lista)"</strong> logo abaixo nesta página, com suporte para editar, adicionar, remover e reordenar por arrasto (sem necessidade de ACF Pro).<br><a href="#vbl_hotel_eventos_equip_metabox" class="button button-secondary" style="margin-top:8px;">Ir para Equipamentos &amp; Serviços da Sala ↓</a>',
             ),
 
             /* Tab: Pedido de Orçamento */

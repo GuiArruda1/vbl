@@ -45,7 +45,7 @@ if ( empty( $restaurantes_list ) || ! is_array( $restaurantes_list ) ) {
             'description' => 'Consequat sapien facilisi platea viverra. Facilisi a viverra sollicitudin euismod. Nisl ac ultricies augue ante tortor consequat quam porttitor.' . "\n\n" . 'Sabores autênticos da gastronomia regional e internacional preparados diariamente com ingredientes frescos selecionados.',
             'image'       => vbl_img( 'hoteis/suites-680x400.jpg' ),
             'thumb'       => vbl_img( 'hoteis/porto-santo-520x400.jpg' ),
-            'menu_url'    => '#',
+            'menu_url'    => '',
             'menu_label'  => 'CONSULTAR MENU',
         ),
         array(
@@ -54,7 +54,7 @@ if ( empty( $restaurantes_list ) || ! is_array( $restaurantes_list ) ) {
             'description' => 'Aliquet dignissim dui tortor massa morbi scelerisque mi tincidunt. Quam id morbi tincidunt turpis ut eget amet metus.' . "\n\n" . 'Desfrute de bebidas refrescantes e refeições ligeiras com uma vista deslumbrante sobre a praia e o oceano.',
             'image'       => vbl_img( 'hoteis/funchal-680x400.jpg' ),
             'thumb'       => vbl_img( 'hoteis/village-680x400.jpg' ),
-            'menu_url'    => '#',
+            'menu_url'    => '',
             'menu_label'  => 'CONSULTAR CARTA',
         ),
     );
@@ -149,7 +149,7 @@ if ( empty( $restaurantes_list ) || ! is_array( $restaurantes_list ) ) {
         <?php foreach ( $restaurantes_list as $index => $item ) : 
             $is_act     = ( $index === 0 );
             $sub_label  = ! empty( $item['subtitle'] ) ? $item['subtitle'] : $rest_subtitle;
-            $btn_url    = ! empty( $item['menu_url'] ) ? $item['menu_url'] : '#';
+            $btn_url    = isset( $item['menu_url'] ) ? trim( (string) $item['menu_url'] ) : '';
             $btn_label  = ! empty( $item['menu_label'] ) ? $item['menu_label'] : 'CONSULTAR MENU';
             $thumb_img = ! empty( $item['thumb'] ) ? $item['thumb'] : '';
             $thumb_id  = ! empty( $item['thumb_id'] ) ? (int) $item['thumb_id'] : 0;
@@ -212,7 +212,7 @@ if ( empty( $restaurantes_list ) || ! is_array( $restaurantes_list ) ) {
               <?php endif; ?>
 
               <!-- Botão Consultar Menu -->
-              <?php if ( ! empty( $btn_url ) ) : ?>
+              <?php if ( '' !== $btn_url && '#' !== $btn_url ) : ?>
               <a href="<?php echo esc_url( $btn_url ); ?>" target="_blank" rel="noopener" class="vbl-btn-microsite group/btn">
                 <span><?php echo esc_html( $btn_label ); ?></span>
                 <svg viewBox="0 0 12 12" fill="none">
