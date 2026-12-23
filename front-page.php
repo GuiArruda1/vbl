@@ -11,7 +11,10 @@ get_header();
 // ACF fields with Customizer fallback
 $banner_subtitle = vbl_field( 'vbl_banner_subtitle', false, 'The essence of hospitality' );
 $banner_line1    = vbl_field( 'vbl_banner_line1', false, 'Lorem UT & Ipsum SIT' );
-$banner_line2    = vbl_field( 'vbl_banner_line2', false, 'Hotel holding' );
+$banner_line2    = vbl_field( 'vbl_banner_line2', false, '' );
+if ( 0 === strcasecmp( trim( (string) $banner_line2 ), 'Hotel holding' ) ) {
+    $banner_line2 = '';
+}
 $banner_img      = vbl_field( 'vbl_banner_image', false, vbl_img( 'banner-principal.jpg' ) );
 $sobre_subtitle  = vbl_field( 'vbl_sobre_subtitle', false, 'Descubra o nosso grupo' );
 $sobre_title     = vbl_field( 'vbl_sobre_title', false, 'Vila baleira<br>Hotel holding' );
@@ -134,7 +137,7 @@ $frase2_desc  = vbl_field( 'vbl_frase2_desc', false, '' );
         <span class="font-body text-[12px] xl:text-[14px] tracking-[1.4px] uppercase text-[#eee8e5] font-normal"><?php echo esc_html( $banner_subtitle ); ?></span>
         <div class="w-10 h-px bg-[#eee8e5] hidden lg:block"></div>
       </div>
-		<h1 class="font-display text-white text-[28px] leading-[34px] md:text-[48px] md:leading-[54px] lg:text-[64px] lg:leading-[70px] xl:text-[clamp(72px,5.42vw,104px)] xl:leading-[clamp(72px,5.42vw,104px)] uppercase text-center" style="text-shadow:0 4px 20px rgba(0,0,0,0.45),0 1px 6px rgba(0,0,0,0.3)"><span class="text-[#EEE8E5]"><?php echo esc_html( $banner_line1 ); ?></span><br><span><?php echo esc_html( $banner_line2 ); ?></span></h1>
+		<h1 class="font-display text-white text-[28px] leading-[34px] md:text-[48px] md:leading-[54px] lg:text-[64px] lg:leading-[70px] xl:text-[clamp(72px,5.42vw,104px)] xl:leading-[clamp(72px,5.42vw,104px)] uppercase text-center" style="text-shadow:0 4px 20px rgba(0,0,0,0.45),0 1px 6px rgba(0,0,0,0.3)"><span class="text-[#EEE8E5]"><?php echo esc_html( $banner_line1 ); ?></span><?php if ( ! empty( $banner_line2 ) ) : ?><br><span><?php echo esc_html( $banner_line2 ); ?></span><?php endif; ?></h1>
     </div>
     <!-- ====== BARRA PESQUISA / MOTOR DE RESERVAS ====== -->
     <div id="reservas" class="vbl-booking-engine font-body absolute bottom-4 sm:bottom-6 lg:bottom-[56px] xl:bottom-[80px] left-3 right-3 sm:left-6 sm:right-6 lg:left-1/2 lg:right-auto lg:-translate-x-1/2 z-30 w-auto lg:w-[980px] xl:w-[1320px] max-w-[96vw]">

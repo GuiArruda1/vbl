@@ -128,7 +128,7 @@ function vbl_register_acf_fields() {
             array( 'key' => 'field_vbl_tab_banner', 'label' => 'Banner', 'name' => '', 'type' => 'tab' ),
             array( 'key' => 'field_vbl_banner_subtitle', 'label' => 'Subtítulo do Banner', 'name' => 'vbl_banner_subtitle', 'type' => 'text', 'default_value' => 'The essence of hospitality' ),
             array( 'key' => 'field_vbl_banner_line1', 'label' => 'Título — Linha 1', 'name' => 'vbl_banner_line1', 'type' => 'text', 'default_value' => 'Lorem UT & Ipsum SIT' ),
-            array( 'key' => 'field_vbl_banner_line2', 'label' => 'Título — Linha 2', 'name' => 'vbl_banner_line2', 'type' => 'text', 'default_value' => 'Hotel holding' ),
+            array( 'key' => 'field_vbl_banner_line2', 'label' => 'Título — Linha 2', 'name' => 'vbl_banner_line2', 'type' => 'text', 'default_value' => '' ),
             array( 'key' => 'field_vbl_banner_image', 'label' => 'Imagem do Banner', 'name' => 'vbl_banner_image', 'type' => 'image', 'return_format' => 'url', 'preview_size' => 'vbl-banner' ),
 
             array( 'key' => 'field_vbl_tab_sobre', 'label' => 'Sobre', 'name' => '', 'type' => 'tab' ),

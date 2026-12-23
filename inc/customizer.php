@@ -62,7 +62,7 @@ function vbl_customizer_register( $wp_customize ) {
     ) );
 
     $wp_customize->add_setting( 'vbl_banner_title_line2', array(
-        'default'           => 'Hotel holding',
+        'default'           => '',
         'sanitize_callback' => 'sanitize_text_field',
     ) );
     $wp_customize->add_control( 'vbl_banner_title_line2', array(
