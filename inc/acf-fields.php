@@ -202,7 +202,7 @@ function vbl_register_acf_fields() {
             array( 'key' => 'field_vbl_tab_frase2', 'label' => 'Frase 2', 'name' => '', 'type' => 'tab' ),
             array( 'key' => 'field_vbl_frase2_line1', 'label' => 'Frase 2 — Linha 1', 'name' => 'vbl_frase2_line1', 'type' => 'text', 'default_value' => 'Descubra um' ),
             array( 'key' => 'field_vbl_frase2_line2', 'label' => 'Frase 2 — Linha 2 (itálico)', 'name' => 'vbl_frase2_line2', 'type' => 'text', 'default_value' => 'mundo de' ),
-            array( 'key' => 'field_vbl_frase2_line3', 'label' => 'Frase 2 — Linha 3 (itálico)', 'name' => 'vbl_frase2_line3', 'type' => 'text', 'default_value' => 'paraísos.' ),
+            array( 'key' => 'field_vbl_frase2_line3', 'label' => 'Frase 2 — Linha 3 (itálico)', 'name' => 'vbl_frase2_line3', 'type' => 'text', 'default_value' => '' ),
             array( 'key' => 'field_vbl_frase2_desc', 'label' => 'Descrição Frase 2', 'name' => 'vbl_frase2_desc', 'type' => 'textarea', 'rows' => 3 ),
 
             array( 'key' => 'field_vbl_tab_newsletter', 'label' => 'Newsletter', 'name' => '', 'type' => 'tab' ),
@@ -501,7 +501,7 @@ function vbl_register_acf_fields() {
             array( 'key' => 'field_vbl_ht_tab_frase', 'label' => 'Frase Paraísos', 'name' => '', 'type' => 'tab' ),
             array( 'key' => 'field_vbl_ht_frase_line_1', 'label' => 'Linha 1', 'name' => 'vbl_hoteis_frase_line_1', 'type' => 'text', 'default_value' => 'Descubra um' ),
             array( 'key' => 'field_vbl_ht_frase_line_2', 'label' => 'Linha 2 (Itálico)', 'name' => 'vbl_hoteis_frase_line_2', 'type' => 'text', 'default_value' => 'mundo de' ),
-            array( 'key' => 'field_vbl_ht_frase_line_3', 'label' => 'Linha 3 (Itálico)', 'name' => 'vbl_hoteis_frase_line_3', 'type' => 'text', 'default_value' => 'paraísos.' ),
+            array( 'key' => 'field_vbl_ht_frase_line_3', 'label' => 'Linha 3 (Itálico)', 'name' => 'vbl_hoteis_frase_line_3', 'type' => 'text', 'default_value' => '' ),
             array( 'key' => 'field_vbl_ht_frase_desc', 'label' => 'Descrição', 'name' => 'vbl_hoteis_frase_desc', 'type' => 'textarea', 'rows' => 3, 'default_value' => 'Deixe-se envolver pela beleza natural das ilhas da Madeira e do Porto Santo e encontre o seu refúgio de bem-estar num dos nossos hotéis.' ),
             array( 'key' => 'field_vbl_ht_arvore_img', 'label' => 'Imagem Árvore (Decorativa)', 'name' => 'vbl_hoteis_arvore_img', 'type' => 'image', 'return_format' => 'url', 'preview_size' => 'thumbnail' ),
 

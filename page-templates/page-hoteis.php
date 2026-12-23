@@ -16,10 +16,14 @@ if ( empty( $concha_img ) ) $concha_img = vbl_img( 'concha.svg' );
 // ── FRASE "DESCUBRA UM MUNDO DE PARAÍSOS" ──
 $arvore_img    = vbl_field( 'vbl_hoteis_arvore_img', false, vbl_img( 'arvore.svg' ) );
 if ( empty( $arvore_img ) ) $arvore_img = vbl_img( 'arvore.svg' );
-$frase_line_1  = vbl_field( 'vbl_hoteis_frase_line_1', false, 'Descubra um' );
-$frase_line_2  = vbl_field( 'vbl_hoteis_frase_line_2', false, 'mundo de' );
-$frase_line_3  = vbl_field( 'vbl_hoteis_frase_line_3', false, 'paraísos.' );
-$frase_desc    = vbl_field( 'vbl_hoteis_frase_desc', false, 'Deixe-se envolver pela beleza natural das ilhas da Madeira e do Porto Santo e encontre o seu refúgio de bem-estar num dos nossos hotéis.' );
+$frase_line_1  = trim( (string) vbl_field( 'vbl_hoteis_frase_line_1', false, 'Descubra um' ) );
+$frase_line_2  = trim( (string) vbl_field( 'vbl_hoteis_frase_line_2', false, 'mundo de' ) );
+$frase_line_3  = trim( (string) vbl_field( 'vbl_hoteis_frase_line_3', false, '' ) );
+$frase_line_3_lower = function_exists( 'mb_strtolower' ) ? mb_strtolower( $frase_line_3, 'UTF-8' ) : strtolower( $frase_line_3 );
+if ( ( 'paraísos.' === $frase_line_3_lower || 'paraisos.' === $frase_line_3_lower ) && 0 !== strcasecmp( $frase_line_1, 'Descubra um' ) ) {
+    $frase_line_3 = '';
+}
+$frase_desc    = trim( (string) vbl_field( 'vbl_hoteis_frase_desc', false, '' ) );
 
 // ── PORTO SANTO ──
 $ps_subtitle   = vbl_field( 'vbl_hoteis_ps_subtitle', false, 'Vila baleira' );
@@ -123,23 +127,49 @@ $seta_dourada  = vbl_img( 'seta-dourada.svg' );
 
 
 <!-- ====== FRASE "DESCUBRA UM MUNDO DE PARAÍSOS" — Desktop ====== -->
-<!-- <section class="relative w-full bg-[#eee8e5] overflow-hidden hidden lg:block min-h-[500px]" style="aspect-ratio: 1920/743;">-->
-<section class="relative w-full bg-[#eee8e5] overflow-hidden hidden xl:block min-h-[500px]" style="aspect-ratio: 1920/743;">
+<section class="relative w-full bg-[#eee8e5] overflow-hidden hidden lg:block min-h-[420px] xl:min-h-[500px]" style="aspect-ratio: 1920/743;">
 	<img src="<?php echo esc_url( $arvore_img ); ?>" alt="" class="absolute left-[-17.6%] top-[-4.3%] w-[35.2%] h-auto pointer-events-none">
-  	<p class="font-display absolute left-[32.2%] top-[28.9%] text-[clamp(48px,5.21vw,100px)] leading-[clamp(48px,5.21vw,100px)] text-[#0d5257] uppercase" style="white-space:nowrap"><?php echo esc_html( $frase_line_1 ); ?></p>
-	<p class="font-display absolute left-[21.8%] top-[44.5%] text-[clamp(48px,5.21vw,100px)] leading-[clamp(48px,5.21vw,100px)] text-[#0d5257] uppercase italic" style="white-space:nowrap"><?php echo esc_html( $frase_line_2 ); ?></p>
-	<p class="font-body absolute left-[66%] top-[46%] w-[22%] max-w-[304px] text-[12px] tracking-[1.2px] uppercase leading-[15px]"><?php echo esc_html( $frase_desc ); ?></p>
-	<p class="font-display absolute left-[38.5%] top-[60.2%] text-[clamp(48px,5.21vw,100px)] leading-[clamp(48px,5.21vw,100px)] text-[#0d5257] uppercase italic" style="white-space:nowrap"><?php echo esc_html( $frase_line_3 ); ?></p>
+	<div class="absolute inset-0 z-10 max-w-[1920px] mx-auto px-8 xl:px-14 flex flex-col items-center justify-center gap-[clamp(8px,0.9vw,18px)]">
+		<?php if ( '' !== $frase_line_1 ) : ?>
+		<p class="font-display text-[clamp(42px,4.8vw,100px)] leading-[1.02] text-[#0d5257] uppercase text-center whitespace-nowrap"><?php echo esc_html( $frase_line_1 ); ?></p>
+		<?php endif; ?>
+		<?php if ( '' !== $frase_line_2 || '' !== $frase_desc ) : ?>
+		<div class="grid grid-cols-[1fr_auto_1fr] items-center w-full gap-x-6 lg:gap-x-8 xl:gap-x-12">
+			<div aria-hidden="true"></div>
+			<?php if ( '' !== $frase_line_2 ) : ?>
+			<p class="font-display text-[clamp(42px,4.8vw,100px)] leading-[1.02] text-[#0d5257] uppercase italic text-center whitespace-nowrap"><?php echo esc_html( $frase_line_2 ); ?></p>
+			<?php else : ?>
+			<div aria-hidden="true"></div>
+			<?php endif; ?>
+			<div class="flex justify-start">
+				<?php if ( '' !== $frase_desc ) : ?>
+				<p class="font-body w-full max-w-[304px] text-[11px] xl:text-[12px] tracking-[1.2px] uppercase leading-[15px] text-left"><?php echo esc_html( $frase_desc ); ?></p>
+				<?php endif; ?>
+			</div>
+		</div>
+		<?php endif; ?>
+		<?php if ( '' !== $frase_line_3 ) : ?>
+		<p class="font-display text-[clamp(42px,4.8vw,100px)] leading-[1.02] text-[#0d5257] uppercase italic text-center whitespace-nowrap"><?php echo esc_html( $frase_line_3 ); ?></p>
+		<?php endif; ?>
+	</div>
 </section>
 
 <!-- Mobile -->
-	<section class="relative w-full bg-[#eee8e5] overflow-hidden py-16 px-6 md:px-10 xl:hidden min-h-[450px] flex flex-col justify-center items-center">    
+	<section class="relative w-full bg-[#eee8e5] overflow-hidden py-16 px-6 md:px-10 lg:hidden min-h-[450px] flex flex-col justify-center items-center">    
     	<img src="<?php echo vbl_img( 'arvore.svg' ); ?>" alt="" class="hidden [@media(min-width:400px)]:block absolute left-[-15%] top-[-5%] w-[39%] [@media(min-width:768px)_and_(max-width:1023px)]:w-[52%] [@media(min-width:375px)_and_(max-width:765px)]:w-[88%] [@media(min-width:375px)_and_(max-width:765px)]:top-[-1%] h-auto pointer-events-none opacity-40">
 		<div class="relative z-10 flex flex-col items-center text-center max-w-[700px] mx-auto gap-2">
+			<?php if ( '' !== $frase_line_1 ) : ?>
 			<p class="font-display text-[32px] leading-[40px] md:text-[44px] md:leading-[52px] text-[#0d5257] uppercase"><?php echo esc_html( $frase_line_1 ); ?></p>
+			<?php endif; ?>
+			<?php if ( '' !== $frase_line_2 ) : ?>
 			<p class="font-display text-[32px] leading-[40px] md:text-[44px] md:leading-[52px] text-[#0d5257] uppercase italic"><?php echo esc_html( $frase_line_2 ); ?></p>
+			<?php endif; ?>
+			<?php if ( '' !== $frase_line_3 ) : ?>
 			<p class="font-display text-[32px] leading-[40px] md:text-[44px] md:leading-[52px] text-[#0d5257] uppercase italic"><?php echo esc_html( $frase_line_3 ); ?></p>
+			<?php endif; ?>
+			<?php if ( '' !== $frase_desc ) : ?>
 			<p class="font-body text-[12px] tracking-[1.2px] uppercase leading-[18px] mt-6 max-w-[450px] text-center"><?php echo esc_html( $frase_desc ); ?></p>
+			<?php endif; ?>
 		</div>
 	</section>
 

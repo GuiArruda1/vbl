@@ -77,10 +77,14 @@ $ilhas_img_bottom = vbl_field( 'vbl_ilhas_img_bottom', false, vbl_img( 'ilhas-43
 $ilhas_link       = vbl_field( 'vbl_ilhas_link', false, '#' );
 
 // Frase 2
-$frase2_line1 = vbl_field( 'vbl_frase2_line1', false, 'Descubra um' );
-$frase2_line2 = vbl_field( 'vbl_frase2_line2', false, 'mundo de' );
-$frase2_line3 = vbl_field( 'vbl_frase2_line3', false, 'paraísos.' );
-$frase2_desc  = vbl_field( 'vbl_frase2_desc', false, '' );
+$frase2_line1 = trim( (string) vbl_field( 'vbl_frase2_line1', false, 'Descubra um' ) );
+$frase2_line2 = trim( (string) vbl_field( 'vbl_frase2_line2', false, 'mundo de' ) );
+$frase2_line3 = trim( (string) vbl_field( 'vbl_frase2_line3', false, '' ) );
+$frase2_line3_lower = function_exists( 'mb_strtolower' ) ? mb_strtolower( $frase2_line3, 'UTF-8' ) : strtolower( $frase2_line3 );
+if ( ( 'paraísos.' === $frase2_line3_lower || 'paraisos.' === $frase2_line3_lower ) && 0 !== strcasecmp( $frase2_line1, 'Descubra um' ) ) {
+    $frase2_line3 = '';
+}
+$frase2_desc  = trim( (string) vbl_field( 'vbl_frase2_desc', false, '' ) );
 ?>
 
   <!-- ====== BANNER ====== -->
@@ -548,10 +552,16 @@ $frase2_desc  = vbl_field( 'vbl_frase2_desc', false, '' );
   <section class="relative w-full bg-[#eee8e5] overflow-hidden py-16 px-6 md:px-10 lg:hidden min-h-[450px] flex flex-col justify-center items-center">    
     <img src="<?php echo vbl_img( 'arvore.svg' ); ?>" alt="" class="hidden [@media(min-width:400px)]:block absolute left-[-15%] top-[-5%] w-[39%] [@media(min-width:768px)_and_(max-width:1023px)]:w-[52%] [@media(min-width:375px)_and_(max-width:765px)]:w-[88%] [@media(min-width:375px)_and_(max-width:765px)]:top-[-1%] h-auto pointer-events-none opacity-40">
 		<div class="relative z-10 flex flex-col items-center text-center max-w-[700px] mx-auto gap-2">
+		  <?php if ( '' !== $frase2_line1 ) : ?>
 		  <p class="font-display text-[32px] leading-[40px] md:text-[44px] md:leading-[52px] text-[#0d5257] uppercase"><?php echo esc_html( $frase2_line1 ); ?></p>
+		  <?php endif; ?>
+		  <?php if ( '' !== $frase2_line2 ) : ?>
 		  <p class="font-display text-[32px] leading-[40px] md:text-[44px] md:leading-[52px] text-[#0d5257] uppercase italic"><?php echo esc_html( $frase2_line2 ); ?></p>
+		  <?php endif; ?>
+		  <?php if ( '' !== $frase2_line3 ) : ?>
 		  <p class="font-display text-[32px] leading-[40px] md:text-[44px] md:leading-[52px] text-[#0d5257] uppercase italic"><?php echo esc_html( $frase2_line3 ); ?></p>
-		  <?php if ( ! empty( $frase2_desc ) ) : ?>
+		  <?php endif; ?>
+		  <?php if ( '' !== $frase2_desc ) : ?>
 		  <p class="font-body text-[12px] tracking-[1.2px] uppercase leading-[18px] mt-6 max-w-[450px] text-center"><?php echo esc_html( $frase2_desc ); ?></p>
 		  <?php endif; ?>
 		</div>
@@ -559,12 +569,29 @@ $frase2_desc  = vbl_field( 'vbl_frase2_desc', false, '' );
   <!-- Desktop -->
   <section class="relative w-full bg-[#eee8e5] overflow-hidden hidden lg:block min-h-[420px] xl:min-h-[500px]" style="aspect-ratio: 1920/743;">
     <img src="<?php echo vbl_img( 'arvore.svg' ); ?>" alt="" class="absolute left-[-17.6%] top-[-4.3%] w-[35.2%] h-auto pointer-events-none">
-    <p class="absolute left-[32.2%] top-[28.9%] font-display text-[clamp(42px,4.8vw,100px)] leading-[1.02] text-[#0d5257] uppercase" style="white-space:nowrap"><?php echo esc_html( $frase2_line1 ); ?></p>
-    <p class="absolute left-1/2 -translate-x-1/2 top-[44.5%] font-display text-[clamp(42px,4.8vw,100px)] leading-[1.02] text-[#0d5257] uppercase italic text-center" style="white-space:nowrap"><?php echo esc_html( $frase2_line2 ); ?></p>
-    <?php if ( ! empty( $frase2_desc ) ) : ?>
-    <p class="font-body absolute left-[66%] top-[44%] xl:top-[46%] w-[26%] xl:w-[22%] max-w-[304px] text-[11px] xl:text-[12px] tracking-[1.2px] uppercase leading-[15px]"><?php echo esc_html( $frase2_desc ); ?></p>
-    <?php endif; ?>
-    <p class="absolute left-[38.5%] top-[60.2%] font-display text-[clamp(42px,4.8vw,100px)] leading-[1.02] text-[#0d5257] uppercase italic" style="white-space:nowrap"><?php echo esc_html( $frase2_line3 ); ?></p>
+    <div class="absolute inset-0 z-10 max-w-[1920px] mx-auto px-8 xl:px-14 flex flex-col items-center justify-center gap-[clamp(8px,0.9vw,18px)]">
+      <?php if ( '' !== $frase2_line1 ) : ?>
+      <p class="font-display text-[clamp(42px,4.8vw,100px)] leading-[1.02] text-[#0d5257] uppercase text-center whitespace-nowrap"><?php echo esc_html( $frase2_line1 ); ?></p>
+      <?php endif; ?>
+      <?php if ( '' !== $frase2_line2 || '' !== $frase2_desc ) : ?>
+      <div class="grid grid-cols-[1fr_auto_1fr] items-center w-full gap-x-6 lg:gap-x-8 xl:gap-x-12">
+        <div aria-hidden="true"></div>
+        <?php if ( '' !== $frase2_line2 ) : ?>
+        <p class="font-display text-[clamp(42px,4.8vw,100px)] leading-[1.02] text-[#0d5257] uppercase italic text-center whitespace-nowrap"><?php echo esc_html( $frase2_line2 ); ?></p>
+        <?php else : ?>
+        <div aria-hidden="true"></div>
+        <?php endif; ?>
+        <div class="flex justify-start">
+          <?php if ( '' !== $frase2_desc ) : ?>
+          <p class="font-body w-full max-w-[304px] text-[11px] xl:text-[12px] tracking-[1.2px] uppercase leading-[15px] text-left"><?php echo esc_html( $frase2_desc ); ?></p>
+          <?php endif; ?>
+        </div>
+      </div>
+      <?php endif; ?>
+      <?php if ( '' !== $frase2_line3 ) : ?>
+      <p class="font-display text-[clamp(42px,4.8vw,100px)] leading-[1.02] text-[#0d5257] uppercase italic text-center whitespace-nowrap"><?php echo esc_html( $frase2_line3 ); ?></p>
+      <?php endif; ?>
+    </div>
   </section>
 
   <!-- ====== NEWSLETTER ====== -->
